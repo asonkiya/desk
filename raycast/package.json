@@ -1,0 +1,42 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "karabiner-config-widgets",
+  "title": "Desk",
+  "description": "Root Search widgets for this Mac: running Claude Code sessions, and whatever comes next",
+  "icon": "icon.png",
+  "author": "asonkiya",
+  "categories": [
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "sessions",
+      "title": "Claude Sessions",
+      "description": "Running Claude Code sessions; Enter goes to one",
+      "mode": "view"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "claude-sessions",
+      "title": "Claude Sessions",
+      "description": "Every running Claude Code session: working or waiting, and the last thing it said",
+      "interval": "1m"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.16.2",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint"
+  }
+}

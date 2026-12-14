@@ -2,8 +2,10 @@
 """tmux sessions as a Hyper wheel: Hyper+J inside iTerm2 (or in Programming mode).
 
     sessions.py list       the live sessions as wheel items (JSON), one key each
-    sessions.py go K       focus the iTerm2 window attached to session K, or
-                           open a new window attached to it
+    sessions.py go K       switch the tmux client already on screen to session
+                           K (switch-client: one iTerm2 window, nothing is
+                           detached or re-attached), or open a window attached
+                           to it when no client exists
     sessions.py projects   project directories with no session yet, as items
     sessions.py new K      open a new iTerm2 window in project K: its .envrc
                            bootstraps and attaches the session (direnv), or
@@ -64,7 +66,23 @@ def sessions():
 
 
 def clients():
-    return dict(l.split("\t") for l in sh("tmux", "list-clients", "-F", "#{client_tty}\t#{session_name}").splitlines())
+    """tty -> last activity (epoch seconds) of every attached tmux client."""
+    rows = [l.split("\t") for l in sh("tmux", "list-clients", "-F", "#{client_tty}\t#{client_activity}").splitlines()]
+    return {tty: int(act) for tty, act in rows}
+
+
+def client():
+    """The client to switch: the one in iTerm2's current window when that is a
+    tmux client, else whichever was used last. None when nothing is attached."""
+    c = clients()
+    if not c:
+        return None
+    front = osa('''
+        if application "iTerm2" is running then
+            tell application "iTerm2" to return tty of current session of current window
+        end if
+        return ""''')
+    return front if front in c else max(c, key=c.get)
 
 
 def cmd_list():
@@ -110,9 +128,11 @@ def cmd_go(key):
     name = next((n for n, k in assign(s).items() if k == key), None)
     if name is None:
         return
-    ttys = [tty for tty, sess in clients().items() if sess == name]
-    if any(focus_tty(t) for t in ttys):
-        return
+    tty = client()
+    if tty:
+        sh("tmux", "switch-client", "-c", tty, "-t", "=" + name)
+        if focus_tty(tty):
+            return
     new_window(f"tmux attach -t '{name}'")
 
 
