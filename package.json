@@ -14,6 +14,7 @@
     "build": "tsm rules.ts && tsm cheatsheet.ts",
     "watch": "nodemon --exec yarn build -e ts",
     "cheatsheet": "tsm cheatsheet.ts",
-    "usage": "tsm usage.ts"
+    "usage": "tsm usage.ts",
+    "activity": "tsm activity.ts"
   }
 }

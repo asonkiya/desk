@@ -16,6 +16,9 @@ local karabiner = '"' .. karabinerCli .. '"'
 -- (e.g. `hs -c "hs.reload()"`) without a manual menubar click.
 require("hs.ipc")
 
+-- Local activity log (what was in front, when); see activity.lua.
+require("activity")
+
 -- Persistent holder for watchers/timers. Hammerspoon garbage-collects
 -- watchers held only by a file-scope local, which silently stops
 -- auto-switching mid-session — stash them on a global so they survive.
