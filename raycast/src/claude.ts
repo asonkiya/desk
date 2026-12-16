@@ -10,11 +10,12 @@ import os from "os";
 import path from "path";
 import { promisify } from "util";
 
+import { ENV, go } from "./tmux";
+
 const run = promisify(execFile);
 const HOME = os.homedir();
 const SESSIONS = path.join(HOME, ".claude/sessions");
 const PROJECTS = path.join(HOME, ".claude/projects");
-const ENV = { ...process.env, PATH: "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" };
 const TAIL = 256 * 1024; // bytes of transcript read to find the last message
 
 export type Session = {
@@ -108,68 +109,15 @@ export function ago(ms: number): string {
   return `${Math.floor(s / 86_400)}d`;
 }
 
-const osa = (script: string) => run("osascript", ["-e", script]).then((r) => r.stdout.trim());
-
-const ITERM_TTY = `
-  if application "iTerm2" is running then
-    tell application "iTerm2" to return tty of current session of current window
-  end if
-  return ""`;
-
-const raise = (tty: string) => `
-  tell application "iTerm2"
-    repeat with w in windows
-      repeat with t in tabs of w
-        repeat with s in sessions of t
-          if tty of s is "${tty}" then
-            select w
-            select t
-            select s
-            activate
-            return "ok"
-          end if
-        end repeat
-      end repeat
-    end repeat
-  end tell
-  return ""`;
-
-// The tmux client to switch: the one in iTerm2's current window when that is a
-// client, else whichever was used last. Undefined when nothing is attached.
-async function client(): Promise<string | undefined> {
-  const out = (await run("tmux", ["list-clients", "-F", "#{client_tty}\t#{client_activity}"], { env: ENV })).stdout;
-  const clients = out
-    .split("\n")
-    .filter(Boolean)
-    .map((l) => l.split("\t"))
-    .map(([tty, activity]) => ({ tty, activity: Number(activity) }));
-  if (!clients.length) return undefined;
-  const front = await osa(ITERM_TTY).catch(() => "");
-  if (clients.some((c) => c.tty === front)) return front;
-  return clients.sort((a, b) => b.activity - a.activity)[0].tty;
-}
-
 /**
- * Bring a session's pane to the front: select its window and pane, then switch
- * the tmux client already on screen to that session (switch-client: one iTerm2
- * window, nothing is detached or re-attached) and raise it. With no client, or
- * with `newWindow`, open an iTerm2 window attached to it instead. Same approach
- * as tmux/sessions.py `go`.
+ * Bring a session's pane to the front: select its window and pane, then go to
+ * its tmux session (tmux.ts `go`: the client on screen is switched, nothing is
+ * detached or re-attached; `newWindow` attaches a second iTerm2 window).
  */
 export async function focus(tmux: string, newWindow = false): Promise<void> {
   const [session, target] = tmux.split(/:(?=@)/);
   const [window, pane] = target.split(".");
   await run("tmux", ["select-window", "-t", `=${session}:${window}`], { env: ENV });
   await run("tmux", ["select-pane", "-t", pane], { env: ENV });
-  const tty = newWindow ? undefined : await client().catch(() => undefined);
-  if (tty) {
-    await run("tmux", ["switch-client", "-c", tty, "-t", `=${session}`], { env: ENV });
-    if ((await osa(raise(tty))) === "ok") return;
-  }
-  await osa(`
-    tell application "iTerm2"
-      set w to (create window with default profile)
-      tell current session of w to write text "tmux attach -t '${session}'"
-      activate
-    end tell`);
+  await go(session, newWindow);
 }

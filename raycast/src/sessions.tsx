@@ -5,7 +5,7 @@ import { ago, focus, sessions } from "./claude";
 
 // The same rows as the widget, as a command: search by name, Enter to go there.
 export default function Sessions() {
-  const { data, isLoading } = useCachedPromise(async () => sessions());
+  const { data, isLoading } = useCachedPromise(async (_cache: string) => sessions(), ["claude"]);
 
   return (
     <List isLoading={isLoading} searchBarPlaceholder="Claude Code sessions">

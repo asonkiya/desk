@@ -14,17 +14,27 @@
 The HUD runs `list`/`projects` when the wheel is shown (a `provider` menu in
 sublayers.json), and Karabiner binds every wheel key to `go`/`new` with that
 key; both sides assign keys with assign() below, so what the wheel shows is
-what the key does. Keys: a letter of the name when one is free, else a digit.
+what the key does.
+
+A session's key is permanent. The first time a name is seen it takes a letter
+of its own name (else any free key) and that goes into KEYFILE; from then on
+the name has that key whatever else is running, and no other name is given it,
+live or not. So a key learned once can be pressed without looking. A project
+is keyed by the session its .envrc creates: the key that starts it (J N k) is
+the key that goes to it afterwards (J k). To move one, edit KEYFILE by hand.
 """
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOTS = ["~/Documents/Programming", "~/github"]   # where projects (dirs with a .envrc) live
 KEYS = "abcdefghiklmopqrstuvwxyz1234567890"   # no j (held: it is the wheel's key), no n (Hyper+J N is the "new" step)
+KEYFILE = os.path.expanduser("~/Library/Application Support/karabiner-config/session-keys.json")   # {name: key}
 os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+os.environ["LC_ALL"] = "en_US.UTF-8"   # without a UTF-8 locale tmux prints the tabs in a -F format as "_"
 
 
 def sh(*cmd):
@@ -36,17 +46,47 @@ def osa(script):
     return subprocess.run(["osascript", "-e", script], capture_output=True, text=True).stdout.strip()
 
 
+def saved_keys():
+    try:
+        with open(KEYFILE) as f:
+            return {n: k for n, k in json.load(f).items() if isinstance(k, str) and k in KEYS}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def save_keys(keys):
+    os.makedirs(os.path.dirname(KEYFILE), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(KEYFILE))
+    with os.fdopen(fd, "w") as f:
+        json.dump(dict(sorted(keys.items())), f, indent=2)
+        f.write("\n")
+    os.replace(tmp, KEYFILE)   # atomic: list and go can run at once
+
+
 def assign(names):
-    """name -> key, deterministic for a given set: sorted names, each taking the
-    first free letter of its own name, then the first free key of all."""
-    out, used = {}, set()
+    """name -> key, from KEYFILE. A name seen before has its key, always. A new
+    one takes the first letter of its own name that no name has ever been given,
+    else the first such key of all, and is written down. Only when every key is
+    spoken for does a new name take one from a name that is not in `names`."""
+    saved = saved_keys()
+    out, new = {}, []
     for n in sorted(names, key=str.lower):
+        if n in saved and saved[n] not in out.values():
+            out[n] = saved[n]
+        else:
+            new.append(n)   # never seen (or a hand-edit gave two names one key)
+    for n in new:
+        taken = set(saved.values()) | set(out.values())
         letters = [c for c in n.lower() if c in KEYS and c.isalpha()]
-        k = next((c for c in letters if c not in used), None) or next((c for c in KEYS if c not in used), None)
+        k = next((c for c in letters if c not in taken), None) or next((c for c in KEYS if c not in taken), None)
         if k is None:
-            break
-        out[n] = k
-        used.add(k)
+            k = next((c for c in KEYS if c not in out.values()), None)
+            if k is None:
+                break
+            saved = {m: v for m, v in saved.items() if v != k}
+        out[n] = saved[n] = k
+    if new:
+        save_keys(saved)
     return out
 
 
@@ -164,16 +204,28 @@ def projects():
     return {d: p for d, p in out.items() if project_session(p) not in live}
 
 
+def project_keys(p):
+    """project dir name -> key: the key of the session it creates."""
+    sess = {d: project_session(path) for d, path in p.items()}
+    keys = assign(set(sess.values()))
+    out = {}
+    for d in sorted(p, key=str.lower):
+        k = keys.get(sess[d])
+        if k and k not in out.values():   # two dirs claiming one session: the first has it
+            out[d] = k
+    return out
+
+
 def cmd_projects():
     p = projects()
-    keys = assign(p)
+    keys = project_keys(p)
     items = [item(keys[d], d, "folder") for d in sorted(p, key=str.lower) if d in keys]
     print(json.dumps(items or placeholder("every project has a session")))
 
 
 def cmd_new(key):
     p = projects()
-    name = next((d for d, k in assign(p).items() if k == key), None)
+    name = next((d for d, k in project_keys(p).items() if k == key), None)
     if name is None:
         return
     path = p[name]

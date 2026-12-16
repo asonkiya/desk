@@ -86,7 +86,7 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
-| `J <key on the wheel>` | Switch to that tmux session (its iTerm2 window, or a new one) _(iTerm2 only)_ |
+| `J <key on the wheel>` | Switch the terminal to that tmux session (each session keeps its key) _(iTerm2 only)_ |
 | `J N` | New session… _(iTerm2 only)_ |
 
 ### `Hyper J N` — New session
@@ -378,7 +378,7 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
-| `J <key on the wheel>` | Switch to that tmux session (its iTerm2 window, or a new one) |
+| `J <key on the wheel>` | Switch the terminal to that tmux session (each session keeps its key) |
 | `J N` | New session… |
 
 ### `Hyper J N` — New session

@@ -15,6 +15,18 @@
       "title": "Claude Sessions",
       "description": "Running Claude Code sessions; Enter goes to one",
       "mode": "view"
+    },
+    {
+      "name": "tmux-sessions",
+      "title": "Tmux Sessions",
+      "description": "Every tmux session; Enter switches the terminal to it",
+      "mode": "view"
+    },
+    {
+      "name": "projects",
+      "title": "Projects",
+      "description": "Open a project: go to its tmux session, starting it if needed",
+      "mode": "view"
     }
   ],
   "widgets": [
@@ -22,6 +34,12 @@
       "name": "claude-sessions",
       "title": "Claude Sessions",
       "description": "Every running Claude Code session: working or waiting, and the last thing it said",
+      "interval": "1m"
+    },
+    {
+      "name": "tmux-sessions",
+      "title": "Tmux Sessions",
+      "description": "Every tmux session and its Hyper+J key; click one to switch to it",
       "interval": "1m"
     }
   ],

@@ -14048,7 +14048,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14086,7 +14086,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14124,7 +14124,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14162,7 +14162,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14200,7 +14200,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14238,7 +14238,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14276,7 +14276,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14314,7 +14314,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14352,7 +14352,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14390,7 +14390,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14428,7 +14428,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14466,7 +14466,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14504,7 +14504,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14542,7 +14542,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14580,7 +14580,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14618,7 +14618,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14656,7 +14656,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14694,7 +14694,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14732,7 +14732,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14770,7 +14770,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14808,7 +14808,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14846,7 +14846,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14884,7 +14884,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14922,7 +14922,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14960,7 +14960,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -14998,7 +14998,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -15036,7 +15036,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -15074,7 +15074,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -15112,7 +15112,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -15150,7 +15150,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -15188,7 +15188,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -15226,7 +15226,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -15264,7 +15264,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -15302,7 +15302,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17416,7 +17416,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17456,7 +17456,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17496,7 +17496,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17536,7 +17536,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17576,7 +17576,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17616,7 +17616,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17656,7 +17656,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17696,7 +17696,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17736,7 +17736,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17776,7 +17776,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17816,7 +17816,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17856,7 +17856,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17896,7 +17896,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17936,7 +17936,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -17976,7 +17976,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18016,7 +18016,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18056,7 +18056,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18096,7 +18096,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18136,7 +18136,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18176,7 +18176,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18216,7 +18216,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18256,7 +18256,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18296,7 +18296,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18336,7 +18336,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18376,7 +18376,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18416,7 +18416,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18456,7 +18456,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18496,7 +18496,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18536,7 +18536,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18576,7 +18576,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18616,7 +18616,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18656,7 +18656,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18696,7 +18696,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {
@@ -18736,7 +18736,7 @@
                 ]
               },
               {
-                "description": "Switch to that tmux session (its iTerm2 window, or a new one)",
+                "description": "Switch the terminal to that tmux session (each session keeps its key)",
                 "to": [
                   {
                     "send_user_command": {

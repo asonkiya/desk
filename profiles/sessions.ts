@@ -3,7 +3,8 @@ import { HyperKeySublayer } from "../utils";
 
 // Hyper+J: the live tmux sessions as a wheel, one key each, computed when the
 // wheel is shown by tmux/sessions.py (which also answers the key presses, so
-// the keys it shows are the keys that work). J N steps into "new session":
+// the keys it shows are the keys that work). A session's key is permanent
+// (sessions.py KEYFILE), so it can be pressed without looking. J N steps into "new session":
 // the projects (dirs with a .envrc under its ROOTS) that have no session
 // yet; one opens an iTerm2 window there and the .envrc does the rest.
 // normal.ts offers it inside iTerm2 in any mode, and anywhere in Programming.
@@ -19,7 +20,7 @@ export const sessionsSublayer: HyperKeySublayer = {
                 list: `${SESSIONS_PY} list`,
                 run: `${SESSIONS_PY} go`,
                 keys: KEYS,
-                description: "Switch to that tmux session (its iTerm2 window, or a new one)",
+                description: "Switch the terminal to that tmux session (each session keeps its key)",
         },
         steps: {
                 n: {

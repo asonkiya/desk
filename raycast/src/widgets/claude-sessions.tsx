@@ -14,7 +14,7 @@ function status(s: Session) {
 }
 
 export default function ClaudeSessions() {
-  const { data, isLoading, revalidate } = useCachedPromise(async () => sessions());
+  const { data, isLoading, revalidate } = useCachedPromise(async (_cache: string) => sessions(), ["claude"]);
 
   // While the card is on screen, keep it current.
   useEffect(() => {
