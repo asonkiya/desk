@@ -12390,7 +12390,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12439,7 +12439,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12488,7 +12488,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12537,7 +12537,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12586,7 +12586,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12635,7 +12635,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12684,7 +12684,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12733,7 +12733,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12782,7 +12782,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12831,7 +12831,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12880,7 +12880,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12929,7 +12929,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -12978,7 +12978,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13027,7 +13027,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13076,7 +13076,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13125,7 +13125,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13174,7 +13174,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13223,7 +13223,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13272,7 +13272,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13321,7 +13321,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13370,7 +13370,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13419,7 +13419,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13468,7 +13468,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13517,7 +13517,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13566,7 +13566,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13615,7 +13615,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13664,7 +13664,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13713,7 +13713,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13762,7 +13762,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13811,7 +13811,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13860,7 +13860,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13909,7 +13909,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -13958,7 +13958,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -14007,7 +14007,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -15698,7 +15698,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -15749,7 +15749,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -15800,7 +15800,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -15851,7 +15851,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -15902,7 +15902,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -15953,7 +15953,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16004,7 +16004,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16055,7 +16055,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16106,7 +16106,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16157,7 +16157,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16208,7 +16208,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16259,7 +16259,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16310,7 +16310,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16361,7 +16361,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16412,7 +16412,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16463,7 +16463,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16514,7 +16514,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16565,7 +16565,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16616,7 +16616,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16667,7 +16667,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16718,7 +16718,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16769,7 +16769,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16820,7 +16820,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16871,7 +16871,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16922,7 +16922,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -16973,7 +16973,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -17024,7 +17024,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -17075,7 +17075,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -17126,7 +17126,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -17177,7 +17177,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -17228,7 +17228,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -17279,7 +17279,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -17330,7 +17330,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {
@@ -17381,7 +17381,7 @@
                 ]
               },
               {
-                "description": "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                "description": "Start that project's session and switch to it",
                 "to": [
                   {
                     "send_user_command": {

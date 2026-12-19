@@ -9,9 +9,9 @@
     sessions.py last       switch that client back to the session it was on
                            before (switch-client -l): tapping Hyper+J
     sessions.py projects   project directories with no session yet, as items
-    sessions.py new K      open a new iTerm2 window in project K: its .envrc
-                           bootstraps and attaches the session (direnv), or
-                           `tmux new -A` does for a project without one
+    sessions.py new K      build project K's session in the background (its
+                           .envrc, with attach/switch-client stubbed out) and
+                           switch to it the way `go` does
 
 The HUD runs `list`/`projects` when the wheel is shown (a `provider` menu in
 sublayers.json), and Karabiner binds every wheel key to `go`/`new` with that
@@ -168,8 +168,12 @@ def new_window(text):
 def cmd_go(key):
     s = sessions()
     name = next((n for n, k in assign(s).items() if k == key), None)
-    if name is None:
-        return
+    if name is not None:
+        show(name)
+
+
+def show(name):
+    """Put session `name` on screen: switch the client that is there, else open a window on it."""
     tty = client()
     if tty:
         sh("tmux", "switch-client", "-c", tty, "-t", "=" + name)
@@ -232,16 +236,26 @@ def cmd_projects():
     print(json.dumps(items or placeholder("every project has a session")))
 
 
+# A project's .envrc with tmux's attach and switch-client turned into no-ops:
+# the session it describes gets built, detached (raycast/src/registry.ts BUILD).
+BUILD = 'tmux() { case "$1" in attach|attach-session|switch-client) ;; *) command tmux "$@" ;; esac; }; . ./.envrc'
+
+
 def cmd_new(key):
     p = projects()
     name = next((d for d, k in project_keys(p).items() if k == key), None)
     if name is None:
         return
-    path = p[name]
-    if os.path.exists(os.path.join(path, ".envrc")):
-        new_window(f"cd '{path}'")   # direnv runs the .envrc: it creates and attaches the session
-    else:
-        new_window(f"cd '{path}' && tmux new -A -s '{project_session(path)}'")
+    path, session = p[name], project_session(p[name])
+    env = {k: v for k, v in os.environ.items() if k != "TMUX"}
+    env["PWD"] = path
+    try:
+        subprocess.run(["/bin/bash", "-c", BUILD], cwd=path, env=env, capture_output=True, timeout=20)
+    except subprocess.TimeoutExpired:
+        pass
+    if session not in sessions():   # the .envrc built nothing: a bare session there
+        sh("tmux", "new-session", "-d", "-s", session, "-c", path)
+    show(session)
 
 
 if __name__ == "__main__":

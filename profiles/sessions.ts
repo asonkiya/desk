@@ -6,7 +6,7 @@ import { HyperKeySublayer } from "../utils";
 // the keys it shows are the keys that work). A session's key is permanent
 // (sessions.py KEYFILE), so it can be pressed without looking. J N steps into "new session":
 // the projects (dirs with a .envrc under its ROOTS) that have no session
-// yet; one opens an iTerm2 window there and the .envrc does the rest.
+// yet; one builds its session in the background from the .envrc and switches to it.
 // normal.ts offers it inside iTerm2 in any mode, and anywhere in Programming.
 const SESSIONS_PY = "/Users/aryaman/github/desk/tmux/sessions.py";
 
@@ -36,7 +36,7 @@ export const sessionsSublayer: HyperKeySublayer = {
                                 list: `${SESSIONS_PY} projects`,
                                 run: `${SESSIONS_PY} new`,
                                 keys: KEYS,
-                                description: "Open that project in a new iTerm2 window (its .envrc starts the session)",
+                                description: "Start that project's session and switch to it",
                         },
                 },
         },

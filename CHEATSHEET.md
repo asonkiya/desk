@@ -94,7 +94,7 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
-| `J N <key on the wheel>` | Open that project in a new iTerm2 window (its .envrc starts the session) _(iTerm2 only)_ |
+| `J N <key on the wheel>` | Start that project's session and switch to it _(iTerm2 only)_ |
 
 ## All modes but Programming
 
@@ -387,7 +387,7 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
-| `J N <key on the wheel>` | Open that project in a new iTerm2 window (its .envrc starts the session) |
+| `J N <key on the wheel>` | Start that project's session and switch to it |
 
 ## Reading
 

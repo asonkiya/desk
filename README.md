@@ -54,9 +54,10 @@ sublayer key and you get that sublayer's wheel instead.*
   where `=` adds the current browser tab as a game and `-` then a game key removes it
   (`trivia/games.json` + `games.py`, no code edits).
 - **tmux sessions** (`Hyper+J`, inside iTerm2 or in Programming mode) — the live
-  sessions as a wheel, one key each; a key focuses that session's iTerm2 window
-  (or opens one). `J N` lists projects with a `.envrc` but no session and opens
-  one there, letting direnv bootstrap it (`tmux/sessions.py`).
+  sessions as a wheel, one permanent key each; a key switches the terminal
+  on screen to that session. `J N` lists projects with a `.envrc` but no session;
+  a key there builds the session in the background and switches to it
+  (`tmux/sessions.py`).
 - **Mouse thumb grid** — the 12 side buttons of a Razer Naga V2 HyperSpeed
   (which arrive as the keys `1 … 0 - =`) are bound per device, leaving the
   number row alone; hold the middle button for a wheel of what they do.
