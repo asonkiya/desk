@@ -1,4 +1,4 @@
-# karabiner-config
+# desk
 
 One unified [Karabiner-Elements](https://karabiner-elements.pqrs.org/) profile,
 generated from TypeScript. Caps Lock becomes a **Hyper key** (⌃⌥⇧⌘) that opens
@@ -97,13 +97,13 @@ original Hammerspoon-drawn one).
 ## Install
 
 ```sh
-git clone https://github.com/asonkiya/karabiner-config.git
-cd karabiner-config
+git clone https://github.com/asonkiya/desk.git
+cd desk
 ./setup.sh
 ```
 
 `setup.sh` is idempotent and backs up anything it replaces to
-`~/.karabiner-config-backups/<timestamp>/`. It:
+`~/.desk-backups/<timestamp>/`. It:
 
 1. Checks dependencies and installs node modules
 2. Rewrites the author's hardcoded paths (repo location, Homebrew prefix) for
@@ -117,7 +117,7 @@ cd karabiner-config
 6. Installs a LaunchAgent that rebuilds `karabiner.json` at login (so a
    `git pull` never leaves Karabiner on a stale config)
 7. Builds the native HUD (`hud/`, `swift build`) and installs the LaunchAgent
-   that keeps it running (`com.karabiner-config.hud`, logs to
+   that keeps it running (`com.desk.hud`, logs to
    `/tmp/karabiner-hud.log`). Re-run `setup.sh` after pulling changes to
    `hud/`.
 8. Runs the initial build (`karabiner.json`, `CHEATSHEET.md` and the HUD's

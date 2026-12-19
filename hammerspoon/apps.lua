@@ -1,6 +1,6 @@
 -- apps.lua
 -- Declarative app → mode mappings.
--- Mirrors the structure of the karabiner-config TypeScript files.
+-- Mirrors the structure of the desk repo's TypeScript files.
 --
 -- Fields per entry:
 --   name     (string)    - exact app name as reported by macOS

@@ -1,7 +1,7 @@
 -- init.lua
 -- Hammerspoon config — auto-switches Karabiner modes based on the frontmost
 -- application. Modes are variable-based (instant), not profiles.
--- Managed from karabiner-config repo.
+-- Managed from the desk repo.
 
 local config = require("apps")
 -- karabiner_cli moved into the app bundle in Karabiner-Elements 17; fall back

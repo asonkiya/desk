@@ -34,7 +34,7 @@ import tempfile
 
 ROOTS = ["~/Documents/Programming", "~/github"]   # where projects (dirs with a .envrc) live
 KEYS = "abcdefghiklmopqrstuvwxyz1234567890"   # no j (held: it is the wheel's key), no n (Hyper+J N is the "new" step)
-KEYFILE = os.path.expanduser("~/Library/Application Support/karabiner-config/session-keys.json")   # {name: key}
+KEYFILE = os.path.expanduser("~/Library/Application Support/desk/session-keys.json")   # {name: key}
 os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 os.environ["LC_ALL"] = "en_US.UTF-8"   # without a UTF-8 locale tmux prints the tabs in a -F format as "_"
 

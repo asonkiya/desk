@@ -250,9 +250,9 @@ const rules: KarabinerRules[] = [
                 r: {
                         icon: { app: "Raycast" },
                         // Desk (raycast/): straight into each list, no searching for it.
-                        c: { ...open("raycast://extensions/asonkiya/karabiner-config-widgets/sessions"), description: "Claude sessions", icon: { symbol: "sparkles" } },
-                        t: { ...open("raycast://extensions/asonkiya/karabiner-config-widgets/tmux-sessions"), description: "tmux sessions", icon: { symbol: "terminal" } },
-                        p: { ...open("raycast://extensions/asonkiya/karabiner-config-widgets/projects"), description: "Projects", icon: { symbol: "folder" } },
+                        c: { ...open("raycast://extensions/asonkiya/desk/sessions"), description: "Claude sessions", icon: { symbol: "sparkles" } },
+                        t: { ...open("raycast://extensions/asonkiya/desk/tmux-sessions"), description: "tmux sessions", icon: { symbol: "terminal" } },
+                        p: { ...open("raycast://extensions/asonkiya/desk/projects"), description: "Projects", icon: { symbol: "folder" } },
                 },
 
                 slash: { description: "Find (Cmd+F)", to: [{ key_code: "f", modifiers: ["right_command"] }] },

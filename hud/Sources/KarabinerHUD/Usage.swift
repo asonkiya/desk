@@ -6,7 +6,7 @@ import AppKit
 // key). Tab-separated; `yarn usage` (usage.ts) counts it against
 // sublayers.json. Binding names only: nothing typed is ever recorded.
 enum Usage {
-    static let path = NSHomeDirectory() + "/Library/Application Support/karabiner-config/usage.tsv"
+    static let path = NSHomeDirectory() + "/Library/Application Support/desk/usage.tsv"
 
     private static let stamp: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter()

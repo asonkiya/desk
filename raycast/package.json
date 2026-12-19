@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
-  "name": "karabiner-config-widgets",
+  "name": "desk",
   "title": "Desk",
   "description": "Root Search widgets for this Mac: running Claude Code sessions, and whatever comes next",
   "icon": "icon.png",

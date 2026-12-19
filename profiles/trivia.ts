@@ -9,7 +9,7 @@ import { bareKey, HudIcon, HyperKeySublayer, LayerCommand, whenMode, hyperNotHel
 type Game = { key: KeyCode; name: string; url: string; icon?: HudIcon };
 export const games: Game[] = JSON.parse(readFileSync(new URL("../trivia/games.json", import.meta.url), "utf8"));
 
-const GAMES_PY = "/Users/aryaman/github/karabiner-config/trivia/games.py";
+const GAMES_PY = "/Users/aryaman/github/desk/trivia/games.py";
 
 function play(g: Game): LayerCommand {
         return { description: g.name, icon: g.icon, to: [{ shell_command: `open ${g.url}` }] };

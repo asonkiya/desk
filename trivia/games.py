@@ -64,7 +64,7 @@ def save(games):
 
 def rebuild():
     # The login build agent already knows where node and yarn live.
-    plist = os.path.expanduser("~/Library/LaunchAgents/com.karabiner-config.build.plist")
+    plist = os.path.expanduser("~/Library/LaunchAgents/com.desk.build.plist")
     try:
         node = subprocess.check_output(
             ["plutil", "-extract", "ProgramArguments.0", "raw", plist], text=True).strip()

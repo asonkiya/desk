@@ -1,7 +1,7 @@
 // `yarn activity [days]` — where the time went, and how focus held up.
 //
 // Reads the log hammerspoon/activity.lua keeps
-// (~/Library/Application Support/karabiner-config/activity.tsv: one line per
+// (~/Library/Application Support/desk/activity.tsv: one line per
 // change of frontmost app or window title, plus idle / stop / start markers)
 // and prints, for today or the last N days: active time per app, time on the
 // distractions named below, and focus: stretches of unbroken time in the work
@@ -36,7 +36,7 @@ const LONG_BREAK = 600; // a "quick check" that ran past this gets listed
 
 type Span = { start: number; end: number; bundle: string; app: string; title: string };
 
-const LOG = process.env.ACTIVITY_LOG ?? path.join(os.homedir(), "Library/Application Support/karabiner-config/activity.tsv");
+const LOG = process.env.ACTIVITY_LOG ?? path.join(os.homedir(), "Library/Application Support/desk/activity.tsv");
 const days = Math.max(1, Number(process.argv[2]) || 1);
 const midnight = new Date();
 midnight.setHours(0, 0, 0, 0);

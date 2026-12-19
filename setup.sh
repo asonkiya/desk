@@ -37,7 +37,7 @@ say "Installing node dependencies"
 # --- personalize hardcoded absolute paths -----------------------------------
 # The committed files carry the author's repo path and Apple-Silicon brew
 # prefix; rewrite them for this machine. No-op when they already match.
-OLD_REPO="/Users/aryaman/github/karabiner-config"
+OLD_REPO="/Users/aryaman/github/desk"
 OLD_BREW="/opt/homebrew"
 BREW_PREFIX="$({ command -v brew >/dev/null && brew --prefix; } || echo /opt/homebrew)"
 if [ "$REPO" != "$OLD_REPO" ] || [ "$BREW_PREFIX" != "$OLD_BREW" ]; then
@@ -52,7 +52,7 @@ fi
 # destinations are watched directories (e.g. SwiftBar's plugin folder, which
 # executes every executable file in it — a sibling backup would show up as a
 # duplicate menubar item).
-BACKUP_DIR="$HOME/.karabiner-config-backups/$TS"
+BACKUP_DIR="$HOME/.desk-backups/$TS"
 link() {
         local target="$1" linkpath="$2"
         if [ -L "$linkpath" ] && [ "$(readlink "$linkpath")" = "$target" ]; then
@@ -107,7 +107,7 @@ fi
 # Rebuilds karabiner.json at login so a git pull never leaves Karabiner
 # running a stale config.
 say "Installing login build LaunchAgent"
-PLIST="$HOME/Library/LaunchAgents/com.karabiner-config.build.plist"
+PLIST="$HOME/Library/LaunchAgents/com.desk.build.plist"
 NODE_BIN="$(command -v node)"
 YARN_BIN="$(command -v yarn)"
 mkdir -p "$HOME/Library/LaunchAgents"
@@ -117,7 +117,7 @@ cat > "$PLIST" <<EOF
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.karabiner-config.build</string>
+    <string>com.desk.build</string>
     <key>ProgramArguments</key>
     <array>
         <string>$NODE_BIN</string>
@@ -150,7 +150,7 @@ launchctl bootstrap "gui/$(id -u)" "$PLIST"
 # alive by a LaunchAgent, like the build agent above. Re-run setup.sh after
 # pulling changes to hud/.
 HUD_BIN="$REPO/hud/.build/release/karabiner-hud"
-HUD_PLIST="$HOME/Library/LaunchAgents/com.karabiner-config.hud.plist"
+HUD_PLIST="$HOME/Library/LaunchAgents/com.desk.hud.plist"
 if $HAVE_SWIFT; then
         say "Building the native HUD (hud/)"
         if (cd "$REPO/hud" && swift build -c release >/tmp/karabiner-hud-build.log 2>&1); then
@@ -161,7 +161,7 @@ if $HAVE_SWIFT; then
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.karabiner-config.hud</string>
+    <string>com.desk.hud</string>
     <key>ProgramArguments</key>
     <array>
         <string>$HUD_BIN</string>

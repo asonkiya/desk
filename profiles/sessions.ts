@@ -8,7 +8,7 @@ import { HyperKeySublayer } from "../utils";
 // the projects (dirs with a .envrc under its ROOTS) that have no session
 // yet; one opens an iTerm2 window there and the .envrc does the rest.
 // normal.ts offers it inside iTerm2 in any mode, and anywhere in Programming.
-const SESSIONS_PY = "/Users/aryaman/github/karabiner-config/tmux/sessions.py";
+const SESSIONS_PY = "/Users/aryaman/github/desk/tmux/sessions.py";
 
 // The keys sessions.py hands out (KEYS there), in the same order: no j
 // (held) and no n (the step).

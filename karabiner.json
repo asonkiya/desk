@@ -7572,7 +7572,7 @@
                     }
                   },
                   {
-                    "shell_command": "open raycast://extensions/asonkiya/karabiner-config-widgets/sessions"
+                    "shell_command": "open raycast://extensions/asonkiya/desk/sessions"
                   }
                 ],
                 "description": "Claude sessions",
@@ -7620,7 +7620,7 @@
                     }
                   },
                   {
-                    "shell_command": "open raycast://extensions/asonkiya/karabiner-config-widgets/tmux-sessions"
+                    "shell_command": "open raycast://extensions/asonkiya/desk/tmux-sessions"
                   }
                 ],
                 "description": "tmux sessions",
@@ -7668,7 +7668,7 @@
                     }
                   },
                   {
-                    "shell_command": "open raycast://extensions/asonkiya/karabiner-config-widgets/projects"
+                    "shell_command": "open raycast://extensions/asonkiya/desk/projects"
                   }
                 ],
                 "description": "Projects",
@@ -10885,7 +10885,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove 1"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove 1"
                   },
                   {
                     "set_variable": {
@@ -10934,7 +10934,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove 2"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove 2"
                   },
                   {
                     "set_variable": {
@@ -10983,7 +10983,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove 3"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove 3"
                   },
                   {
                     "set_variable": {
@@ -11032,7 +11032,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove 4"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove 4"
                   },
                   {
                     "set_variable": {
@@ -11081,7 +11081,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove 5"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove 5"
                   },
                   {
                     "set_variable": {
@@ -11130,7 +11130,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove 6"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove 6"
                   },
                   {
                     "set_variable": {
@@ -11179,7 +11179,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove 7"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove 7"
                   },
                   {
                     "set_variable": {
@@ -11228,7 +11228,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove 0"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove 0"
                   },
                   {
                     "set_variable": {
@@ -11277,7 +11277,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove s"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove s"
                   },
                   {
                     "set_variable": {
@@ -11326,7 +11326,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove d"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove d"
                   },
                   {
                     "set_variable": {
@@ -11375,7 +11375,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove q"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove q"
                   },
                   {
                     "set_variable": {
@@ -11424,7 +11424,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove w"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove w"
                   },
                   {
                     "set_variable": {
@@ -11473,7 +11473,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py remove r"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py remove r"
                   },
                   {
                     "set_variable": {
@@ -12016,7 +12016,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/trivia/games.py add"
+                    "shell_command": "/Users/aryaman/github/desk/trivia/games.py add"
                   }
                 ],
                 "type": "basic",
@@ -12145,7 +12145,7 @@
                 ],
                 "to_if_alone": [
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py last"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py last"
                   }
                 ],
                 "parameters": {
@@ -12402,7 +12402,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new a"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new a"
                   },
                   {
                     "set_variable": {
@@ -12451,7 +12451,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new b"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new b"
                   },
                   {
                     "set_variable": {
@@ -12500,7 +12500,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new c"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new c"
                   },
                   {
                     "set_variable": {
@@ -12549,7 +12549,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new d"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new d"
                   },
                   {
                     "set_variable": {
@@ -12598,7 +12598,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new e"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new e"
                   },
                   {
                     "set_variable": {
@@ -12647,7 +12647,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new f"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new f"
                   },
                   {
                     "set_variable": {
@@ -12696,7 +12696,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new g"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new g"
                   },
                   {
                     "set_variable": {
@@ -12745,7 +12745,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new h"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new h"
                   },
                   {
                     "set_variable": {
@@ -12794,7 +12794,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new i"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new i"
                   },
                   {
                     "set_variable": {
@@ -12843,7 +12843,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new k"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new k"
                   },
                   {
                     "set_variable": {
@@ -12892,7 +12892,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new l"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new l"
                   },
                   {
                     "set_variable": {
@@ -12941,7 +12941,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new m"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new m"
                   },
                   {
                     "set_variable": {
@@ -12990,7 +12990,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new o"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new o"
                   },
                   {
                     "set_variable": {
@@ -13039,7 +13039,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new p"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new p"
                   },
                   {
                     "set_variable": {
@@ -13088,7 +13088,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new q"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new q"
                   },
                   {
                     "set_variable": {
@@ -13137,7 +13137,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new r"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new r"
                   },
                   {
                     "set_variable": {
@@ -13186,7 +13186,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new s"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new s"
                   },
                   {
                     "set_variable": {
@@ -13235,7 +13235,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new t"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new t"
                   },
                   {
                     "set_variable": {
@@ -13284,7 +13284,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new u"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new u"
                   },
                   {
                     "set_variable": {
@@ -13333,7 +13333,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new v"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new v"
                   },
                   {
                     "set_variable": {
@@ -13382,7 +13382,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new w"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new w"
                   },
                   {
                     "set_variable": {
@@ -13431,7 +13431,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new x"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new x"
                   },
                   {
                     "set_variable": {
@@ -13480,7 +13480,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new y"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new y"
                   },
                   {
                     "set_variable": {
@@ -13529,7 +13529,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new z"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new z"
                   },
                   {
                     "set_variable": {
@@ -13578,7 +13578,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 1"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 1"
                   },
                   {
                     "set_variable": {
@@ -13627,7 +13627,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 2"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 2"
                   },
                   {
                     "set_variable": {
@@ -13676,7 +13676,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 3"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 3"
                   },
                   {
                     "set_variable": {
@@ -13725,7 +13725,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 4"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 4"
                   },
                   {
                     "set_variable": {
@@ -13774,7 +13774,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 5"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 5"
                   },
                   {
                     "set_variable": {
@@ -13823,7 +13823,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 6"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 6"
                   },
                   {
                     "set_variable": {
@@ -13872,7 +13872,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 7"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 7"
                   },
                   {
                     "set_variable": {
@@ -13921,7 +13921,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 8"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 8"
                   },
                   {
                     "set_variable": {
@@ -13970,7 +13970,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 9"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 9"
                   },
                   {
                     "set_variable": {
@@ -14019,7 +14019,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 0"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 0"
                   },
                   {
                     "set_variable": {
@@ -14068,7 +14068,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go a"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go a"
                   }
                 ],
                 "type": "basic",
@@ -14106,7 +14106,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go b"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go b"
                   }
                 ],
                 "type": "basic",
@@ -14144,7 +14144,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go c"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go c"
                   }
                 ],
                 "type": "basic",
@@ -14182,7 +14182,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go d"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go d"
                   }
                 ],
                 "type": "basic",
@@ -14220,7 +14220,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go e"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go e"
                   }
                 ],
                 "type": "basic",
@@ -14258,7 +14258,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go f"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go f"
                   }
                 ],
                 "type": "basic",
@@ -14296,7 +14296,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go g"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go g"
                   }
                 ],
                 "type": "basic",
@@ -14334,7 +14334,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go h"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go h"
                   }
                 ],
                 "type": "basic",
@@ -14372,7 +14372,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go i"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go i"
                   }
                 ],
                 "type": "basic",
@@ -14410,7 +14410,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go k"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go k"
                   }
                 ],
                 "type": "basic",
@@ -14448,7 +14448,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go l"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go l"
                   }
                 ],
                 "type": "basic",
@@ -14486,7 +14486,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go m"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go m"
                   }
                 ],
                 "type": "basic",
@@ -14524,7 +14524,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go o"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go o"
                   }
                 ],
                 "type": "basic",
@@ -14562,7 +14562,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go p"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go p"
                   }
                 ],
                 "type": "basic",
@@ -14600,7 +14600,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go q"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go q"
                   }
                 ],
                 "type": "basic",
@@ -14638,7 +14638,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go r"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go r"
                   }
                 ],
                 "type": "basic",
@@ -14676,7 +14676,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go s"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go s"
                   }
                 ],
                 "type": "basic",
@@ -14714,7 +14714,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go t"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go t"
                   }
                 ],
                 "type": "basic",
@@ -14752,7 +14752,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go u"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go u"
                   }
                 ],
                 "type": "basic",
@@ -14790,7 +14790,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go v"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go v"
                   }
                 ],
                 "type": "basic",
@@ -14828,7 +14828,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go w"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go w"
                   }
                 ],
                 "type": "basic",
@@ -14866,7 +14866,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go x"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go x"
                   }
                 ],
                 "type": "basic",
@@ -14904,7 +14904,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go y"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go y"
                   }
                 ],
                 "type": "basic",
@@ -14942,7 +14942,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go z"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go z"
                   }
                 ],
                 "type": "basic",
@@ -14980,7 +14980,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 1"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 1"
                   }
                 ],
                 "type": "basic",
@@ -15018,7 +15018,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 2"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 2"
                   }
                 ],
                 "type": "basic",
@@ -15056,7 +15056,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 3"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 3"
                   }
                 ],
                 "type": "basic",
@@ -15094,7 +15094,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 4"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 4"
                   }
                 ],
                 "type": "basic",
@@ -15132,7 +15132,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 5"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 5"
                   }
                 ],
                 "type": "basic",
@@ -15170,7 +15170,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 6"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 6"
                   }
                 ],
                 "type": "basic",
@@ -15208,7 +15208,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 7"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 7"
                   }
                 ],
                 "type": "basic",
@@ -15246,7 +15246,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 8"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 8"
                   }
                 ],
                 "type": "basic",
@@ -15284,7 +15284,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 9"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 9"
                   }
                 ],
                 "type": "basic",
@@ -15322,7 +15322,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 0"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 0"
                   }
                 ],
                 "type": "basic",
@@ -15451,7 +15451,7 @@
                 ],
                 "to_if_alone": [
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py last"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py last"
                   }
                 ],
                 "parameters": {
@@ -15710,7 +15710,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new a"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new a"
                   },
                   {
                     "set_variable": {
@@ -15761,7 +15761,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new b"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new b"
                   },
                   {
                     "set_variable": {
@@ -15812,7 +15812,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new c"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new c"
                   },
                   {
                     "set_variable": {
@@ -15863,7 +15863,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new d"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new d"
                   },
                   {
                     "set_variable": {
@@ -15914,7 +15914,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new e"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new e"
                   },
                   {
                     "set_variable": {
@@ -15965,7 +15965,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new f"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new f"
                   },
                   {
                     "set_variable": {
@@ -16016,7 +16016,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new g"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new g"
                   },
                   {
                     "set_variable": {
@@ -16067,7 +16067,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new h"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new h"
                   },
                   {
                     "set_variable": {
@@ -16118,7 +16118,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new i"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new i"
                   },
                   {
                     "set_variable": {
@@ -16169,7 +16169,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new k"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new k"
                   },
                   {
                     "set_variable": {
@@ -16220,7 +16220,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new l"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new l"
                   },
                   {
                     "set_variable": {
@@ -16271,7 +16271,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new m"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new m"
                   },
                   {
                     "set_variable": {
@@ -16322,7 +16322,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new o"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new o"
                   },
                   {
                     "set_variable": {
@@ -16373,7 +16373,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new p"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new p"
                   },
                   {
                     "set_variable": {
@@ -16424,7 +16424,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new q"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new q"
                   },
                   {
                     "set_variable": {
@@ -16475,7 +16475,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new r"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new r"
                   },
                   {
                     "set_variable": {
@@ -16526,7 +16526,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new s"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new s"
                   },
                   {
                     "set_variable": {
@@ -16577,7 +16577,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new t"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new t"
                   },
                   {
                     "set_variable": {
@@ -16628,7 +16628,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new u"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new u"
                   },
                   {
                     "set_variable": {
@@ -16679,7 +16679,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new v"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new v"
                   },
                   {
                     "set_variable": {
@@ -16730,7 +16730,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new w"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new w"
                   },
                   {
                     "set_variable": {
@@ -16781,7 +16781,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new x"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new x"
                   },
                   {
                     "set_variable": {
@@ -16832,7 +16832,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new y"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new y"
                   },
                   {
                     "set_variable": {
@@ -16883,7 +16883,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new z"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new z"
                   },
                   {
                     "set_variable": {
@@ -16934,7 +16934,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 1"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 1"
                   },
                   {
                     "set_variable": {
@@ -16985,7 +16985,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 2"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 2"
                   },
                   {
                     "set_variable": {
@@ -17036,7 +17036,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 3"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 3"
                   },
                   {
                     "set_variable": {
@@ -17087,7 +17087,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 4"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 4"
                   },
                   {
                     "set_variable": {
@@ -17138,7 +17138,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 5"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 5"
                   },
                   {
                     "set_variable": {
@@ -17189,7 +17189,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 6"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 6"
                   },
                   {
                     "set_variable": {
@@ -17240,7 +17240,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 7"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 7"
                   },
                   {
                     "set_variable": {
@@ -17291,7 +17291,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 8"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 8"
                   },
                   {
                     "set_variable": {
@@ -17342,7 +17342,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 9"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 9"
                   },
                   {
                     "set_variable": {
@@ -17393,7 +17393,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py new 0"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py new 0"
                   },
                   {
                     "set_variable": {
@@ -17444,7 +17444,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go a"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go a"
                   }
                 ],
                 "type": "basic",
@@ -17484,7 +17484,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go b"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go b"
                   }
                 ],
                 "type": "basic",
@@ -17524,7 +17524,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go c"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go c"
                   }
                 ],
                 "type": "basic",
@@ -17564,7 +17564,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go d"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go d"
                   }
                 ],
                 "type": "basic",
@@ -17604,7 +17604,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go e"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go e"
                   }
                 ],
                 "type": "basic",
@@ -17644,7 +17644,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go f"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go f"
                   }
                 ],
                 "type": "basic",
@@ -17684,7 +17684,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go g"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go g"
                   }
                 ],
                 "type": "basic",
@@ -17724,7 +17724,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go h"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go h"
                   }
                 ],
                 "type": "basic",
@@ -17764,7 +17764,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go i"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go i"
                   }
                 ],
                 "type": "basic",
@@ -17804,7 +17804,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go k"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go k"
                   }
                 ],
                 "type": "basic",
@@ -17844,7 +17844,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go l"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go l"
                   }
                 ],
                 "type": "basic",
@@ -17884,7 +17884,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go m"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go m"
                   }
                 ],
                 "type": "basic",
@@ -17924,7 +17924,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go o"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go o"
                   }
                 ],
                 "type": "basic",
@@ -17964,7 +17964,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go p"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go p"
                   }
                 ],
                 "type": "basic",
@@ -18004,7 +18004,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go q"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go q"
                   }
                 ],
                 "type": "basic",
@@ -18044,7 +18044,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go r"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go r"
                   }
                 ],
                 "type": "basic",
@@ -18084,7 +18084,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go s"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go s"
                   }
                 ],
                 "type": "basic",
@@ -18124,7 +18124,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go t"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go t"
                   }
                 ],
                 "type": "basic",
@@ -18164,7 +18164,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go u"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go u"
                   }
                 ],
                 "type": "basic",
@@ -18204,7 +18204,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go v"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go v"
                   }
                 ],
                 "type": "basic",
@@ -18244,7 +18244,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go w"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go w"
                   }
                 ],
                 "type": "basic",
@@ -18284,7 +18284,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go x"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go x"
                   }
                 ],
                 "type": "basic",
@@ -18324,7 +18324,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go y"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go y"
                   }
                 ],
                 "type": "basic",
@@ -18364,7 +18364,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go z"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go z"
                   }
                 ],
                 "type": "basic",
@@ -18404,7 +18404,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 1"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 1"
                   }
                 ],
                 "type": "basic",
@@ -18444,7 +18444,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 2"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 2"
                   }
                 ],
                 "type": "basic",
@@ -18484,7 +18484,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 3"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 3"
                   }
                 ],
                 "type": "basic",
@@ -18524,7 +18524,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 4"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 4"
                   }
                 ],
                 "type": "basic",
@@ -18564,7 +18564,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 5"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 5"
                   }
                 ],
                 "type": "basic",
@@ -18604,7 +18604,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 6"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 6"
                   }
                 ],
                 "type": "basic",
@@ -18644,7 +18644,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 7"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 7"
                   }
                 ],
                 "type": "basic",
@@ -18684,7 +18684,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 8"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 8"
                   }
                 ],
                 "type": "basic",
@@ -18724,7 +18724,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 9"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 9"
                   }
                 ],
                 "type": "basic",
@@ -18764,7 +18764,7 @@
                     }
                   },
                   {
-                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py go 0"
+                    "shell_command": "/Users/aryaman/github/desk/tmux/sessions.py go 0"
                   }
                 ],
                 "type": "basic",

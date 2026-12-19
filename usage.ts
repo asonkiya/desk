@@ -1,7 +1,7 @@
 // `yarn usage [days]` — which bindings get pressed, and which never do.
 //
 // The overlay agent (hud/ Usage.swift) appends one line per binding press to
-// ~/Library/Application Support/karabiner-config/usage.tsv: time, mode, menu,
+// ~/Library/Application Support/desk/usage.tsv: time, mode, menu,
 // key code, frontmost app. This counts those lines against
 // hammerspoon/sublayers.json (the same per-mode menus the HUD draws), so a
 // press is named the way the wheel names it and anything on a wheel that has
@@ -15,7 +15,7 @@ type Item = { key: string; code: string; label: string; group?: boolean; app?: s
 type Menu = { title: string; items: Item[]; provider?: string };
 type Data = Record<string, Record<string, Menu>>;
 
-const LOG = process.env.USAGE_LOG ?? path.join(os.homedir(), "Library/Application Support/karabiner-config/usage.tsv");
+const LOG = process.env.USAGE_LOG ?? path.join(os.homedir(), "Library/Application Support/desk/usage.tsv");
 const data: Data = JSON.parse(fs.readFileSync("hammerspoon/sublayers.json", "utf8"));
 
 const keyLabel = (code: string) => ({ hyphen: "-", equal_sign: "=", spacebar: "Space" }[code] ?? code.toUpperCase());

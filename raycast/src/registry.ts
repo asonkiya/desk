@@ -1,4 +1,4 @@
-// The project registry: ~/Library/Application Support/karabiner-config/projects.json,
+// The project registry: ~/Library/Application Support/desk/projects.json,
 // a hand-editable list of {name, path, hide?}. `scan` only ever adds folders it
 // has not seen; it never renames, reorders or removes an entry, so the list is
 // what you made it. A project's tmux session is the one its .envrc creates
@@ -13,7 +13,7 @@ import { ENV, go, sessionKeys, tmuxSessions } from "./tmux";
 
 const run = promisify(execFile);
 const HOME = os.homedir();
-const REGISTRY = path.join(HOME, "Library/Application Support/karabiner-config/projects.json");
+const REGISTRY = path.join(HOME, "Library/Application Support/desk/projects.json");
 // Where projects live (tmux/sessions.py ROOTS).
 const ROOTS = [path.join(HOME, "Documents/Programming"), path.join(HOME, "github")];
 

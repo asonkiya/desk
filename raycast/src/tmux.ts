@@ -11,7 +11,7 @@ const run = promisify(execFile);
 // tmux prints the tabs in a -F format as "_", and nothing below can be split.
 export const ENV = { ...process.env, PATH: "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin", LC_ALL: "en_US.UTF-8" };
 // The permanent Hyper+J key of each session name; sessions.py owns the file.
-const KEYFILE = path.join(os.homedir(), "Library/Application Support/karabiner-config/session-keys.json");
+const KEYFILE = path.join(os.homedir(), "Library/Application Support/desk/session-keys.json");
 
 export type TmuxSession = {
   name: string;

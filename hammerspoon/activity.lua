@@ -2,7 +2,7 @@
 -- Local activity log: what was in front, and when. One line each time the
 -- frontmost app or its window title changes, plus markers for going idle and
 -- for Hammerspoon stopping, appended to
---   ~/Library/Application Support/karabiner-config/activity.tsv
+--   ~/Library/Application Support/desk/activity.tsv
 -- as  time <tab> event <tab> bundle id <tab> app <tab> mode <tab> title.
 -- `yarn activity` (activity.ts) turns it into time per app, focus stretches
 -- and breaks. Nothing leaves this Mac; titles are logged as they are.
@@ -19,7 +19,7 @@
 
 local POLL = 2          -- seconds between looks
 local IDLE = 180        -- seconds without input before the time counts as idle
-local DIR = os.getenv("HOME") .. "/Library/Application Support/karabiner-config"
+local DIR = os.getenv("HOME") .. "/Library/Application Support/desk"
 local PATH = DIR .. "/activity.tsv"
 
 _G.activity = _G.activity or {}
