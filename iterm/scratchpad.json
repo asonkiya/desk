@@ -4,7 +4,7 @@
       "Name": "Scratchpad",
       "Guid": "karabiner-scratchpad-nvim",
       "Custom Command": "Yes",
-      "Command": "/bin/zsh -lc \"exec /opt/homebrew/bin/nvim -c 'luafile /Users/aryaman/github/desk/iterm/scratchpad.lua' /Users/aryaman/scratch.md\"",
+      "Command": "/bin/zsh -lc \"exec nvim -c 'luafile ~/.config/karabiner/iterm/scratchpad.lua' ~/scratch.md\"",
       "Rows": 9,
       "Columns": 70,
       "Window Type": 12,

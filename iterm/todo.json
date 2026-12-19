@@ -4,7 +4,7 @@
       "Name": "Todo",
       "Guid": "karabiner-todo-nvim",
       "Custom Command": "Yes",
-      "Command": "/bin/zsh -lc \"exec /opt/homebrew/bin/nvim -c 'luafile /Users/aryaman/github/desk/iterm/todo.lua'\"",
+      "Command": "/bin/zsh -lc \"exec nvim -c 'luafile ~/.config/karabiner/iterm/todo.lua'\"",
       "Rows": 12,
       "Columns": 70,
       "Window Type": 12,

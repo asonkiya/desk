@@ -14,7 +14,12 @@ export function profilesToConfig(profiles: Profile[]): string {
 }
 
 /** The Hammerspoon CLI (talks to the running instance over hs.ipc). */
-export const HS_CLI = "/opt/homebrew/bin/hs";
+// Machine-independent paths only: karabiner.json is committed, so nothing in it
+// may name a home folder, the repo's location or a Homebrew prefix. The repo is
+// reached through the ~/.config/karabiner link setup.sh makes (Karabiner runs
+// shell commands with /bin/sh, which expands $HOME), and hs lives in the app.
+export const REPO = '"$HOME/.config/karabiner"';
+export const HS_CLI = "/Applications/Hammerspoon.app/Contents/Frameworks/hs/hs";
 
 /**
  * A `to` event that runs a Lua snippet inside Hammerspoon over hs.ipc.
@@ -900,7 +905,7 @@ export function cmdSublayer(own: KeyCode): { [key_code in KeyCode]?: LayerComman
  *     run("open -a 'Preview.app'"),
  *   ])
  */
-const CLICLICK = "/opt/homebrew/bin/cliclick";
+export const CLICLICK = "PATH=/opt/homebrew/bin:/usr/local/bin:$PATH cliclick";
 
 type ChainStep =
         | { type: "key"; key: string; modifiers?: string[] }

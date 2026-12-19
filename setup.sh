@@ -74,19 +74,10 @@ command -v nvim >/dev/null || warn "nvim not found — the scratchpad/ideas wind
 say "Installing node dependencies"
 (cd "$REPO" && yarn install --silent --non-interactive >/dev/null)
 
-# --- personalize hardcoded absolute paths -----------------------------------
-# The committed files carry the author's repo path and Apple-Silicon brew
-# prefix; rewrite them for this machine. No-op when they already match.
-OLD_REPO="/Users/aryaman/github/desk"
-OLD_HOME="/Users/aryaman"
-OLD_BREW="/opt/homebrew"
+# Nothing in the repo names this machine: commands reach it through the
+# ~/.config/karabiner link made below and $HOME, so a clone stays clean and
+# `git pull` never meets a local edit.
 BREW_PREFIX="$({ command -v brew >/dev/null && brew --prefix; } || echo /opt/homebrew)"
-if [ "$REPO" != "$OLD_REPO" ] || [ "$BREW_PREFIX" != "$OLD_BREW" ] || [ "$HOME" != "$OLD_HOME" ]; then
-        say "Personalizing paths (repo: $REPO, brew: $BREW_PREFIX)"
-        for f in "$REPO"/iterm/*.json "$REPO"/iterm/*.lua "$REPO"/profiles/*.ts "$REPO"/utils.ts; do
-                sed -i '' -e "s|$OLD_REPO|$REPO|g" -e "s|$OLD_HOME/|$HOME/|g" -e "s|$OLD_BREW/bin|$BREW_PREFIX/bin|g" "$f"
-        done
-fi
 
 # --- symlinks (with backups) ------------------------------------------------
 # Backups go to a dedicated folder, NOT next to the original: some link

@@ -4,7 +4,7 @@
       "Name": "Ideas",
       "Guid": "karabiner-ideas-nvim",
       "Custom Command": "Yes",
-      "Command": "/bin/zsh -lc \"exec /opt/homebrew/bin/nvim -c 'luafile /Users/aryaman/github/desk/iterm/ideas.lua'\"",
+      "Command": "/bin/zsh -lc \"exec nvim -c 'luafile ~/.config/karabiner/iterm/ideas.lua'\"",
       "Rows": 9,
       "Columns": 70,
       "Window Type": 12,

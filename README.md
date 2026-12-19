@@ -5,6 +5,14 @@ that shows it, tmux sessions and projects one chord away, floating scratch
 windows, the editor and shell config behind them, and a log of what actually
 gets used. One `setup.sh` puts all of it on a new machine.
 
+> **Fair warning: this is built to be run by an LLM.** Almost all of it was
+> written, and is changed day to day, by telling Claude Code what I want.
+> `AGENTS.md` is the real manual, and it is written for the agent. You can edit
+> everything by hand, but the pieces are many and wired to each other (a
+> binding touches the keymap, the wheel data, the cheatsheet and sometimes a
+> script), so doing it that way is going to be a pain. Open the repo in a
+> coding agent and ask.
+
 It started as a [Karabiner-Elements](https://karabiner-elements.pqrs.org/)
 config (forked from [@mxstbr's](https://github.com/mxstbr/karabiner)) and
 outgrew the name. The rule it is built around: **nothing should need looking
@@ -150,17 +158,15 @@ Already have the tools? Clone and run `./setup.sh --keys-only` (or `--full`)
 directly. `setup.sh` is idempotent and remembers the choice. It:
 
 1. Checks dependencies and installs node modules
-2. Rewrites the hardcoded repo path, home folder and Homebrew prefix for your
-   machine
-3. Links configs into place: `~/.config/karabiner`, `~/.hammerspoon`, the
+2. Links configs into place: `~/.config/karabiner`, `~/.hammerspoon`, the
    iTerm dynamic profiles, the SwiftBar plugin and the Claude skills; with
    `--full` also `~/.config/nvim`, `~/.tmux.conf`, the zsh files and the
    global git ignore
-4. Installs two LaunchAgents: `com.desk.build` rebuilds `karabiner.json` at
+3. Installs two LaunchAgents: `com.desk.build` rebuilds `karabiner.json` at
    login, `com.desk.hud` builds and keeps the wheel running (log:
    `/tmp/karabiner-hud.log`)
-5. Installs the Desk extension into Raycast
-6. Runs the first build and reloads Karabiner and Hammerspoon
+4. Installs the Desk extension into Raycast
+5. Runs the first build and reloads Karabiner and Hammerspoon
 
 Then follow the printed steps. They are the parts macOS will not let a script
 do: approving Karabiner's and Hammerspoon's permission prompts, adding the
@@ -173,6 +179,12 @@ places to change first: `profiles/normal.ts` (which app each key opens),
 and `TODO` in `iterm/todo.lua` (the Obsidian vault), and `ROOTS` in
 `tmux/sessions.py` and `raycast/src/registry.ts` (where your projects live).
 A binding for an app you do not have only prints a build warning.
+
+Nothing in the repo names a machine (commands reach it through the
+`~/.config/karabiner` link and `$HOME`), so an untouched clone stays clean and
+`install.sh` can update it. Once you change bindings, the generated
+`karabiner.json` and `CHEATSHEET.md` change with them: fork it, or expect to
+merge.
 
 ## Changing things
 

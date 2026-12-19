@@ -1,6 +1,6 @@
 import { readFileSync } from "fs";
 import { KarabinerRules, KeyCode } from "../types";
-import { bareKey, HudIcon, HyperKeySublayer, LayerCommand, whenMode, hyperNotHeld } from "../utils";
+import { REPO, bareKey, HudIcon, HyperKeySublayer, LayerCommand, whenMode, hyperNotHeld } from "../utils";
 
 // The daily games. They live in trivia/games.json rather than here so that
 // trivia/games.py can add one (the frontmost browser tab, next free key) or
@@ -9,7 +9,7 @@ import { bareKey, HudIcon, HyperKeySublayer, LayerCommand, whenMode, hyperNotHel
 type Game = { key: KeyCode; name: string; url: string; icon?: HudIcon };
 export const games: Game[] = JSON.parse(readFileSync(new URL("../trivia/games.json", import.meta.url), "utf8"));
 
-const GAMES_PY = "/Users/aryaman/github/desk/trivia/games.py";
+const GAMES_PY = `${REPO}/trivia/games.py`;
 
 function play(g: Game): LayerCommand {
         return { description: g.name, icon: g.icon, to: [{ shell_command: `open ${g.url}` }] };

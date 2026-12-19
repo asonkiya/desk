@@ -1,5 +1,5 @@
 import { KarabinerRules, Profile } from "../types";
-import { createHyperSubLayers, app, open,
+import { HS_CLI, createHyperSubLayers, app, open,
         deviceKeys, deviceWheelHold, NAGA_IDENTIFIERS, NAGA_DEVICE_SETTINGS, window, cmdSublayer, switchMode, appAndSwitchMode, whenNormal, whenMode, hudEvent, keysWheelHold, browser, whenNotMode } from "../utils";
 import { vimMode, vimModeRules } from "./vim-mode";
 import { programmingRules } from "./programming";
@@ -312,7 +312,7 @@ const rules: KarabinerRules[] = [
                         icon: { symbol: "square.and.pencil" },
                         to: [
                                 { key_code: "f18" },
-                                { shell_command: `/opt/homebrew/bin/hs -c "scratchCenter()"` },
+                                { shell_command: `${HS_CLI} -c "scratchCenter()"` },
                         ],
                 },
                 // i = "Ideas" capture. Sends F19 (summoning the iTerm "Ideas"
@@ -324,7 +324,7 @@ const rules: KarabinerRules[] = [
                         icon: { symbol: "lightbulb" },
                         to: [
                                 { key_code: "f19" },
-                                { shell_command: `/opt/homebrew/bin/hs -c "hotkeyCenter('Ideas')"` },
+                                { shell_command: `${HS_CLI} -c "hotkeyCenter('Ideas')"` },
                         ],
                 },
                 // t = "Todo" list. Sends F20 (summoning the iTerm "Todo" hotkey
@@ -335,7 +335,7 @@ const rules: KarabinerRules[] = [
                         icon: { symbol: "checklist" },
                         to: [
                                 { key_code: "f20" },
-                                { shell_command: `/opt/homebrew/bin/hs -c "hotkeyCenter('Todo')"` },
+                                { shell_command: `${HS_CLI} -c "hotkeyCenter('Todo')"` },
                         ],
                 },
                 // = / - = pinch-to-zoom via synthetic magnify gestures (real
@@ -345,12 +345,12 @@ const rules: KarabinerRules[] = [
                 equal_sign: {
                         description: "Zoom in (pinch gesture)",
                         icon: { symbol: "plus.magnifyingglass" },
-                        to: [{ shell_command: `/opt/homebrew/bin/hs -c "zoom('in')"` }],
+                        to: [{ shell_command: `${HS_CLI} -c "zoom('in')"` }],
                 },
                 hyphen: {
                         description: "Zoom out (pinch gesture)",
                         icon: { symbol: "minus.magnifyingglass" },
-                        to: [{ shell_command: `/opt/homebrew/bin/hs -c "zoom('out')"` }],
+                        to: [{ shell_command: `${HS_CLI} -c "zoom('out')"` }],
                 },
                 // l = "L"ookup. Plain opens: with Zen's Settings > Links sending links
                 // from other apps to a Little Window, each lands in one.

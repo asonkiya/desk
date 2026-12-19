@@ -1,5 +1,5 @@
 import { KeyCode } from "../types";
-import { HyperKeySublayer } from "../utils";
+import { HyperKeySublayer, REPO } from "../utils";
 
 // Hyper+J: the live tmux sessions as a wheel, one key each, computed when the
 // wheel is shown by tmux/sessions.py (which also answers the key presses, so
@@ -8,7 +8,7 @@ import { HyperKeySublayer } from "../utils";
 // the projects (dirs with a .envrc under its ROOTS) that have no session
 // yet; one builds its session in the background from the .envrc and switches to it.
 // normal.ts offers it inside iTerm2 in any mode, and anywhere in Programming.
-const SESSIONS_PY = "/Users/aryaman/github/desk/tmux/sessions.py";
+const SESSIONS_PY = `${REPO}/tmux/sessions.py`;
 
 // The keys sessions.py hands out (KEYS there), in the same order: no j
 // (held) and no n (the step).

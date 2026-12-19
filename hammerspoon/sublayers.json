@@ -994,12 +994,12 @@
           }
         }
       ],
-      "provider": "/Users/aryaman/github/desk/tmux/sessions.py list"
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
     },
     "j.n": {
       "title": "New session",
       "items": [],
-      "provider": "/Users/aryaman/github/desk/tmux/sessions.py projects"
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
     },
     "_top": {
       "title": "Hyper",
@@ -2051,12 +2051,12 @@
           }
         }
       ],
-      "provider": "/Users/aryaman/github/desk/tmux/sessions.py list"
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
     },
     "j.n": {
       "title": "New session",
       "items": [],
-      "provider": "/Users/aryaman/github/desk/tmux/sessions.py projects"
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
     },
     "_top": {
       "title": "Hyper",
@@ -2895,12 +2895,12 @@
           }
         }
       ],
-      "provider": "/Users/aryaman/github/desk/tmux/sessions.py list"
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
     },
     "j.n": {
       "title": "New session",
       "items": [],
-      "provider": "/Users/aryaman/github/desk/tmux/sessions.py projects"
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
     },
     "_top": {
       "title": "Hyper",
@@ -3734,12 +3734,12 @@
           }
         }
       ],
-      "provider": "/Users/aryaman/github/desk/tmux/sessions.py list"
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
     },
     "j.n": {
       "title": "New session",
       "items": [],
-      "provider": "/Users/aryaman/github/desk/tmux/sessions.py projects"
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
     },
     "_top": {
       "title": "Hyper",

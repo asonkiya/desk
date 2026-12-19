@@ -1,5 +1,5 @@
 import { KarabinerRules } from "../types";
-import { bareKey, browser, chain, key, keyCode, click, delay, run, nativeKey, whenMode, hyperNotHeld } from "../utils";
+import { CLICLICK, bareKey, browser, chain, key, keyCode, click, delay, run, nativeKey, whenMode, hyperNotHeld } from "../utils";
 
 // Reading mode: active while the `reading` variable is 1.
 // Bare keys (no Hyper) drive a screenshot-translate workflow. Gated so they
@@ -24,7 +24,7 @@ export const readingRules: KarabinerRules[] = [
         {
                 description: "Reading: 3 = Drag preview to translate",
                 manipulators: [bareKey("3", chain("Drag screenshot to translate", [
-                                run("/opt/homebrew/bin/cliclick dd:1970,1248 dm:1496,327 w:100 du:1496,327"),
+                                run(`${CLICLICK} dd:1970,1248 dm:1496,327 w:100 du:1496,327`),
                         ]), readingConds)],
         },
         {
@@ -44,13 +44,13 @@ export const readingRules: KarabinerRules[] = [
                                 delay(100),
                                 key("w"),
                                 // Take screenshot via cliclick key press
-                                run("/opt/homebrew/bin/cliclick kd:cmd,shift t:5 ku:cmd,shift"),
+                                run(`${CLICLICK} kd:cmd,shift t:5 ku:cmd,shift`),
                                 delay(100),
                                 // Press enter to capture
                                 keyCode(36),
                                 delay(700),
                                 // Drag preview to translate
-                                run("/opt/homebrew/bin/cliclick dd:1970,1248 dm:1496,327 w:100 du:1496,327"),
+                                run(`${CLICLICK} dd:1970,1248 dm:1496,327 w:100 du:1496,327`),
                         ]), readingConds)],
         },
 ];
