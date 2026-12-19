@@ -526,27 +526,27 @@
       "title": "Raycast",
       "items": [
         {
-          "key": "E",
-          "code": "e",
-          "label": "Raycast: emoji symbols · search emoji symbols",
+          "key": "C",
+          "code": "c",
+          "label": "Claude sessions",
           "icon": {
-            "bundle": "com.raycast.macos"
+            "symbol": "sparkles"
+          }
+        },
+        {
+          "key": "T",
+          "code": "t",
+          "label": "tmux sessions",
+          "icon": {
+            "symbol": "terminal"
           }
         },
         {
           "key": "P",
           "code": "p",
-          "label": "Raycast: raycast · confetti",
+          "label": "Projects",
           "icon": {
-            "bundle": "com.raycast.macos"
-          }
-        },
-        {
-          "key": "H",
-          "code": "h",
-          "label": "Raycast: clipboard history · clipboard history",
-          "icon": {
-            "bundle": "com.raycast.macos"
+            "symbol": "folder"
           }
         }
       ]

@@ -7566,19 +7566,67 @@
                     "send_user_command": {
                       "payload": {
                         "hud": "press",
-                        "code": "e",
+                        "code": "c",
                         "menu": "r"
                       }
                     }
                   },
                   {
-                    "shell_command": "open raycast://extensions/raycast/emoji-symbols/search-emoji-symbols"
+                    "shell_command": "open raycast://extensions/asonkiya/karabiner-config-widgets/sessions"
                   }
                 ],
-                "description": "Open raycast://extensions/raycast/emoji-symbols/search-emoji-symbols",
+                "description": "Claude sessions",
                 "type": "basic",
                 "from": {
-                  "key_code": "e",
+                  "key_code": "c",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "hyper_sublayer_r",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "programming",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "reading",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "trivia",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "send_user_command": {
+                      "payload": {
+                        "hud": "press",
+                        "code": "t",
+                        "menu": "r"
+                      }
+                    }
+                  },
+                  {
+                    "shell_command": "open raycast://extensions/asonkiya/karabiner-config-widgets/tmux-sessions"
+                  }
+                ],
+                "description": "tmux sessions",
+                "type": "basic",
+                "from": {
+                  "key_code": "t",
                   "modifiers": {
                     "optional": [
                       "any"
@@ -7620,61 +7668,13 @@
                     }
                   },
                   {
-                    "shell_command": "open raycast://extensions/raycast/raycast/confetti"
+                    "shell_command": "open raycast://extensions/asonkiya/karabiner-config-widgets/projects"
                   }
                 ],
-                "description": "Open raycast://extensions/raycast/raycast/confetti",
+                "description": "Projects",
                 "type": "basic",
                 "from": {
                   "key_code": "p",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "hyper_sublayer_r",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "programming",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "reading",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "trivia",
-                    "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "send_user_command": {
-                      "payload": {
-                        "hud": "press",
-                        "code": "h",
-                        "menu": "r"
-                      }
-                    }
-                  },
-                  {
-                    "shell_command": "open raycast://extensions/raycast/clipboard-history/clipboard-history"
-                  }
-                ],
-                "description": "Open raycast://extensions/raycast/clipboard-history/clipboard-history",
-                "type": "basic",
-                "from": {
-                  "key_code": "h",
                   "modifiers": {
                     "optional": [
                       "any"
@@ -12143,6 +12143,14 @@
                     }
                   }
                 ],
+                "to_if_alone": [
+                  {
+                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py last"
+                  }
+                ],
+                "parameters": {
+                  "basic.to_if_alone_timeout_milliseconds": 300
+                },
                 "conditions": [
                   {
                     "type": "variable_if",
@@ -15441,6 +15449,14 @@
                     }
                   }
                 ],
+                "to_if_alone": [
+                  {
+                    "shell_command": "/Users/aryaman/github/karabiner-config/tmux/sessions.py last"
+                  }
+                ],
+                "parameters": {
+                  "basic.to_if_alone_timeout_milliseconds": 300
+                },
                 "conditions": [
                   {
                     "type": "variable_if",

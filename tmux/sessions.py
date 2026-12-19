@@ -6,6 +6,8 @@
                            K (switch-client: one iTerm2 window, nothing is
                            detached or re-attached), or open a window attached
                            to it when no client exists
+    sessions.py last       switch that client back to the session it was on
+                           before (switch-client -l): tapping Hyper+J
     sessions.py projects   project directories with no session yet, as items
     sessions.py new K      open a new iTerm2 window in project K: its .envrc
                            bootstraps and attaches the session (direnv), or
@@ -176,6 +178,13 @@ def cmd_go(key):
     new_window(f"tmux attach -t '{name}'")
 
 
+def cmd_last():
+    tty = client()
+    if tty:
+        sh("tmux", "switch-client", "-c", tty, "-l")
+        focus_tty(tty)
+
+
 # ---- projects ---------------------------------------------------------------
 
 def project_session(path):
@@ -239,6 +248,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["list"]:
         cmd_list()
+    elif a == ["last"]:
+        cmd_last()
     elif a == ["projects"]:
         cmd_projects()
     elif len(a) == 2 and a[0] == "go":

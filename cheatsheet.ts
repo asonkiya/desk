@@ -1,7 +1,7 @@
 import fs from "fs";
 import { normalProfile } from "./profiles/normal";
 import { Manipulator, To, KarabinerRules } from "./types";
-import { HUD_DYNAMIC, HUD_ICONS, HudIcon, deviceMenu } from "./utils";
+import { HUD_DYNAMIC, HUD_ICONS, HudIcon, SUBLAYER_TAPS, deviceMenu } from "./utils";
 
 // ---------------------------------------------------------------------------
 // Cheatsheet generator
@@ -412,6 +412,13 @@ for (const rule of normalProfile.complex_modifications!.rules) {
                         if (icon && key) {
                                 const k = `${detectMode(conds)}:${key}`;
                                 if (!groupIcons.has(k)) groupIcons.set(k, icon);
+                        }
+                        // A tap of the sublayer key itself (utils.ts `tap`): a row, no wedge.
+                        const tap = SUBLAYER_TAPS.get(m);
+                        if (tap && key) {
+                                const data = modeData(detectMode(conds));
+                                if (!data.sublayers.has(key)) data.sublayers.set(key, []);
+                                data.sublayers.get(key)!.push({ key: "(tap, nothing else)", action: tap + appNote(conds) });
                         }
                         continue;
                 }

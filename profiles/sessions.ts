@@ -22,6 +22,12 @@ export const sessionsSublayer: HyperKeySublayer = {
                 keys: KEYS,
                 description: "Switch the terminal to that tmux session (each session keeps its key)",
         },
+        // A quick tap of J with nothing after it: back to the session this
+        // terminal was on before (tmux switch-client -l). Tap again to return.
+        tap: {
+                to: [{ shell_command: `${SESSIONS_PY} last` }],
+                description: "Back to the previous tmux session (tap again to return)",
+        },
         steps: {
                 n: {
                         description: "New session…",

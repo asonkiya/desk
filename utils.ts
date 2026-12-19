@@ -133,7 +133,17 @@ export type HyperKeySublayer = {
         steps?: { [key_code in KeyCode]?: SublayerStep };
         // Wedges computed at show time (tmux sessions); see DynamicMenu.
         dynamic?: DynamicMenu;
+        // Fired when the sublayer key is tapped and let go with nothing else
+        // pressed, inside TAP_MS (shorter than the wheel's hold, so holding to
+        // read the wheel and letting go does nothing). Hyper+J tap = last session.
+        tap?: LayerCommand;
 };
+
+/** How long a sublayer key can be down and still count as a `tap`. */
+export const TAP_MS = 300;
+
+/** Sublayer toggles that have a `tap` → its description (read by cheatsheet.ts). */
+export const SUBLAYER_TAPS = new WeakMap<Manipulator, string>();
 
 export type SublayerStep = {
         description: string;
@@ -157,7 +167,7 @@ export type DynamicMenu = { list: string; run: string; keys: KeyCode[]; descript
 export const HUD_DYNAMIC = new WeakMap<Manipulator, string>();
 
 /** HyperKeySublayer keys that aren't key bindings. */
-const SUBLAYER_META_KEYS = new Set(["hud", "icon", "order", "steps", "dynamic"]);
+const SUBLAYER_META_KEYS = new Set(["hud", "icon", "order", "steps", "dynamic", "tap"]);
 
 /** The HyperKeySublayer entries that are real key bindings (drops the meta keys). */
 function sublayerCommands(commands: HyperKeySublayer): KeyCode[] {
@@ -382,6 +392,10 @@ export function createHyperSubLayer(
                                         ? hudEvent({ hud: "hide" })
                                         : hudEvent({ hud: "show", layer: sublayer_key }),
                         ],
+                        ...(commands.tap && {
+                                to_if_alone: commands.tap.to,
+                                parameters: { "basic.to_if_alone_timeout_milliseconds": TAP_MS },
+                        }),
                         // This enables us to press other sublayer keys in the current sublayer
                         // (e.g. Hyper + O > M even though Hyper + M is also a sublayer)
                         // basically, only trigger a sublayer if no other sublayer is active
@@ -404,6 +418,7 @@ export function createHyperSubLayer(
                         ],
         };
         if (commands.icon) HUD_ICONS.set(toggle, commands.icon);
+        if (commands.tap) SUBLAYER_TAPS.set(toggle, commands.tap.description ?? "");
 
         const inLayer = (extra: NonNullable<Manipulator["conditions"]>): NonNullable<Manipulator["conditions"]> => [
                 { type: "variable_if", name: subLayerVariableName, value: 1 },

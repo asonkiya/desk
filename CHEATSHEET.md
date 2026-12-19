@@ -86,6 +86,7 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
+| `J (tap, nothing else)` | Back to the previous tmux session (tap again to return) _(iTerm2 only)_ |
 | `J <key on the wheel>` | Switch the terminal to that tmux session (each session keeps its key) _(iTerm2 only)_ |
 | `J N` | New session… _(iTerm2 only)_ |
 
@@ -196,9 +197,9 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
-| `R E` | Raycast: emoji symbols · search emoji symbols |
-| `R P` | Raycast: raycast · confetti |
-| `R H` | Raycast: clipboard history · clipboard history |
+| `R C` | Claude sessions |
+| `R T` | tmux sessions |
+| `R P` | Projects |
 
 ### `Hyper C` — Cmd passthrough
 
@@ -378,6 +379,7 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
+| `J (tap, nothing else)` | Back to the previous tmux session (tap again to return) |
 | `J <key on the wheel>` | Switch the terminal to that tmux session (each session keeps its key) |
 | `J N` | New session… |
 

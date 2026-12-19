@@ -77,7 +77,7 @@ function envrcSession(dir: string): string | undefined {
 
 /** The registry's visible projects, always in name order. */
 export async function projects(): Promise<Project[]> {
-  if (!fs.existsSync(REGISTRY)) scan();
+  scan(); // every time: a new folder is in the list without anyone asking
   const live = new Set((await tmuxSessions()).map((s) => s.name));
   const keys = sessionKeys();
   const entries = read().filter((e) => !e.hide && fs.existsSync(expand(e.path)));
