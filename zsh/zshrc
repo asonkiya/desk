@@ -1,0 +1,153 @@
+# Set up fzf key bindings and fuzzy completion
+source <(fzf --zsh)
+# Auto-attach or start tmux
+if [[ -z "$TMUX" ]]; then
+  tmux attach -t default 2>/dev/null || tmux new-session -s default
+fi
+
+autoload -Uz compinit
+compinit
+source <(ng completion script)
+export PATH="/usr/local/smlnj/bin:$PATH"
+alias n='nvim .'
+alias vim='nvim'
+alias f='nvim "$(fzf)"'
+alias c='clear'
+fd() {
+  local file
+  file=$(fzf) || return
+  cd "$(dirname "$file")"
+}
+
+
+ZSH_MARKS_FILE="$HOME/.zsh_marks"
+typeset -gA ZSH_MARKS
+
+if [[ -f "$ZSH_MARKS_FILE" ]]; then
+  source "$ZSH_MARKS_FILE"
+fi
+
+_save_zsh_marks() {
+  typeset -p ZSH_MARKS >| "$ZSH_MARKS_FILE"
+}
+
+marks() {
+  local k
+  for k in ${(k)ZSH_MARKS}; do
+    print -r -- "$k -> ${ZSH_MARKS[$k]}"
+  done | sort -n
+}
+
+g() {
+  local key="$1"
+  local sel dir
+
+  if [[ -z "$key" ]]; then
+    sel="$(marks | fzf --prompt="marks> " --height=40% --reverse)" || return 1
+    key="${sel%% *}"
+  fi
+
+  dir="${ZSH_MARKS[$key]}"
+  [[ -z "$dir" ]] && { echo "No mark set for [$key]"; return 1; }
+
+  cd "$dir"
+}
+
+m() {
+  local key="$1"
+
+  if [[ -z "$key" ]]; then
+    g
+    return $?
+  fi
+
+  ZSH_MARKS[$key]="$PWD"
+  _save_zsh_marks
+  echo "Marked [$key] -> $PWD"
+}
+
+CM_FILE="$HOME/.zsh_cmd_marks"
+typeset -gA CMDS
+
+if [[ -f "$CM_FILE" ]]; then
+  source "$CM_FILE"
+fi
+
+_save_cmd_marks() {
+  typeset -p CMDS >| "$CM_FILE"
+}
+
+cmls() {
+  local k
+  for k in ${(k)CMDS}; do
+    print -r -- "$k -> ${CMDS[$k]}"
+  done | sort
+}
+
+cr() {
+  local key="$1"
+
+  if [[ -z "$key" ]]; then
+    local sel
+    sel="$(cmls | fzf --prompt="cmds> " --height=40% --reverse)" || return 1
+    key="${sel%% *}"
+  fi
+
+  local cmd="${CMDS[$key]}"
+  [[ -z "$cmd" ]] && { echo "No command saved for [$key]"; return 1; }
+
+  print -r -- "Running [$key]: $cmd"
+  eval "$cmd"
+}
+
+cm() {
+  local key="$1"
+
+  if [[ -z "$key" ]]; then
+    cr
+    return $?
+  fi
+
+  local last_cmd
+  last_cmd="$(fc -ln -1)" || return 1
+  [[ -z "${last_cmd//[[:space:]]/}" ]] && { echo "Nothing to save."; return 1; }
+
+  CMDS[$key]="$last_cmd"
+  echo "Saved [$key] -> $last_cmd"
+}
+
+_save_all_marks() {
+  _save_zsh_marks
+  _save_cmd_marks
+}
+trap _save_all_marks EXIT
+trap _save_all_marks EXIT
+
+fdd() {
+  cd "$(find . -type d | fzf)"
+}
+
+
+tmuxf() {
+  local session
+
+  session=$(tmux ls 2>/dev/null \
+    | sed 's/:.*//' \
+    | fzf --prompt="tmux session> " --height=40% --reverse) || return
+
+  if [[ -z "$TMUX" ]]; then
+    tmux attach -t "$session"
+  else
+    tmux switch-client -t "$session"
+  fi
+}
+
+alias ta='tmuxf'
+
+bindkey -v
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && . "/opt/homebrew/opt/nvm/nvm.sh"
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && . "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+eval "$(direnv hook zsh)"
+
+. "$HOME/.local/bin/env"

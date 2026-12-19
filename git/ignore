@@ -1,0 +1,5 @@
+**/.claude/settings.local.json
+
+# Per-project nvim keys (desk: nvim/lua/project.lua). Local to this machine;
+# `git add -f .nvim.lua` in a repo that wants to share one.
+.nvim.lua

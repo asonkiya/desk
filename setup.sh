@@ -72,6 +72,24 @@ mkdir -p "$HOME/.config"
 link "$REPO" "$HOME/.config/karabiner"
 link "$REPO/hammerspoon" "$HOME/.hammerspoon"
 
+# tmux and zsh: desk leans on both (the status bar's mode readout, direnv's
+# hook that runs each project's .envrc), so they live here too.
+link "$REPO/tmux/tmux.conf" "$HOME/.tmux.conf"
+link "$REPO/zsh/zshrc" "$HOME/.zshrc"
+
+# nvim: the whole config (nvim/), and the global git ignore that keeps each
+# project's .nvim.lua (nvim/lua/project.lua) out of that project's commits.
+link "$REPO/nvim" "$HOME/.config/nvim"
+mkdir -p "$HOME/.config/git"
+link "$REPO/git/ignore" "$HOME/.config/git/ignore"
+
+# Claude Code skills that write what desk reads (tmux-envrc-setup: the .envrc
+# behind Hyper+J N and the Projects list).
+mkdir -p "$HOME/.claude/skills"
+for d in "$REPO"/skills/*/; do
+        link "${d%/}" "$HOME/.claude/skills/$(basename "$d")"
+done
+
 # The `hs` CLI: Karabiner's one-off chords (zoom, floating-window centering)
 # call it over hs.ipc. Hammerspoon ships the binary inside the app bundle and
 # normally symlinks it via hs.ipc.cliInstall(); do the same thing here so a
@@ -215,8 +233,9 @@ Done. Remaining manual steps:
   5. Ideas capture (Hyper+I) writes to "~/Documents/Obsidian Vault/Ideas"
      and the todo list (Hyper+T) to "~/Documents/Obsidian Vault/todo.md" —
      edit VAULT in iterm/ideas.lua / TODO in iterm/todo.lua if yours differ.
-  6. tmux users: append indicators/tmux-status.conf to your ~/.tmux.conf
-     for the mode readout.
+  6. ~/.tmux.conf and ~/.zshrc are now links to tmux/tmux.conf and
+     zsh/zshrc (the previous files, if any, are in the backup folder).
+     Open a new shell, and `tmux source-file ~/.tmux.conf` in a running tmux.
 
 Customize keybindings in profiles/*.ts, then `yarn watch` while iterating.
 EOF

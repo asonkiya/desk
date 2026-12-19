@@ -144,8 +144,17 @@ yarn watch   # rebuilds karabiner.json on every save
   hotkey); nvim-side behavior in `iterm/*.lua`. After editing a profile JSON,
   reload it with `touch -h` on its symlink in `DynamicProfiles/` — deleting
   and recreating the symlink makes iTerm silently drop the hotkey.
-- **Indicators**: `indicators/karabiner-profile.2s.sh` (SwiftBar),
-  `indicators/tmux-status.conf` (append to `~/.tmux.conf`).
+- **Indicators**: `indicators/karabiner-profile.2s.sh` (SwiftBar) and the
+  status bar in `tmux/tmux.conf`.
+- **Shell**: `tmux/tmux.conf` and `zsh/zshrc` are linked to `~/.tmux.conf`
+  and `~/.zshrc` by `setup.sh`.
+- **Neovim**: `nvim/` is the whole config (`~/.config/nvim`). A project adds
+  its own keys with a `.nvim.lua` at its root, under the rules in
+  `nvim/lua/project.lua`: keys only under `,`, with `r t b n o` meaning Run,
+  Test, Build, Next, Open everywhere. `git/ignore` (the global git ignore)
+  keeps those files out of each project's commits.
+- **Skills**: `skills/tmux-envrc-setup` (linked into `~/.claude/skills`)
+  writes the `.envrc` that Hyper+J and the Projects list read.
 - **Which-key HUD**: `hud/Sources/KarabinerHUD/Theme.swift` holds every
   number — size, ring proportions, colours, type, the 400ms hold, the 100ms
   lit flash, the 140ms step-back into the quiet state. Icons are inferred
