@@ -284,7 +284,12 @@ say "Building karabiner.json"
 (cd "$REPO" && yarn --silent build)
 
 # Nudge Karabiner to reload if it's running
-launchctl kickstart -k "gui/$(id -u)/org.pqrs.karabiner.karabiner_console_user_server" 2>/dev/null || true
+# Karabiner watches the real path behind ~/.config/karabiner; when that link
+# is new or was repointed (a first install, a moved repo) it keeps running the
+# config it had until its agents restart. Both generations of agent labels.
+for agent in org.pqrs.service.agent.Karabiner-Core-Service-v3 org.pqrs.service.agent.Karabiner-Console-User-Server-v3 org.pqrs.karabiner.karabiner_console_user_server; do
+        launchctl kickstart -k "gui/$(id -u)/$agent" 2>/dev/null || true
+done
 
 # Reload Hammerspoon if it's already running so it picks up the linked config
 # (its pathwatcher only fires on .lua edits, not on a new symlink).
