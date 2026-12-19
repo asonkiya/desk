@@ -1,14 +1,15 @@
 # desk
 
-One unified [Karabiner-Elements](https://karabiner-elements.pqrs.org/) profile,
-generated from TypeScript. Caps Lock becomes a **Hyper key** (⌃⌥⇧⌘) that opens
-declarative sublayers; "modes" (Programming / Reading / Trivia) are instant
-variable flips instead of slow profile switches; and two floating nvim windows
-give one-keystroke scratch space and idea capture from anywhere — including
-over fullscreen apps.
+My whole working surface on a Mac, in one repo: the keyboard layer, the wheel
+that shows it, tmux sessions and projects one chord away, floating scratch
+windows, the editor and shell config behind them, and a log of what actually
+gets used. One `setup.sh` puts all of it on a new machine.
 
-Forked from [@mxstbr's config](https://github.com/mxstbr/karabiner) and heavily
-restructured.
+It started as a [Karabiner-Elements](https://karabiner-elements.pqrs.org/)
+config (forked from [@mxstbr's](https://github.com/mxstbr/karabiner)) and
+outgrew the name. The rule it is built around: **nothing should need looking
+at.** Keys are permanent, lists are always in the same order, and the wheel is
+there only until the chord is in your hands.
 
 ![Which-key HUD: hold Caps Lock and the whole Hyper layer appears as a weapon wheel](docs/hud.jpg)
 
@@ -16,146 +17,185 @@ restructured.
 the inner ring, direct commands on the outer, each with its icon. Hold a
 sublayer key and you get that sublayer's wheel instead.*
 
-## Highlights
+## What's in it
 
-- **Hyper sublayers** — hold Caps Lock, tap a sublayer key, tap a command key.
-  Declared as plain TypeScript maps in `profiles/`. Tap Caps Lock alone = Escape.
-- **Instant modes** — one profile, mode-gated rules behind `variable_if`
-  conditions. Switching (`Hyper+M, P/R/T/N`) is a variable flip: no config
-  reload, no dropped keystrokes. Hammerspoon auto-switches modes per app;
-  SwiftBar and tmux show the active mode.
-- **`Hyper+E` — scratchpad**: a small floating nvim window (iTerm hotkey
-  window), centered on your screen, self-clearing after 5 idle minutes. Real
-  vim, not an emulation.
-- **`Hyper+I` — idea capture**: same floating treatment; every summon starts a
-  fresh timestamped markdown note that lands in an Obsidian vault folder when
-  the window loses focus. Empty summons write nothing.
-- **`Hyper+T` — todo list**: same floating treatment on a single persistent
-  `todo.md` in the Obsidian vault (so it syncs); autosaves on focus loss,
-  never cleared, picks up external edits on re-summon.
-- **`Hyper+X`** — dual-role app switcher: tap = Cmd+Tab, hold = browse the
-  switcher with Cmd held for you.
-- **`Hyper+=` / `Hyper+-` — pinch-to-zoom**: synthesizes a real trackpad
-  magnify gesture (via Hammerspoon), so it zooms apps that only respond to
-  pinch (Preview, Safari, Maps, Photos). Falls back to ⌘=/⌘− for gesture-blind
-  apps (Chromium/Electron).
-- **Which-key HUD** — hold any sublayer key (`Hyper+O`) or Hyper alone for a
-  beat and a GTA-style weapon wheel of its commands appears, every wedge
-  with an SF Symbol or the app's icon. Drawn by a small native Swift agent
-  (`hud/`) that Karabiner reaches over its `send_user_command` socket, from
-  data generated at build time, so it can never drift from the real bindings;
-  fast chords never see it. The wedge you hit lights up, and after the first
-  command the wheel steps back to a quiet, letters-only state so repeated
-  presses (volume, brightness) don't fight Apple's own bezel. App-specific
-  bindings only show inside their app, and held-and-repeated layers (`v` for
-  movement) opt out with `hud: false`. Entering a mode with bare-key bindings
-  (Trivia's daily games) shows them as a wheel on its own, no hold needed;
-  `Hyper+Space` brings it back. The games are also `Hyper+G` in any mode,
-  where `=` adds the current browser tab as a game and `-` then a game key removes it
-  (`trivia/games.json` + `games.py`, no code edits).
-- **tmux sessions** (`Hyper+J`, inside iTerm2 or in Programming mode) — the live
-  sessions as a wheel, one permanent key each; a key switches the terminal
-  on screen to that session. `J N` lists projects with a `.envrc` but no session;
-  a key there builds the session in the background and switches to it
-  (`tmux/sessions.py`).
-- **Mouse thumb grid** — the 12 side buttons of a Razer Naga V2 HyperSpeed
-  (which arrive as the keys `1 … 0 - =`) are bound per device, leaving the
-  number row alone; hold the middle button for a wheel of what they do.
-  Another Naga: change `NAGA_IDENTIFIERS` / `NAGA_DEVICE_SETTINGS` in
-  `utils.ts` to the ids Karabiner-EventViewer shows.
-- **Vim mode** (`Hyper+Enter`) — vim-style navigation/editing anywhere.
+### Keyboard
 
-The full keymap lives in the source — `profiles/normal.ts` is the assembler
-and the place to look first. The tables in code are the source of truth;
-nothing here will drift out of date.
+- **Hyper sublayers** — Caps Lock is a Hyper key (⌃⌥⇧⌘): hold it, tap a
+  sublayer key, tap a command key. Tapped alone it is Escape. Everything is
+  declared as plain TypeScript maps in `profiles/` and compiled to
+  `karabiner.json`.
+- **Instant modes** — Programming, Reading and Trivia are variables, not
+  Karabiner profiles, so switching (`Hyper+M` then `P`/`R`/`T`/`N`) is
+  immediate and drops no keystrokes. Hammerspoon switches mode per app;
+  SwiftBar and the tmux status bar show the current one.
+- **The wheel** — hold Hyper or any sublayer key for a beat and its commands
+  appear as a ring of wedges with icons, drawn by a small native Swift agent
+  (`hud/`) from data generated at build time, so it cannot drift from the real
+  bindings. Fast chords never see it; the wedge you hit lights up; app-specific
+  bindings only show inside their app.
+- **Build checks** — a key bound twice, or a binding that can never fire
+  because an earlier one shadows it, stops the build.
+- **Also**: `Hyper+X` app switcher (tap = ⌘Tab, hold = browse), `Hyper+=` /
+  `Hyper+-` real pinch-zoom synthesized through Hammerspoon, `Hyper+Enter` Vim
+  mode anywhere, `Hyper+G` daily games (add the current tab with `=`, remove
+  with `-`), and a per-device grid for the 12 thumb buttons of a Razer Naga V2
+  HyperSpeed.
 
-**[📋 CHEATSHEET.md](./CHEATSHEET.md)** is a rendered reference of every
-binding, grouped by mode. It's auto-generated from the source by
-`yarn cheatsheet` (and on every `yarn build`), so it can't go stale.
+**[📋 CHEATSHEET.md](./CHEATSHEET.md)** lists every binding by mode. It is
+generated from the source on every build.
+
+### Sessions and projects
+
+- **`Hyper+J <key>`** switches the terminal on screen to a tmux session. One
+  iTerm2 window; nothing is detached or re-attached. **A session's key never
+  changes**: it is assigned the first time the name is seen and kept in
+  `session-keys.json`, whatever else is running.
+- **`Hyper+J` tapped alone** goes back to the previous session; tap again to
+  return.
+- **`Hyper+J N <key>`** starts a project that has no session yet, in the
+  background from its `.envrc`, and switches to it. Same key as it will have
+  once running.
+- **Desk, a Raycast extension** (`raycast/`): three lists, each one chord away
+  — `Hyper+R C` running Claude Code sessions (working, waiting or idle, with the
+  last thing each said), `Hyper+R T` tmux sessions, `Hyper+R P` every project
+  under `~/Documents/Programming` and `~/github`. Enter goes there, building
+  the session first if needed. The first two are also Raycast home-screen
+  widgets. New project folders appear on their own.
+- **`skills/tmux-envrc-setup`** is the Claude Code skill that writes a
+  project's `.envrc` in the shape all of the above read.
+
+### Floating windows
+
+Small nvim windows that drop over anything, full-screen apps included (iTerm
+hotkey windows):
+
+- **`Hyper+E` scratchpad** — wipes itself after 5 idle minutes.
+- **`Hyper+I` idea capture** — a fresh timestamped note per summon, saved into
+  an Obsidian vault folder when the window loses focus. Empty ones are not
+  written.
+- **`Hyper+T` todo** — one persistent `todo.md` in the vault, autosaved, and
+  reloaded if Obsidian changed it.
+
+### Editor and shell
+
+- **`nvim/`** is the whole Neovim config. Its registers are separate from the
+  macOS clipboard (`<leader>y` / `<leader>p` cross over).
+- **Per-project nvim** — a project adds its own keys with a `.nvim.lua` at its
+  root, under rules the main config enforces (`nvim/lua/project.lua`): keys
+  only under `,`, and `r t b n o` mean Run, Test, Build, Next, Open in every
+  project. `:ProjectEdit` creates the file. A global git ignore (`git/ignore`)
+  keeps these files out of each project's commits.
+- **`tmux/tmux.conf`** and **`zsh/`** are the real `~/.tmux.conf`, `~/.zshrc`,
+  `~/.zprofile` and `~/.zshenv`.
+
+### Logs
+
+Both stay on the machine, in `~/Library/Application Support/desk/`.
+
+- **`yarn usage [days]`** — which bindings get pressed and which never do.
+  Binding names only; nothing typed is recorded.
+- **`yarn activity [days]`** — time per app, time on distractions, and
+  stretches of unbroken work with where each break went. Window titles are
+  logged verbatim.
 
 ## Requirements
 
-- macOS
-- [Karabiner-Elements](https://karabiner-elements.pqrs.org/)
-- Node.js + yarn (build tooling)
+- macOS, [Karabiner-Elements](https://karabiner-elements.pqrs.org/), Node.js +
+  yarn
 - Xcode Command Line Tools (`xcode-select --install`) — `swift` builds the
-  native which-key HUD in `hud/`
-- Optional but recommended:
-  - [Hammerspoon](https://www.hammerspoon.org/) — pinch-zoom, per-app mode
-    auto-switching, floating-window centering, and the fallback HUD renderer.
-    `setup.sh` also links its `hs` CLI into your Homebrew `bin`.
-  - [iTerm2](https://iterm2.com/) + [Neovim](https://neovim.io/) — the
-    scratchpad / idea-capture / todo floating windows
-  - [SwiftBar](https://swiftbar.app/) and/or tmux — mode indicators
+  wheel
+- Recommended, each for a part of the above:
+  - [Hammerspoon](https://www.hammerspoon.org/) — pinch-zoom, per-app modes,
+    window centering, the activity log
+  - [iTerm2](https://iterm2.com/) + [Neovim](https://neovim.io/) — floating
+    windows; iTerm2 is also the terminal the session keys drive
+  - tmux, [direnv](https://direnv.net/), fzf — sessions and the shell config
+  - [Raycast](https://www.raycast.com/) 2.16+ and Node 22+ — Desk
+  - [SwiftBar](https://swiftbar.app/) — menu bar mode indicator
   - [cliclick](https://github.com/BlueM/cliclick) — Reading-mode screenshot
-    macros only
+    macros
 
-Everything degrades gracefully: without Hammerspoon the keybindings still
-work, you just lose zoom and auto-switching; without `swift` you lose the
-wheel (or flip `HUD_RENDERER` in `utils.ts` to `"hammerspoon"` for the
-original Hammerspoon-drawn one).
+Missing pieces are skipped with a warning: without Hammerspoon the keys still
+work, without `swift` you lose the wheel (or set `HUD_RENDERER` in `utils.ts`
+to `"hammerspoon"` for the older Hammerspoon-drawn one).
 
 ## Install
 
+On a new Mac, one command takes it from nothing to working:
+
 ```sh
-git clone https://github.com/asonkiya/desk.git
-cd desk
-./setup.sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/asonkiya/desk/main/install.sh)"
 ```
 
-`setup.sh` is idempotent and backs up anything it replaces to
-`~/.desk-backups/<timestamp>/`. It:
+It asks one question, then installs whatever is missing: the Xcode Command
+Line Tools, Homebrew (after asking), every app and tool in the `Brewfile`
+(Karabiner-Elements, Hammerspoon, iTerm2, Raycast, SwiftBar, node, tmux,
+direnv, fzf, neovim, …), this repo into `~/desk`, and finally `setup.sh`.
+Running it again later updates everything; steps already done are skipped.
+
+The question is how much of it you want:
+
+- **Keyboard side only** (`--keys-only`, and what pressing Enter gives you):
+  the Hyper layers, the wheel, the floating windows, the session keys and the
+  Raycast lists. Your shell and editor config is left alone.
+- **Everything** (`--full`): the above plus this repo's zsh, tmux and nvim
+  config in place of yours. Yours are moved to `~/.desk-backups/<timestamp>/`,
+  not deleted.
+
+For me: add `--everything` to either script for
+`--full` with no questions asked.
+
+Already have the tools? Clone and run `./setup.sh --keys-only` (or `--full`)
+directly. `setup.sh` is idempotent and remembers the choice. It:
 
 1. Checks dependencies and installs node modules
-2. Rewrites the author's hardcoded paths (repo location, Homebrew prefix) for
-   your machine
-3. Symlinks `~/.config/karabiner` → the repo and `~/.hammerspoon` →
-   `hammerspoon/`, and links Hammerspoon's `hs` CLI into your Homebrew `bin`
-   if it isn't there yet
-4. Symlinks the iTerm dynamic profiles (`iterm/*.json`) into
-   `~/Library/Application Support/iTerm2/DynamicProfiles/`
-5. Installs the SwiftBar indicator if SwiftBar is present
-6. Installs a LaunchAgent that rebuilds `karabiner.json` at login (so a
-   `git pull` never leaves Karabiner on a stale config)
-7. Builds the native HUD (`hud/`, `swift build`) and installs the LaunchAgent
-   that keeps it running (`com.desk.hud`, logs to
-   `/tmp/karabiner-hud.log`). Re-run `setup.sh` after pulling changes to
-   `hud/`.
-8. Runs the initial build (`karabiner.json`, `CHEATSHEET.md` and the HUD's
-   `hammerspoon/sublayers.json`) and reloads Karabiner and Hammerspoon
+2. Rewrites the hardcoded repo path, home folder and Homebrew prefix for your
+   machine
+3. Links configs into place: `~/.config/karabiner`, `~/.hammerspoon`, the
+   iTerm dynamic profiles, the SwiftBar plugin and the Claude skills; with
+   `--full` also `~/.config/nvim`, `~/.tmux.conf`, the zsh files and the
+   global git ignore
+4. Installs two LaunchAgents: `com.desk.build` rebuilds `karabiner.json` at
+   login, `com.desk.hud` builds and keeps the wheel running (log:
+   `/tmp/karabiner-hud.log`)
+5. Installs the Desk extension into Raycast
+6. Runs the first build and reloads Karabiner and Hammerspoon
 
-Then follow the printed manual steps (permission grants, optional Login
-Items). The ideas/todo vault paths are personal — `VAULT` in
-`iterm/ideas.lua`, `TODO` in `iterm/todo.lua`.
+Then follow the printed steps. They are the parts macOS will not let a script
+do: approving Karabiner's and Hammerspoon's permission prompts, adding the
+Raycast widgets, and choosing "Always Run Command" the first time each
+`Hyper+R` chord is pressed.
 
-## Customizing
+**Making it yours.** The bindings open my apps and the paths are mine. The
+places to change first: `profiles/normal.ts` (which app each key opens),
+`hammerspoon/apps.lua` (which apps switch mode), `VAULT` in `iterm/ideas.lua`
+and `TODO` in `iterm/todo.lua` (the Obsidian vault), and `ROOTS` in
+`tmux/sessions.py` and `raycast/src/registry.ts` (where your projects live).
+A binding for an app you do not have only prints a build warning.
+
+## Changing things
 
 ```sh
-yarn watch   # rebuilds karabiner.json on every save
+yarn watch   # rebuilds karabiner.json, the cheatsheet and the wheel data on every save
 ```
 
-- **Keybindings**: `profiles/normal.ts` (everyday bindings + global
-  sublayers), `profiles/programming.ts` / `reading.ts` / `trivia.ts`
-  (mode-gated fragments).
-- **Adding a mode**: add it to `MODE_NAMES` in `utils.ts`, create a gated
-  fragment in `profiles/`, spread it in `normal.ts`, map an app in
-  `hammerspoon/apps.lua`, add it to the indicators. (Step-by-step in
-  `AGENTS.md`.)
-- **Floating windows**: size/behavior in `iterm/*.json` (rows, columns,
-  hotkey); nvim-side behavior in `iterm/*.lua`. After editing a profile JSON,
-  reload it with `touch -h` on its symlink in `DynamicProfiles/` — deleting
-  and recreating the symlink makes iTerm silently drop the hotkey.
-- **Indicators**: `indicators/karabiner-profile.2s.sh` (SwiftBar) and the
-  status bar in `tmux/tmux.conf`.
-- **Shell**: `tmux/tmux.conf` and `zsh/zshrc` are linked to `~/.tmux.conf`
-  and `~/.zshrc` by `setup.sh`.
-- **Neovim**: `nvim/` is the whole config (`~/.config/nvim`). A project adds
-  its own keys with a `.nvim.lua` at its root, under the rules in
-  `nvim/lua/project.lua`: keys only under `,`, with `r t b n o` meaning Run,
-  Test, Build, Next, Open everywhere. `git/ignore` (the global git ignore)
-  keeps those files out of each project's commits.
-- **Skills**: `skills/tmux-envrc-setup` (linked into `~/.claude/skills`)
-  writes the `.envrc` that Hyper+J and the Projects list read.
+- **Keybindings**: `profiles/normal.ts` (everyday bindings and the sublayers
+  common to every mode), `profiles/programming.ts` / `reading.ts` /
+  `trivia.ts` (mode-gated fragments), `profiles/sessions.ts` (`Hyper+J`).
+- **Adding a mode**: step by step in `AGENTS.md`.
+- **Floating windows**: size and hotkey in `iterm/*.json`, behaviour in
+  `iterm/*.lua`. After editing a profile JSON, reload it with `touch -h` on
+  its symlink in `DynamicProfiles/`; deleting and recreating the symlink makes
+  iTerm drop the hotkey until it restarts.
+- **Desk**: `cd raycast && npm run dev` (Node 22+) rebuilds into Raycast on
+  save. A widget is an entry in `raycast/package.json` plus
+  `src/widgets/<name>.tsx`.
+- **Session keys and the project list** are plain JSON in
+  `~/Library/Application Support/desk/` (`session-keys.json`,
+  `projects.json`); edit them by hand to move a key or rename a project.
+- **Another Naga**: change `NAGA_IDENTIFIERS` / `NAGA_DEVICE_SETTINGS` in
+  `utils.ts` to the ids Karabiner-EventViewer shows.
 - **Which-key HUD**: `hud/Sources/KarabinerHUD/Theme.swift` holds every
   number — size, ring proportions, colours, type, the 400ms hold, the 100ms
   lit flash, the 140ms step-back into the quiet state. Icons are inferred
@@ -166,31 +206,38 @@ yarn watch   # rebuilds karabiner.json on every save
   off the wheel. `HUD_RENDERER` in `utils.ts` switches back to the
   Hammerspoon wheel (`HUD_*` constants in `hammerspoon/init.lua`).
 
-## Architecture
+## How it fits together
 
-`yarn build` runs `rules.ts` via `tsm`, which writes `karabiner.json`. Since
-`~/.config/karabiner` is a symlink to the repo, Karabiner hot-reloads on every
-build.
+`yarn build` runs `rules.ts`, which writes `karabiner.json`; `~/.config/karabiner`
+is a link to the repo, so Karabiner reloads on every build. The same pass
+writes `CHEATSHEET.md` and `hammerspoon/sublayers.json`, the data the wheel
+draws from.
 
-Why one profile instead of several: `karabiner_cli --select-profile` reloads
-the whole config (~1–2 s, drops keystrokes). Modes here are just variables
-gated with `variable_if` conditions — switching is instantaneous, and
-mode-specific bare keys (e.g. Reading's arrow remaps) simply don't apply
-outside their mode. Mode state is mirrored to `/tmp/karabiner_mode_*` flag
-files, which the indicators read.
+There is one Karabiner profile. Switching profiles reloads the whole config
+(1–2 s, dropped keystrokes), so modes are variables checked by each rule
+instead, mirrored to `/tmp/karabiner_mode_*` flag files that the indicators
+read.
 
 | Path | Role |
 |---|---|
-| `rules.ts` | entry point — emits the single profile |
-| `profiles/` | `normal.ts` assembles everything; other files are mode-gated fragments |
-| `utils.ts` | sublayer generator, mode machinery, command helpers |
-| `types.ts` | Karabiner JSON schema types |
-| `hud/` | overlay agent: a Swift app fed by Karabiner's `send_user_command` pings; draws the which-key wheel, extensible to other overlays |
-| `hammerspoon/` | per-app mode auto-switching, floating-window centering, pinch-zoom, fallback which-key HUD, boot resilience |
-| `iterm/` | dynamic profiles + nvim overlays for the scratchpad and idea-capture windows |
-| `indicators/` | SwiftBar plugin + tmux status snippet |
-| `cheatsheet.ts` | walks the assembled profile to generate `CHEATSHEET.md` and `hammerspoon/sublayers.json` (HUD data) |
-| `setup.sh` | idempotent installer |
+| `rules.ts`, `profiles/` | the keymap: `normal.ts` assembles it, the rest are mode-gated fragments |
+| `utils.ts`, `types.ts` | sublayer generator, mode machinery, command helpers, Karabiner schema types |
+| `checks.ts` | build checks (duplicate keys, bindings that can never fire) |
+| `cheatsheet.ts` | generates `CHEATSHEET.md` and the wheel's data |
+| `hud/` | the overlay agent: a Swift app fed by Karabiner's `send_user_command`; draws the wheel, logs usage |
+| `hammerspoon/` | per-app modes, window centering, pinch-zoom, the activity log, a fallback wheel |
+| `tmux/` | `sessions.py` behind `Hyper+J`, and `tmux.conf` |
+| `raycast/` | Desk: session and project lists, widgets |
+| `iterm/` | dynamic profiles and nvim overlays for the floating windows |
+| `nvim/`, `zsh/`, `git/` | editor, shell and global git ignore |
+| `skills/` | Claude Code skills, linked into `~/.claude/skills` |
+| `trivia/` | the daily games list and its add/remove script |
+| `indicators/` | SwiftBar mode indicator |
+| `usage.ts`, `activity.ts` | the two reports |
+| `install.sh`, `Brewfile`, `Brewfile.full` | new-Mac bootstrap: tools and apps, clone, then `setup.sh` |
+| `setup.sh` | idempotent installer (`--keys-only` / `--full`) |
+
+`AGENTS.md` is the detailed map of all of it.
 
 ## License
 

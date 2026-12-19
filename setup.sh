@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# One-shot, idempotent installer for this Karabiner + Hammerspoon + iTerm setup.
+# One-shot, idempotent installer for desk: Karabiner, the HUD, Hammerspoon,
+# iTerm windows, tmux/zsh/nvim config, the Raycast extension and Claude skills.
 # Safe to re-run; anything it replaces is backed up with a timestamp suffix.
 set -euo pipefail
 
@@ -11,6 +12,42 @@ warn() { printf '\033[1;33mwarn:\033[0m %s\n' "$*"; }
 die()  { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
 [ "$(uname -s)" = "Darwin" ] || die "macOS only."
+
+# --- what to install --------------------------------------------------------
+#   --keys-only   the keyboard side: Karabiner, the wheel, Hammerspoon, the
+#                 floating windows, the session keys, the Raycast extension.
+#                 Your own shell and editor config is left alone.
+#   --full        all of that plus this repo's zsh, tmux, nvim and global git
+#                 ignore in place of yours (yours go to the backup folder).
+# The choice is remembered in .desk-mode, so a re-run needs no flag.
+MODE=""
+for arg in "$@"; do
+        case "$arg" in
+                --full | --everything) MODE=full ;;
+                --keys-only) MODE=keys ;;
+                -h | --help)
+                        sed -n '/^# --- what to install/,/^MODE=""/p' "${BASH_SOURCE[0]}" | sed -e '1d' -e '$d' -e 's/^# \{0,1\}//'
+                        exit 0
+                        ;;
+                *) die "unknown option: $arg (try --help)" ;;
+        esac
+done
+MODE_FILE="$REPO/.desk-mode"
+[ -z "$MODE" ] && [ -f "$MODE_FILE" ] && MODE="$(cat "$MODE_FILE")"
+if [ -z "$MODE" ]; then
+        if [ -t 0 ]; then
+                printf 'Install (k) the keyboard side only, or (f) everything including zsh, tmux and nvim config? [k/f] '
+                read -r answer
+                case "$answer" in f | F | full) MODE=full ;; *) MODE=keys ;; esac
+        else
+                MODE=keys
+        fi
+fi
+[ "$MODE" = full ] || [ "$MODE" = keys ] || die "bad mode \"$MODE\" in $MODE_FILE (full or keys)"
+echo "$MODE" >"$MODE_FILE"
+FULL=false
+[ "$MODE" = full ] && FULL=true
+say "Mode: $MODE"
 
 # --- dependencies -----------------------------------------------------------
 say "Checking dependencies"
@@ -26,6 +63,9 @@ command -v cliclick >/dev/null \
 HAVE_SWIFT=false
 xcode-select -p >/dev/null 2>&1 && command -v swift >/dev/null && HAVE_SWIFT=true
 $HAVE_SWIFT || warn "swift not found (xcode-select --install) — the native which-key HUD (hud/) can't be built; set HUD_RENDERER to \"hammerspoon\" in utils.ts for the Hammerspoon fallback"
+for t in tmux direnv fzf; do
+        command -v "$t" >/dev/null || warn "$t not found (zsh/zshrc and the tmux session keys use it) — brew install $t"
+done
 HAVE_ITERM=false
 [ -d "/Applications/iTerm.app" ] && HAVE_ITERM=true
 $HAVE_ITERM || warn "iTerm.app not found — the floating scratchpad (Hyper+E) and idea capture (Hyper+I) need it."
@@ -38,12 +78,13 @@ say "Installing node dependencies"
 # The committed files carry the author's repo path and Apple-Silicon brew
 # prefix; rewrite them for this machine. No-op when they already match.
 OLD_REPO="/Users/aryaman/github/desk"
+OLD_HOME="/Users/aryaman"
 OLD_BREW="/opt/homebrew"
 BREW_PREFIX="$({ command -v brew >/dev/null && brew --prefix; } || echo /opt/homebrew)"
-if [ "$REPO" != "$OLD_REPO" ] || [ "$BREW_PREFIX" != "$OLD_BREW" ]; then
+if [ "$REPO" != "$OLD_REPO" ] || [ "$BREW_PREFIX" != "$OLD_BREW" ] || [ "$HOME" != "$OLD_HOME" ]; then
         say "Personalizing paths (repo: $REPO, brew: $BREW_PREFIX)"
         for f in "$REPO"/iterm/*.json "$REPO"/iterm/*.lua "$REPO"/profiles/*.ts "$REPO"/utils.ts; do
-                sed -i '' -e "s|$OLD_REPO|$REPO|g" -e "s|$OLD_BREW/bin|$BREW_PREFIX/bin|g" "$f"
+                sed -i '' -e "s|$OLD_REPO|$REPO|g" -e "s|$OLD_HOME/|$HOME/|g" -e "s|$OLD_BREW/bin|$BREW_PREFIX/bin|g" "$f"
         done
 fi
 
@@ -72,16 +113,21 @@ mkdir -p "$HOME/.config"
 link "$REPO" "$HOME/.config/karabiner"
 link "$REPO/hammerspoon" "$HOME/.hammerspoon"
 
-# tmux and zsh: desk leans on both (the status bar's mode readout, direnv's
-# hook that runs each project's .envrc), so they live here too.
-link "$REPO/tmux/tmux.conf" "$HOME/.tmux.conf"
-link "$REPO/zsh/zshrc" "$HOME/.zshrc"
+# The author's own shell and editor config: only with --full.
+if $FULL; then
+        # tmux and zsh: the status bar's mode readout, and direnv's hook that
+        # runs each project's .envrc.
+        link "$REPO/tmux/tmux.conf" "$HOME/.tmux.conf"
+        link "$REPO/zsh/zshrc" "$HOME/.zshrc"
+        link "$REPO/zsh/zprofile" "$HOME/.zprofile"
+        link "$REPO/zsh/zshenv" "$HOME/.zshenv"
 
-# nvim: the whole config (nvim/), and the global git ignore that keeps each
-# project's .nvim.lua (nvim/lua/project.lua) out of that project's commits.
-link "$REPO/nvim" "$HOME/.config/nvim"
-mkdir -p "$HOME/.config/git"
-link "$REPO/git/ignore" "$HOME/.config/git/ignore"
+        # nvim: the whole config (nvim/), and the global git ignore that keeps
+        # each project's .nvim.lua (nvim/lua/project.lua) out of its commits.
+        link "$REPO/nvim" "$HOME/.config/nvim"
+        mkdir -p "$HOME/.config/git"
+        link "$REPO/git/ignore" "$HOME/.config/git/ignore"
+fi
 
 # Claude Code skills that write what desk reads (tmux-envrc-setup: the .envrc
 # behind Hyper+J N and the Projects list).
@@ -206,6 +252,42 @@ PLIST
         fi
 fi
 
+# --- Raycast extension (Desk) ----------------------------------------------
+# raycast/ is its own npm project and needs a newer Node than the build above
+# (22+; Homebrew's is tried first). `ray develop` is what registers a local
+# extension with Raycast; it then stays up to rebuild on save, which setup has
+# no use for, so it is stopped once the first build is through. The extension
+# stays installed. Widgets are added by hand afterwards (Manage Widgets).
+if [ -d "/Applications/Raycast.app" ]; then
+        RAY_NODE=""
+        for n in "$BREW_PREFIX/bin/node" "$(command -v node)"; do
+                if [ -x "$n" ] && [ "$("$n" -p 'process.versions.node.split(".")[0]')" -ge 22 ]; then
+                        RAY_NODE="$n"
+                        break
+                fi
+        done
+        if [ -n "$RAY_NODE" ]; then
+                say "Installing the Raycast extension (Desk)"
+                RAY_LOG=/tmp/desk-raycast.log
+                if (cd "$REPO/raycast" && PATH="$(dirname "$RAY_NODE"):$PATH" npm install --no-audit --no-fund >"$RAY_LOG" 2>&1); then
+                        (cd "$REPO/raycast" && PATH="$(dirname "$RAY_NODE"):$PATH" exec npx ray develop >>"$RAY_LOG" 2>&1) &
+                        for _ in $(seq 60); do
+                                grep -q "built extension successfully" "$RAY_LOG" && break
+                                sleep 1
+                        done
+                        grep -q "built extension successfully" "$RAY_LOG" || warn "Raycast extension did not finish building (see $RAY_LOG)"
+                        pkill -INT -f "$REPO/raycast/node_modules/.bin/ray develop" 2>/dev/null || pkill -INT -f "bin/ray develop" 2>/dev/null || true
+                        wait 2>/dev/null || true
+                else
+                        warn "npm install failed in raycast/ (see $RAY_LOG) — the Desk extension was not installed"
+                fi
+        else
+                warn "Node 22+ not found (brew install node) — skipping the Raycast extension"
+        fi
+else
+        say "Raycast not found — skipping the Desk extension (raycast/)"
+fi
+
 # --- build ------------------------------------------------------------------
 say "Building karabiner.json"
 (cd "$REPO" && yarn --silent build)
@@ -233,9 +315,28 @@ Done. Remaining manual steps:
   5. Ideas capture (Hyper+I) writes to "~/Documents/Obsidian Vault/Ideas"
      and the todo list (Hyper+T) to "~/Documents/Obsidian Vault/todo.md" —
      edit VAULT in iterm/ideas.lua / TODO in iterm/todo.lua if yours differ.
-  6. ~/.tmux.conf and ~/.zshrc are now links to tmux/tmux.conf and
-     zsh/zshrc (the previous files, if any, are in the backup folder).
-     Open a new shell, and `tmux source-file ~/.tmux.conf` in a running tmux.
+  6. Raycast: add the Desk widgets in Manage Widgets, and the first time
+     each Hyper+R chord is pressed choose "Always Run Command".
 
 Customize keybindings in profiles/*.ts, then `yarn watch` while iterating.
 EOF
+
+if $FULL; then
+        cat <<'EOF'
+
+--full: ~/.zshrc, ~/.zprofile, ~/.zshenv, ~/.tmux.conf, ~/.config/nvim and
+~/.config/git/ignore are now links into this repo (whatever was there is in
+the backup folder). Open a new shell; `tmux source-file ~/.tmux.conf` in a
+running tmux; the first nvim start installs its plugins.
+EOF
+else
+        cat <<'EOF'
+
+--keys-only: your shell and editor config was not touched. Two things the
+session keys want from it:
+  - direnv's hook in your shell (eval "$(direnv hook zsh)"), so a project's
+    .envrc runs when you cd into it
+  - optionally the mode readout from tmux/tmux.conf in your own ~/.tmux.conf
+Re-run with --full to take this repo's zsh, tmux and nvim config as well.
+EOF
+fi

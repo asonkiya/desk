@@ -1,13 +1,13 @@
 # Set up fzf key bindings and fuzzy completion
-source <(fzf --zsh)
+command -v fzf >/dev/null && source <(fzf --zsh)
 # Auto-attach or start tmux
-if [[ -z "$TMUX" ]]; then
+if [[ -z "$TMUX" ]] && command -v tmux >/dev/null; then
   tmux attach -t default 2>/dev/null || tmux new-session -s default
 fi
 
 autoload -Uz compinit
 compinit
-source <(ng completion script)
+command -v ng >/dev/null && source <(ng completion script)
 export PATH="/usr/local/smlnj/bin:$PATH"
 alias n='nvim .'
 alias vim='nvim'
@@ -148,6 +148,6 @@ bindkey -v
 export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && . "/opt/homebrew/opt/nvm/nvm.sh"
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && . "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-eval "$(direnv hook zsh)"
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
-. "$HOME/.local/bin/env"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"

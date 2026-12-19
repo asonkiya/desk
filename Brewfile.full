@@ -1,0 +1,7 @@
+# On top of Brewfile, for --full: what this repo's zsh and nvim config load.
+# install.sh applies it only in full mode.
+
+brew "ripgrep"   # nvim's live grep
+brew "fd"        # nvim's file finder
+brew "rustup"    # cargo; zsh/zshenv sources its env. Run `rustup default stable` once
+brew "nvm"       # the Node version manager zsh/zshrc loads

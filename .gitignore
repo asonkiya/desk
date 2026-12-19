@@ -6,3 +6,4 @@ memory/
 .DS_Store
 Claude outputs/
 __pycache__/
+.desk-mode
