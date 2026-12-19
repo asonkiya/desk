@@ -1,7 +1,7 @@
 import fs from "fs";
 import { profilesToConfig } from "./utils";
 import { normalProfile } from "./profiles/normal";
-import { check } from "./checks";
+import { check, notLoaded } from "./checks";
 
 // One unified profile. "Modes" (Programming / Reading / Trivia) are now
 // variable-based and gated inside this single profile, so switching between
@@ -17,4 +17,13 @@ if (errors.length) {
         process.exit(1);
 }
 
-fs.writeFileSync("karabiner.json", profilesToConfig(profiles));
+const config = profilesToConfig(profiles);
+const changed = !fs.existsSync("karabiner.json") || fs.readFileSync("karabiner.json", "utf8") !== config;
+const wrote = new Date();
+fs.writeFileSync("karabiner.json", config);
+
+// A build Karabiner never loaded looks exactly like one it did (checks.ts).
+if (changed) {
+        const stale = notLoaded(wrote);
+        if (stale) console.warn(`warning: ${stale}`);
+}

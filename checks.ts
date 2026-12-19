@@ -8,6 +8,8 @@
 //            same key under conditions that always hold when its own do
 //   warning  `open -a` naming an app that is not installed (a warning, not an
 //            error: setup.sh has to build on a Mac that lacks some of them)
+//   warning  Karabiner did not load the karabiner.json just written (after
+//            the write: `notLoaded`, at the bottom)
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -87,4 +89,48 @@ export function check(profile: Profile): { errors: string[]; warnings: string[] 
                 errors: [...duplicateKeys(), ...shadowed(manipulators)],
                 warnings: missingApps(manipulators),
         };
+}
+
+// ---- did Karabiner take it? -------------------------------------------------
+// Karabiner resolves the ~/.config/karabiner link once and watches the file
+// behind it. Move the repo or repoint the link and it goes on running the
+// config it has, silently, while every build here succeeds. So after writing a
+// changed karabiner.json, look for its "Load …karabiner.json" line.
+const KARABINER_LOG = process.env.KARABINER_LOG ?? "/var/log/karabiner/core_service.log";
+const LOAD_WAIT_MS = 5000;
+
+function lastLoad(): number {
+        const size = fs.statSync(KARABINER_LOG).size;
+        const fd = fs.openSync(KARABINER_LOG, "r");
+        const buf = Buffer.alloc(Math.min(size, 8192));
+        fs.readSync(fd, buf, 0, buf.length, size - buf.length);
+        fs.closeSync(fd);
+        let last = 0;
+        for (const m of buf.toString("utf8").matchAll(/^\[(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d\.\d{3})\].*Load .*karabiner\.json/gm)) {
+                last = Math.max(last, new Date(`${m[1]}T${m[2]}`).getTime()); // the log is in local time
+        }
+        return last;
+}
+
+/** Waits for Karabiner to load a karabiner.json written at `wrote`. Returns a
+ *  warning when it does not, null when it did (or there is no Karabiner log to
+ *  ask: a Mac it is not installed on yet). Only call it for a changed file:
+ *  Karabiner does not reload an identical one. */
+export function notLoaded(wrote: Date): string | null {
+        if (!fs.existsSync(KARABINER_LOG)) return null;
+        const pause = new Int32Array(new SharedArrayBuffer(4));
+        for (let waited = 0; waited <= LOAD_WAIT_MS; waited += 100) {
+                try {
+                        if (lastLoad() >= wrote.getTime() - 50) return null;
+                } catch {
+                        return null; // unreadable log: nothing to conclude
+                }
+                Atomics.wait(pause, 0, 0, 100);
+        }
+        return (
+                `Karabiner has not loaded this build (no Load line in ${KARABINER_LOG} within ${LOAD_WAIT_MS / 1000} s). ` +
+                "It is probably still running an older config. Restart its agents: " +
+                "launchctl kickstart -k gui/$UID/org.pqrs.service.agent.Karabiner-Core-Service-v3; " +
+                "launchctl kickstart -k gui/$UID/org.pqrs.service.agent.Karabiner-Console-User-Server-v3"
+        );
 }
