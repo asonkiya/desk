@@ -14,6 +14,14 @@
 --   stop   Hammerspoon is reloading or quitting
 --   start  Hammerspoon came up: whatever span was open ends at the line before
 --
+-- Private windows are never logged. A window whose title carries a browser's
+-- private marker (PRIVATE), or any phrase listed in the local file
+--   ~/Library/Application Support/desk/private.txt   (one per line, any case)
+-- writes one `idle` line and nothing more until something else is in front:
+-- the time stops counting and not the title, the app, or the fact that it was
+-- a private window reaches the file. The list is local because what belongs
+-- on it is personal; it is re-read when it changes.
+--
 -- Polled rather than event-driven: a tab change is only a title change, which
 -- no app watcher reports, and one poll covers apps, windows and tabs alike.
 
@@ -21,6 +29,10 @@ local POLL = 2          -- seconds between looks
 local IDLE = 180        -- seconds without input before the time counts as idle
 local DIR = os.getenv("HOME") .. "/Library/Application Support/desk"
 local PATH = DIR .. "/activity.tsv"
+local PRIVATE_FILE = DIR .. "/private.txt"
+-- What browsers put in a private window's title (Firefox and Zen, Chrome and
+-- its relatives, Edge). Safari marks nothing: list a phrase in PRIVATE_FILE.
+local PRIVATE = { "private browsing", "(incognito)", "inprivate" }
 
 _G.activity = _G.activity or {}
 local state = { key = nil, idle = false, away = false }
@@ -57,6 +69,35 @@ local function displayHeld()
     return false
 end
 
+-- Phrases from PRIVATE_FILE, lower-cased, reloaded when the file changes.
+local listed, listedAt = {}, nil
+local function privatePhrases()
+    local changed = hs.fs.attributes(PRIVATE_FILE, "modification")
+    if changed ~= listedAt then
+        listed, listedAt = {}, changed
+        local f = changed and io.open(PRIVATE_FILE)
+        if f then
+            for line in f:lines() do
+                local phrase = line:match("^%s*(.-)%s*$"):lower()
+                if phrase ~= "" and phrase:sub(1, 1) ~= "#" then listed[#listed + 1] = phrase end
+            end
+            f:close()
+        end
+    end
+    return listed
+end
+
+local function isPrivate(title)
+    local t = title:lower()
+    for _, phrase in ipairs(PRIVATE) do
+        if t:find(phrase, 1, true) then return true end
+    end
+    for _, phrase in ipairs(privatePhrases()) do
+        if t:find(phrase, 1, true) then return true end
+    end
+    return false
+end
+
 local function goIdle(at)
     if state.idle then return end
     state.idle, state.key = true, nil
@@ -70,11 +111,15 @@ local function look()
         goIdle(os.time() - math.floor(idleFor))
         return
     end
-    state.idle = false
     local app = hs.application.frontmostApplication()
     if not app then return end
     local win = app:focusedWindow()
     local bundle, title = app:bundleID() or "", win and win:title() or ""
+    if isPrivate(title) then
+        goIdle()   -- one idle line for the whole stay; see the top of the file
+        return
+    end
+    state.idle = false
     local key = bundle .. "\t" .. title
     if key == state.key then return end
     state.key = key
