@@ -13,27 +13,19 @@ export function profilesToConfig(profiles: Profile[]): string {
         return JSON.stringify(config, null, 2);
 }
 
-/** The Hammerspoon CLI (talks to the running instance over hs.ipc). */
+/**
+ * The Hammerspoon CLI: `${HS_CLI} -c "<lua>"` runs a snippet in the running
+ * instance over hs.ipc. A BLOCKING round-trip (the client waits for
+ * Hammerspoon's main thread), so fine for one-off chords (zoom(), scratchpad
+ * centering) but never for anything that fires per keystroke: if Hammerspoon
+ * is busy or mid-reload those clients pile up behind it. Use hsEvent there.
+ */
 // Machine-independent paths only: karabiner.json is committed, so nothing in it
 // may name a home folder, the repo's location or a Homebrew prefix. The repo is
 // reached through the ~/.config/karabiner link setup.sh makes (Karabiner runs
 // shell commands with /bin/sh, which expands $HOME), and hs lives in the app.
 export const REPO = '"$HOME/.config/karabiner"';
 export const HS_CLI = "/Applications/Hammerspoon.app/Contents/Frameworks/hs/hs";
-
-/**
- * A `to` event that runs a Lua snippet inside Hammerspoon over hs.ipc.
- *
- * This is a BLOCKING round-trip: the `hs` client waits for Hammerspoon's main
- * thread to run the snippet and reply. Fine for one-off chords (zoom(),
- * scratchpad centering), but never attach it to anything that fires per
- * keystroke — if Hammerspoon is busy (it runs hs.execute synchronously during
- * mode sync) or mid-reload, those clients pile up behind it. Use hsEvent for
- * high-frequency signals.
- */
-export function hsCall(lua: string): To {
-        return { shell_command: `${HS_CLI} -c "${lua}"` };
-}
 
 /**
  * A `to` event that signals Hammerspoon through a hammerspoon:// URL, handled
@@ -821,60 +813,6 @@ export function browser(): LayerCommand {
 }
 
 /**
- * Create a double-tap rule for a key that triggers a LayerCommand.
- * The action only fires if the key is pressed twice within `delayMs` milliseconds.
- */
-export function doubleTap(
-        key: KeyCode,
-        command: LayerCommand,
-        delayMs: number = 300,
-        extraConditions: NonNullable<Manipulator["conditions"]> = []
-): KarabinerRules {
-        const variable = `double_tap_${key}`;
-        return {
-                description: `Double tap ${key}: ${command.description ?? ""}`,
-                manipulators: [
-                        // Second tap: fire the action and reset the variable
-                        {
-                                type: "basic",
-                                from: {
-                                        key_code: key,
-                                        modifiers: { optional: ["any"] },
-                                },
-                                to: [
-                                        ...command.to,
-                                        { set_variable: { name: variable, value: 0 } },
-                                ],
-                                conditions: [
-                                        { type: "variable_if", name: variable, value: 1 },
-                                        ...extraConditions,
-                                ],
-                        },
-                        // First tap: set the variable; reset it if the delay expires without a second tap
-                        {
-                                type: "basic",
-                                from: {
-                                        key_code: key,
-                                        modifiers: { optional: ["any"] },
-                                },
-                                to: [{ set_variable: { name: variable, value: 1 } }],
-                                to_delayed_action: {
-                                        to_if_invoked: [{ set_variable: { name: variable, value: 0 } }],
-                                        to_if_canceled: [{ set_variable: { name: variable, value: 0 } }],
-                                },
-                                parameters: {
-                                        "basic.to_delayed_action_delay_milliseconds": delayMs,
-                                },
-                                conditions: extraConditions.length > 0 ? extraConditions : undefined,
-                        },
-                ],
-        };
-}
-
-/**
- * Shortcut for opening something and switching to a profile
- */
-/**
  * Generates a sublayer where every key fires Cmd + that key.
  * Use as: c: cmdSublayer("c") to make Hyper + C + key = Cmd + key. `own` is
  * the sublayer's key, left out: it is held, so Hyper + C + C could never fire.
@@ -1018,24 +956,5 @@ export function chain(description: string, steps: ChainStep[]): LayerCommand {
         return {
                 to: toEvents,
                 description,
-        };
-}
-
-export function appAndSwitch(name: string, profileName: string): LayerCommand {
-        return openAndSwitch(`-a '${name}.app'`, profileName);
-}
-
-/**
- * Shortcut for opening something and switching to a profile
- */
-export function openAndSwitch(what: string, profileName: string): LayerCommand {
-        return {
-                to: [
-                        {
-                                // karabiner_cli moved into the app bundle in v17; fall back to the old path.
-                                shell_command: `open ${what} && K=/Applications/Karabiner-Elements.app/Contents/Helpers/karabiner_cli; [ -x "$K" ] || K="/Library/Application Support/org.pqrs/Karabiner-Elements/bin/karabiner_cli"; "$K" --select-profile "${profileName}"`,
-                        },
-                ],
-                description: `Open ${what} & switch to profile: ${profileName}`,
         };
 }

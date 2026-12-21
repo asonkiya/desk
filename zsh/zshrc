@@ -121,7 +121,6 @@ _save_all_marks() {
   _save_cmd_marks
 }
 trap _save_all_marks EXIT
-trap _save_all_marks EXIT
 
 fdd() {
   cd "$(find . -type d | fzf)"

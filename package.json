@@ -1,8 +1,7 @@
 {
   "name": "desk",
   "version": "1.0.0",
-  "main": "index.js",
-  "author": "Max Stoiber <contact@mxstbr.com>",
+  "author": "Aryaman Sonkiya",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^18.7.19",

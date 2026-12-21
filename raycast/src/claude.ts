@@ -115,9 +115,12 @@ export function ago(ms: number): string {
  * detached or re-attached; `newWindow` attaches a second iTerm2 window).
  */
 export async function focus(tmux: string, newWindow = false): Promise<void> {
-  const [session, target] = tmux.split(/:(?=@)/);
-  const [window, pane] = target.split(".");
-  await run("tmux", ["select-window", "-t", `=${session}:${window}`], { env: ENV });
+  // Pane ids are unique across the server, so the pane says which session it
+  // is in now; the name in `tmux` is the one it had when the session started.
+  const pane = tmux.slice(tmux.lastIndexOf(".") + 1);
+  const session = (await run("tmux", ["display-message", "-p", "-t", pane, "#{session_name}"], { env: ENV })).stdout.trim();
+  if (!session) return;
+  await run("tmux", ["select-window", "-t", pane], { env: ENV });
   await run("tmux", ["select-pane", "-t", pane], { env: ENV });
   await go(session, newWindow);
 }
