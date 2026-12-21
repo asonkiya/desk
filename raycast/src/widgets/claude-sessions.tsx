@@ -1,15 +1,17 @@
-import { Action, ActionPanel, Color, Icon, Widget, closeMainWindow } from "@raycast/api";
+import { Action, ActionPanel, Color, Icon, Widget } from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
 import { useEffect } from "react";
 
 import { ago, focus, sessions, type Session } from "../claude";
+import { handOff } from "../tmux";
 
 const DAY = 86_400_000;
 
-// Working (blue), finished and waiting for you (green), untouched for a day (grey).
+// Blocked on you (orange), working (blue), finished (green), untouched for a day (grey).
 function status(s: Session) {
+  if (s.asking) return { label: `Needs you: ${s.asking}`, color: Color.Orange, icon: Icon.QuestionMarkCircle };
   if (s.busy) return { label: "Working", color: Color.Blue, icon: Icon.CircleProgress50 };
-  if (Date.now() - s.since < DAY) return { label: "Waiting for you", color: Color.Green, icon: Icon.CheckCircle };
+  if (Date.now() - s.since < DAY) return { label: "Done", color: Color.Green, icon: Icon.CheckCircle };
   return { label: "Idle", color: Color.SecondaryText, icon: Icon.Circle };
 }
 
@@ -42,20 +44,14 @@ export default function ClaudeSessions() {
                   <Action
                     title="Go to Session"
                     icon={Icon.Terminal}
-                    onAction={async () => {
-                      await closeMainWindow();
-                      await focus(s.tmux!);
-                    }}
+                    onAction={() => handOff("pane", s.tmux!)}
                   />
                 )}
                 {s.tmux && (
                   <Action
                     title="Open in New Window"
                     icon={Icon.Window}
-                    onAction={async () => {
-                      await closeMainWindow();
-                      await focus(s.tmux!, true);
-                    }}
+                    onAction={() => focus(s.tmux!, true)}
                   />
                 )}
                 <Action.Open title="Open Folder" target={s.cwd} />

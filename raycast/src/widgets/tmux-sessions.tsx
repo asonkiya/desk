@@ -1,7 +1,7 @@
-import { Action, ActionPanel, Color, Icon, Widget, closeMainWindow } from "@raycast/api";
+import { Action, ActionPanel, Color, Icon, Widget } from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
 
-import { go, tmuxSessions } from "../tmux";
+import { go, handOff, tmuxSessions } from "../tmux";
 
 // Every tmux session in name order, so a session keeps its place while the
 // set is the same; the letter is its Hyper+F key. Click one to switch to it.
@@ -23,18 +23,12 @@ export default function TmuxSessions() {
               <Action
                 title="Switch to Session"
                 icon={Icon.Terminal}
-                onAction={async () => {
-                  await closeMainWindow();
-                  await go(s.name);
-                }}
+                onAction={() => handOff("show", s.name)}
               />
               <Action
                 title="Open in New Window"
                 icon={Icon.Window}
-                onAction={async () => {
-                  await closeMainWindow();
-                  await go(s.name, true);
-                }}
+                onAction={() => go(s.name, true)}
               />
               <Action.Open title="Open Folder" target={s.path ?? "/"} />
             </ActionPanel>

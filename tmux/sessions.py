@@ -9,8 +9,10 @@
     sessions.py last       switch that client back to the session it was on
                            before (switch-client -l): tapping Hyper+F
     sessions.py pane T     put tmux pane T ("<session>:@<window>.%<pane>", as
-                           Claude Code records it) on screen: the menubar
-                           indicator's click (indicators/claude-sessions.5s.py)
+                           Claude Code records it, or a bare "%<pane>") on
+                           screen: the click in the menubar indicator
+                           (indicators/claude-sessions.5s.py) and the widget
+    sessions.py show NAME  put session NAME on screen (the Raycast widgets' click)
     sessions.py projects   project directories with no session yet, as items
     sessions.py new K      build project K's session in the background (its
                            .envrc, with attach/switch-client stubbed out) and
@@ -281,6 +283,8 @@ if __name__ == "__main__":
         cmd_last()
     elif a == ["projects"]:
         cmd_projects()
+    elif len(a) == 2 and a[0] == "show":
+        show(a[1])
     elif len(a) == 2 and a[0] == "pane":
         cmd_pane(a[1])
     elif len(a) == 2 and a[0] == "go":

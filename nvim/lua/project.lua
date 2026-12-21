@@ -8,13 +8,25 @@
 --
 -- What a project file gets:
 --   project.map(key, rhs, desc)   a key under PREFIX, and nowhere else
+--   project.override(lhs, rhs, desc)   take over a global key, on the record
+--   project.ft(filetype, fn)      settings for one filetype, in this project's files
 --   project.use(plugin)           switch on a plugin init.lua declares as optional
 --   project.root                  the project's directory
 -- plus buffer-local maps, user commands, autocmds and window layouts as usual.
 --
 -- What it does not get: a global key outside PREFIX it adds is removed, one it
--- overrides is put back, and the options in PROTECTED are restored; each with a
--- warning. An error in the file is reported and the editor carries on.
+-- changes without saying so is put back, and the options in PROTECTED are
+-- restored; each with a warning. An error in the file is reported and the
+-- editor carries on.
+--
+-- Shadowing, from widest to narrowest; the narrower one wins:
+--   init.lua                          every buffer
+--   after/ftplugin/<filetype>.lua     every buffer of that filetype
+--   project.override / project.ft     this project (and that filetype in it)
+-- A project may give a global key another action here (format with this
+-- repo's tool on <leader>f), but only by calling project.override, which
+-- needs a description and is listed by :Project. So a key never changes
+-- meaning by accident, and what a project changed is one command away.
 --
 -- VERBS are the keys that mean the same thing in every project, so they can be
 -- pressed without looking: `,r` runs whatever "run" is here. A project gives
@@ -33,6 +45,8 @@ M.file = nil
 
 local keys = {} -- key -> label, in the order they were mapped
 local order = {}
+local overrides = {} -- mode .. '\0' .. lhsraw -> { mode, lhs, desc }, as declared
+local overridden = {}
 local GUARDED_MODES = { 'n', 'x', 'o', 'i' }
 
 local function warn(msg)
@@ -59,6 +73,69 @@ function M.map(key, rhs, desc, opts)
   order[#order + 1] = key
   vim.keymap.set(opts.mode or 'n', M.PREFIX .. key, rhs, { desc = label, silent = opts.silent ~= false, expr = opts.expr })
   return true
+end
+
+--- Give a global key (one init.lua or a plugin already maps) another action in
+--- this project. `desc` is required. A key that is not mapped yet is not an
+--- override: put it under PREFIX with project.map.
+function M.override(lhs, rhs, desc, opts)
+  opts = opts or {}
+  local mode = opts.mode or 'n'
+  if not desc then
+    warn(('override of %s needs a description'):format(lhs))
+    return false
+  end
+  if vim.fn.maparg(lhs, mode) == '' then
+    warn(('%s is not a global key, so there is nothing to override (use project.map)'):format(lhs))
+    return false
+  end
+  local function set()
+    vim.keymap.set(mode, lhs, rhs, { desc = desc .. ' (project)', silent = opts.silent ~= false, expr = opts.expr })
+  end
+  set()
+  local id = mode .. '\0' .. vim.fn.maparg(lhs, mode, false, true).lhsraw
+  if not overrides[id] then
+    overridden[#overridden + 1] = id
+  end
+  overrides[id] = { mode = mode, lhs = lhs, desc = desc, set = set }
+  return true
+end
+
+-- A plugin that loads later maps its keys then, over an override of one of
+-- them: put the overrides back each time one does.
+vim.api.nvim_create_autocmd('User', {
+  group = vim.api.nvim_create_augroup('project-overrides', { clear = true }),
+  pattern = 'LazyLoad',
+  callback = function()
+    vim.schedule(function()
+      for _, o in pairs(overrides) do
+        o.set()
+      end
+    end)
+  end,
+})
+
+--- Run `fn(buf)` for every buffer of `filetype` whose file is in this project:
+--- the place for `vim.bo[buf]` / `vim.opt_local` settings and buffer-local maps
+--- that only make sense here. Runs after after/ftplugin, so it wins.
+function M.ft(filetype, fn)
+  local root = M.root
+  vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('project-ft', { clear = false }),
+    pattern = filetype,
+    callback = function(ev)
+      local name = vim.api.nvim_buf_get_name(ev.buf)
+      if name == '' or (root and vim.startswith(name, root .. '/')) then
+        vim.schedule(function()
+          if vim.api.nvim_buf_is_valid(ev.buf) then
+            vim.api.nvim_buf_call(ev.buf, function()
+              fn(ev.buf)
+            end)
+          end
+        end)
+      end
+    end,
+  })
 end
 
 --- Load a plugin that init.lua's lazy spec declares (normally `lazy = true`).
@@ -96,13 +173,13 @@ local function enforce(before)
   for _, mode in ipairs(GUARDED_MODES) do
     for _, m in ipairs(vim.api.nvim_get_keymap(mode)) do
       local old = before.maps[mode .. '\0' .. m.lhsraw]
-      if m.lhsraw:sub(1, #M.PREFIX) ~= M.PREFIX then
+      if m.lhsraw:sub(1, #M.PREFIX) ~= M.PREFIX and not overrides[mode .. '\0' .. m.lhsraw] then
         if not old then
           pcall(vim.keymap.del, mode, m.lhs)
           warn(('removed global %s-mode key %s (use project.map)'):format(mode, m.lhs))
         elseif not same(old, vim.fn.maparg(m.lhs, mode, false, true)) then
           vim.fn.mapset(mode, false, old)
-          warn(('put back %s-mode key %s'):format(mode, m.lhs))
+          warn(('put back %s-mode key %s (project.override to change it on purpose)'):format(mode, m.lhs))
         end
       end
     end
@@ -163,6 +240,10 @@ vim.api.nvim_create_user_command('Project', function()
   local lines = { M.file }
   for _, k in ipairs(order) do
     lines[#lines + 1] = ('  %s%s  %s'):format(M.PREFIX, k, keys[k])
+  end
+  for _, id in ipairs(overridden) do
+    local o = overrides[id]
+    lines[#lines + 1] = ('  %s  %s  (overrides the global %s-mode key)'):format(o.lhs, o.desc, o.mode)
   end
   vim.notify(table.concat(lines, '\n'))
 end, { desc = "This project's file and keys" })

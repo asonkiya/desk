@@ -1,6 +1,6 @@
 // tmux sessions, and going to one. Same rules as tmux/sessions.py (Hyper+F),
 // reimplemented here so the extension stands alone.
-import { execFile } from "child_process";
+import { execFile, spawn } from "child_process";
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -12,6 +12,20 @@ const run = promisify(execFile);
 export const ENV = { ...process.env, PATH: "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin", LC_ALL: "en_US.UTF-8" };
 // The permanent Hyper+F key of each session name; sessions.py owns the file.
 const KEYFILE = path.join(os.homedir(), "Library/Application Support/desk/session-keys.json");
+
+// Reached through the link setup.sh makes, like every binding (utils.ts REPO).
+const SESSIONS_PY = path.join(os.homedir(), ".config/karabiner/tmux/sessions.py");
+
+/**
+ * Go somewhere from a widget: `handOff("pane", "%9")`, `handOff("show", name)`.
+ * A widget runs in a background worker that Raycast stops once its refresh has
+ * settled and that has no main window to close, so the switch is not done
+ * here: it is handed to tmux/sessions.py as a detached process, which outlives
+ * the worker. (Commands keep doing it themselves, with `go`.)
+ */
+export function handOff(...args: string[]): void {
+  spawn(SESSIONS_PY, args, { detached: true, stdio: "ignore", env: ENV }).unref();
+}
 
 export type TmuxSession = {
   name: string;

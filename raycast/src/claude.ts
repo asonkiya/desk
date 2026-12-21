@@ -1,6 +1,7 @@
 // Running Claude Code sessions, read from what Claude Code itself keeps on disk:
 //   ~/.claude/sessions/<pid>.json           one per live process: name, cwd, tmux
-//                                           pane, status ("busy" / "idle") and
+//                                           pane, status ("busy" / "idle" /
+//                                           "waiting" with `waitingFor`) and
 //                                           when the status last changed
 //   ~/.claude/projects/*/<sessionId>.jsonl  the transcript; its tail holds the
 //                                           last thing the session said
@@ -16,6 +17,8 @@ const run = promisify(execFile);
 const HOME = os.homedir();
 const SESSIONS = path.join(HOME, ".claude/sessions");
 const PROJECTS = path.join(HOME, ".claude/projects");
+// One file per session, named <id>.<state>, kept by desk's claude/state-hook.py.
+const STATE = path.join(HOME, "Library/Application Support/desk/claude-state");
 const TAIL = 256 * 1024; // bytes of transcript read to find the last message
 
 export type Session = {
@@ -25,6 +28,7 @@ export type Session = {
   cwd: string;
   tmux?: string; // "<session>:@<window>.%<pane>"
   busy: boolean;
+  asking?: string; // what it is blocked on you for, when it is
   since: number; // ms epoch of the last status change
   said?: string; // the last thing it told the user, one line
 };
@@ -35,6 +39,17 @@ function alive(pid: number): boolean {
     return true;
   } catch {
     return false;
+  }
+}
+
+// Blocked on the user: Claude Code says so itself ("waiting"), or the hook
+// recorded a permission prompt, a question or a plan to approve.
+function asking(s: { sessionId: string; status?: string; waitingFor?: string }): string | undefined {
+  if (s.status === "waiting") return s.waitingFor ?? "input needed";
+  try {
+    return JSON.parse(fs.readFileSync(path.join(STATE, `${s.sessionId}.asking`), "utf8")).what ?? "input needed";
+  } catch {
+    return undefined; // no such file: not asking
   }
 }
 
@@ -89,6 +104,7 @@ export function sessions(): Session[] {
         cwd: s.cwd,
         tmux: s.tmux,
         busy: s.status === "busy",
+        asking: asking(s),
         since: s.statusUpdatedAt ?? s.updatedAt ?? s.startedAt,
         said: file && lastSaid(file),
       });
@@ -96,8 +112,10 @@ export function sessions(): Session[] {
       // half-written or unreadable: skip it this round
     }
   }
-  // Working first, then whatever changed most recently.
-  return out.sort((a, b) => Number(b.busy) - Number(a.busy) || b.since - a.since);
+  // Blocked on you first, then working, then whatever changed most recently.
+  return out.sort(
+    (a, b) => Number(!!b.asking) - Number(!!a.asking) || Number(b.busy) - Number(a.busy) || b.since - a.since,
+  );
 }
 
 /** "40s", "12m", "3h", "5d". */

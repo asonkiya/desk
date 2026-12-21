@@ -16,11 +16,15 @@ export default function Sessions() {
           title={s.name}
           subtitle={s.said ?? s.cwd}
           icon={
-            s.busy
-              ? { source: Icon.CircleProgress50, tintColor: Color.Blue }
-              : { source: Icon.CheckCircle, tintColor: Color.Green }
+            s.asking
+              ? { source: Icon.QuestionMarkCircle, tintColor: Color.Orange }
+              : s.busy
+                ? { source: Icon.CircleProgress50, tintColor: Color.Blue }
+                : { source: Icon.CheckCircle, tintColor: Color.Green }
           }
-          accessories={[{ text: s.busy ? `working ${ago(s.since)}` : `${ago(s.since)} ago` }]}
+          accessories={[
+            { text: s.asking ? `needs you: ${s.asking}` : s.busy ? `working ${ago(s.since)}` : `${ago(s.since)} ago` },
+          ]}
           actions={
             <ActionPanel>
               {s.tmux && (

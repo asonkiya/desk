@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """SwiftBar plugin: running Claude Code sessions in the menubar.
 
-Title, in words: "2 running · desk done". How many are working, then what
-stopped in the last RECENT minutes, by project name when it is one and as a
-count when it is more (finished, or waiting on a question; the session files
-do not say which). Nothing but a grey mark when neither. The dropdown lists every live session with
+Title, in words: "desk needs you · 2 running · vibeOS done". First whatever is
+blocked on you (a question, a permission prompt, a plan to approve), then how
+many are working, then what finished in the last RECENT minutes; a project
+name when it is one, a count when it is more. Nothing but a grey mark when
+there is none of the three.
+
+"Needs you" comes from two places, either is enough: the session file's own
+status ("waiting", with what for), and the state file claude/state-hook.py
+keeps (~/Library/Application Support/desk/claude-state/<id>.asking), which
+also says which tool is waiting for permission. The dropdown lists every live session with
 the last thing it said; a click goes to its tmux pane (tmux/sessions.py pane).
 
 Read from what Claude Code keeps on disk, the same as raycast/src/claude.ts:
@@ -14,15 +20,18 @@ Symlinked into the SwiftBar plugin folder by setup.sh.
 import glob
 import json
 import os
+import subprocess
 import time
 
 HOME = os.path.expanduser("~")
 SESSIONS = HOME + "/.claude/sessions"
 PROJECTS = HOME + "/.claude/projects"
+STATE = HOME + "/Library/Application Support/desk/claude-state"
 SESSIONS_PY = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "tmux/sessions.py")
 RECENT = 10 * 60       # seconds a stopped session stays in the title
 TAIL = 128 * 1024      # bytes of transcript read to find the last message
 WIDTH = 70             # characters of that message shown
+os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 
 
 def alive(pid):
@@ -61,6 +70,47 @@ def last_said(session_id):
     return ""
 
 
+def out(*cmd):
+    return subprocess.run(cmd, capture_output=True, text=True).stdout
+
+
+_panes = None
+
+
+def pane_of(pid):
+    """The tmux pane a process runs in, found by walking up to a pane's shell.
+
+    For a session Claude Code recorded no pane for (one started by another
+    session, in the background)."""
+    global _panes
+    if _panes is None:
+        shells = dict(line.split() for line in out("tmux", "list-panes", "-a", "-F", "#{pane_pid} #{pane_id}").splitlines())
+        parents = dict(line.split() for line in out("ps", "-axo", "pid=,ppid=").splitlines())
+        _panes = (shells, parents)
+    shells, parents = _panes
+    pid = str(pid)
+    for _ in range(30):
+        if pid in shells:
+            return shells[pid]
+        pid = parents.get(pid)
+        if not pid or pid == "1":
+            break
+    return None
+
+
+def asking(s):
+    """What the session is blocked on, or None when it is not."""
+    if s.get("status") == "waiting":
+        return s.get("waitingFor") or "input needed"
+    for path in glob.glob(f"{STATE}/{s['sessionId']}.asking"):
+        try:
+            with open(path) as f:
+                return json.load(f).get("what") or "input needed"
+        except (OSError, ValueError):
+            return "input needed"
+    return None
+
+
 def ago(seconds):
     for unit, size in (("d", 86400), ("h", 3600), ("m", 60)):
         if seconds >= size:
@@ -80,14 +130,15 @@ def sessions():
             out.append({
                 "project": os.path.basename(s["cwd"]),
                 "busy": s.get("status") == "busy",
+                "asking": asking(s),
                 "idle": max(0, time.time() - since),
-                "tmux": s.get("tmux"),
+                "tmux": s.get("tmux") or pane_of(s["pid"]),
                 "said": last_said(s["sessionId"]),
             })
         except (ValueError, KeyError, OSError):   # half-written: skip it this round
             continue
-    # Working first, then whatever stopped most recently.
-    return sorted(out, key=lambda s: (not s["busy"], s["idle"]))
+    # Blocked on you first, then working, then whatever stopped most recently.
+    return sorted(out, key=lambda s: (not s["asking"], not s["busy"], s["idle"]))
 
 
 def clean(text):
@@ -95,10 +146,15 @@ def clean(text):
 
 
 all_sessions = sessions()
-working = sum(s["busy"] for s in all_sessions)
-stopped = [s for s in all_sessions if not s["busy"] and s["idle"] < RECENT]
+waiting = [s for s in all_sessions if s["asking"]]
+working = sum(s["busy"] and not s["asking"] for s in all_sessions)
+stopped = [s for s in all_sessions if not s["busy"] and not s["asking"] and s["idle"] < RECENT]
 
 parts = []
+if len(waiting) == 1:
+    parts.append(f"{clean(waiting[0]['project'])} needs you")
+elif waiting:
+    parts.append(f"{len(waiting)} need you")
 if working:
     parts.append(f"{working} running")
 if len(stopped) == 1:
@@ -110,12 +166,16 @@ print("---")
 if not all_sessions:
     print("No Claude Code sessions")
 for s in all_sessions:
-    mark = "▸" if s["busy"] else ("✓" if s["idle"] < RECENT else "·")
-    state = "working" if s["busy"] else "stopped"
+    if s["asking"]:
+        mark, state = "?", f"needs you ({clean(s['asking'])})"
+    elif s["busy"]:
+        mark, state = "▸", "working"
+    else:
+        mark, state = ("✓" if s["idle"] < RECENT else "·"), "done"
     row = f"{mark} {clean(s['project'])}   {state} {ago(s['idle'])}"
     action = f' bash="{SESSIONS_PY}" param1=pane param2="{s["tmux"]}" terminal=false' if s["tmux"] else ""
-    dim = "" if s["busy"] or s["idle"] < RECENT else " color=#888888"
-    print(f"{row} |{action}{dim}")
+    # No colour on a row that can be clicked: SwiftBar greys the ones that cannot.
+    print(f"{row} |{action}")
     if s["said"]:
         said = clean(s["said"])
         said = said if len(said) <= WIDTH else said[:WIDTH - 1] + "…"
