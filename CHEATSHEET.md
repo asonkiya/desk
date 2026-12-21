@@ -85,10 +85,8 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 | `L D` | Open Photo Booth |
 | `L Y` | Open youtube.com |
 | `L M` | Open music.youtube.com |
-| `L T` | Open mychtransit.org/map |
 | `L N` | Open localhost:8080/ |
 | `L S` | Open twitch.tv |
-| `L C` | Open canvas.unc.edu |
 | `L G` | Open github.com |
 
 ### `Hyper W` — Window

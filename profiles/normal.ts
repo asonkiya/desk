@@ -289,10 +289,8 @@ const rules: KarabinerRules[] = [
                         d: app("Photo Booth"),
                         y: open("https://youtube.com"),
                         m: open("https://music.youtube.com"),
-                        t: open("https://mychtransit.org/map"),
                         n: open("http://localhost:8080/"),
                         s: open("https://twitch.tv"),
-                        c: open("https://canvas.unc.edu"),
                         g: open("https://github.com"),
                 },
                 // o = "Open" applications

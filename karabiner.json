@@ -23124,39 +23124,6 @@
                     "send_user_command": {
                       "payload": {
                         "hud": "press",
-                        "code": "t",
-                        "menu": "l"
-                      }
-                    }
-                  },
-                  {
-                    "shell_command": "open https://mychtransit.org/map"
-                  }
-                ],
-                "description": "Open https://mychtransit.org/map",
-                "type": "basic",
-                "from": {
-                  "key_code": "t",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "hyper_sublayer_l",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "send_user_command": {
-                      "payload": {
-                        "hud": "press",
                         "code": "n",
                         "menu": "l"
                       }
@@ -23203,39 +23170,6 @@
                 "type": "basic",
                 "from": {
                   "key_code": "s",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "hyper_sublayer_l",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "send_user_command": {
-                      "payload": {
-                        "hud": "press",
-                        "code": "c",
-                        "menu": "l"
-                      }
-                    }
-                  },
-                  {
-                    "shell_command": "open https://canvas.unc.edu"
-                  }
-                ],
-                "description": "Open https://canvas.unc.edu",
-                "type": "basic",
-                "from": {
-                  "key_code": "c",
                   "modifiers": {
                     "optional": [
                       "any"

@@ -4,9 +4,9 @@
 // (~/Library/Application Support/desk/activity.tsv: one line per
 // change of frontmost app or window title, plus idle / stop / start markers)
 // and prints, for today or the last N days: active time per app, time on the
-// distractions named below, and focus: stretches of unbroken time in the work
+// distractions named in a local file (below), and focus: stretches of unbroken time in the work
 // apps and every break out of them, with where it went and how long it took
-// to come back. Edit the three lists to taste.
+// to come back.
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -18,18 +18,27 @@ const WORK: Record<string, string> = {
         "com.adibhanna.zennotes": "ZenNotes",
 };
 
-/** Time to own up to: an app (bundle id) or a page (window title). First match wins. */
-const DISTRACTIONS: { name: string; bundle?: RegExp; title?: RegExp }[] = [
-        { name: "YouTube Music", title: /YouTube Music$/ }, // listed so it is not counted as YouTube
-        { name: "YouTube", title: /- YouTube$/ },
-        { name: "Instagram", title: /Instagram/ },
-        { name: "Twitch", title: /Twitch$/ },
-        { name: "Reddit", title: /Reddit|: r\// },
-        { name: "X", title: /\/ X$/ },
-        { name: "Discord", bundle: /Discord/ },
-];
-/** Names in DISTRACTIONS that are only labels, not wasted time. */
-const HARMLESS = new Set(["YouTube Music"]);
+/**
+ * Time to own up to: an app (bundle id regex) or a page (window title regex),
+ * first match wins. The list is personal, so it is not in the repo: it is read
+ * from ~/Library/Application Support/desk/distractions.json,
+ *   [{ "name": "YouTube", "title": "- YouTube$" },
+ *    { "name": "Discord", "bundle": "Discord" },
+ *    { "name": "YouTube Music", "title": "YouTube Music$", "harmless": true }]
+ * (`harmless`: only a label, not wasted time; list it ahead of what it would
+ * otherwise be counted as). No file, no distractions section.
+ */
+type Distraction = { name: string; bundle?: RegExp; title?: RegExp; harmless?: boolean };
+const DISTRACTIONS_FILE = process.env.DISTRACTIONS ?? path.join(os.homedir(), "Library/Application Support/desk/distractions.json");
+const DISTRACTIONS: Distraction[] = fs.existsSync(DISTRACTIONS_FILE)
+        ? (JSON.parse(fs.readFileSync(DISTRACTIONS_FILE, "utf8")) as { name: string; bundle?: string; title?: string; harmless?: boolean }[]).map((d) => ({
+                name: d.name,
+                bundle: d.bundle ? new RegExp(d.bundle) : undefined,
+                title: d.title ? new RegExp(d.title) : undefined,
+                harmless: d.harmless,
+        }))
+        : [];
+const HARMLESS = new Set(DISTRACTIONS.filter((d) => d.harmless).map((d) => d.name));
 
 const MIN_BREAK = 15; // seconds out of the work apps before it counts as a break
 const LONG_BREAK = 600; // a "quick check" that ran past this gets listed

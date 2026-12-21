@@ -137,14 +137,6 @@
           }
         },
         {
-          "key": "T",
-          "code": "t",
-          "label": "Mychtransit.org/map",
-          "icon": {
-            "url": "https://mychtransit.org/map"
-          }
-        },
-        {
           "key": "N",
           "code": "n",
           "label": "Localhost:8080/",
@@ -158,14 +150,6 @@
           "label": "Twitch.tv",
           "icon": {
             "url": "https://twitch.tv"
-          }
-        },
-        {
-          "key": "C",
-          "code": "c",
-          "label": "Canvas.unc.edu",
-          "icon": {
-            "url": "https://canvas.unc.edu"
           }
         },
         {
@@ -1926,14 +1910,6 @@
           }
         },
         {
-          "key": "T",
-          "code": "t",
-          "label": "Mychtransit.org/map",
-          "icon": {
-            "url": "https://mychtransit.org/map"
-          }
-        },
-        {
           "key": "N",
           "code": "n",
           "label": "Localhost:8080/",
@@ -1947,14 +1923,6 @@
           "label": "Twitch.tv",
           "icon": {
             "url": "https://twitch.tv"
-          }
-        },
-        {
-          "key": "C",
-          "code": "c",
-          "label": "Canvas.unc.edu",
-          "icon": {
-            "url": "https://canvas.unc.edu"
           }
         },
         {
@@ -3739,14 +3707,6 @@
           }
         },
         {
-          "key": "T",
-          "code": "t",
-          "label": "Mychtransit.org/map",
-          "icon": {
-            "url": "https://mychtransit.org/map"
-          }
-        },
-        {
           "key": "N",
           "code": "n",
           "label": "Localhost:8080/",
@@ -3760,14 +3720,6 @@
           "label": "Twitch.tv",
           "icon": {
             "url": "https://twitch.tv"
-          }
-        },
-        {
-          "key": "C",
-          "code": "c",
-          "label": "Canvas.unc.edu",
-          "icon": {
-            "url": "https://canvas.unc.edu"
           }
         },
         {
