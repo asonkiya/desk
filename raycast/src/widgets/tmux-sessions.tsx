@@ -4,7 +4,7 @@ import { useCachedPromise } from "@raycast/utils";
 import { go, tmuxSessions } from "../tmux";
 
 // Every tmux session in name order, so a session keeps its place while the
-// set is the same; the letter is its Hyper+J key. Click one to switch to it.
+// set is the same; the letter is its Hyper+F key. Click one to switch to it.
 export default function TmuxSessions() {
   const { data, isLoading } = useCachedPromise(async (_cache: string) => tmuxSessions(), ["tmux sessions"]);
 
@@ -17,7 +17,7 @@ export default function TmuxSessions() {
           id={s.name}
           title={s.name}
           icon={{ source: Icon.Terminal, tintColor: s.attached ? Color.Green : Color.SecondaryText }}
-          accessories={s.key ? [{ text: s.key.toUpperCase(), tooltip: `Hyper+J ${s.key.toUpperCase()}` }] : []}
+          accessories={s.key ? [{ text: s.key.toUpperCase(), tooltip: `Hyper+F ${s.key.toUpperCase()}` }] : []}
           actions={
             <ActionPanel>
               <Action

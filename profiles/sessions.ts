@@ -1,18 +1,18 @@
 import { KeyCode } from "../types";
 import { HyperKeySublayer, REPO } from "../utils";
 
-// Hyper+J: the live tmux sessions as a wheel, one key each, computed when the
+// Hyper+F: the live tmux sessions as a wheel, one key each, computed when the
 // wheel is shown by tmux/sessions.py (which also answers the key presses, so
 // the keys it shows are the keys that work). A session's key is permanent
-// (sessions.py KEYFILE), so it can be pressed without looking. J N steps into "new session":
+// (sessions.py KEYFILE), so it can be pressed without looking. F N steps into "new session":
 // the projects (dirs with a .envrc under its ROOTS) that have no session
 // yet; one builds its session in the background from the .envrc and switches to it.
-// normal.ts offers it inside iTerm2 in any mode, and anywhere in Programming.
+// normal.ts offers it inside iTerm2.
 const SESSIONS_PY = `${REPO}/tmux/sessions.py`;
 
-// The keys sessions.py hands out (KEYS there), in the same order: no j
+// The keys sessions.py hands out (KEYS there), in the same order: no f
 // (held) and no n (the step).
-const KEYS = [..."abcdefghiklmopqrstuvwxyz1234567890"] as KeyCode[];
+const KEYS = [..."abcdeghijklmopqrstuvwxyz1234567890"] as KeyCode[];
 
 export const sessionsSublayer: HyperKeySublayer = {
         icon: { symbol: "rectangle.split.3x1" },
@@ -22,7 +22,7 @@ export const sessionsSublayer: HyperKeySublayer = {
                 keys: KEYS,
                 description: "Switch the terminal to that tmux session (each session keeps its key)",
         },
-        // A quick tap of J with nothing after it: back to the session this
+        // A quick tap of F with nothing after it: back to the session this
         // terminal was on before (tmux switch-client -l). Tap again to return.
         tap: {
                 to: [{ shell_command: `${SESSIONS_PY} last` }],

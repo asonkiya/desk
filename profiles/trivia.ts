@@ -15,8 +15,7 @@ function play(g: Game): LayerCommand {
         return { description: g.name, icon: g.icon, to: [{ shell_command: `open ${g.url}` }] };
 }
 
-// Hyper+G: the games wheel, in every mode but Programming (where G is Git —
-// normal.ts gates it). Digits inner ring, letters outer; = adds the current
+// Hyper+G: the games wheel, everywhere but iTerm2 (where G is Git, apps.ts). Digits inner ring, letters outer; = adds the current
 // tab, - then a game key removes it.
 export const gamesSublayer: HyperKeySublayer = {
         icon: { symbol: "gamecontroller.fill" },

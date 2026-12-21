@@ -150,10 +150,11 @@ if $HAVE_ITERM; then
         done
 fi
 
-# SwiftBar mode indicator (optional)
+# SwiftBar menubar items (optional): the mode, and running Claude Code sessions
 SWIFTBAR_DIR="$(defaults read com.ameba.SwiftBar PluginDirectory 2>/dev/null || true)"
 if [ -n "$SWIFTBAR_DIR" ] && [ -d "$SWIFTBAR_DIR" ]; then
         link "$REPO/indicators/karabiner-profile.2s.sh" "$SWIFTBAR_DIR/karabiner-profile.2s.sh"
+        link "$REPO/indicators/claude-sessions.5s.py" "$SWIFTBAR_DIR/claude-sessions.5s.py"
 else
         say "SwiftBar not detected — skipping menubar indicator (see indicators/)"
 fi

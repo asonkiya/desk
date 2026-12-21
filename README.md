@@ -33,10 +33,13 @@ sublayer key and you get that sublayer's wheel instead.*
   sublayer key, tap a command key. Tapped alone it is Escape. Everything is
   declared as plain TypeScript maps in `profiles/` and compiled to
   `karabiner.json`.
-- **Instant modes** — Programming, Reading and Trivia are variables, not
-  Karabiner profiles, so switching (`Hyper+M` then `P`/`R`/`T`/`N`) is
-  immediate and drops no keystrokes. Hammerspoon switches mode per app;
-  SwiftBar and the tmux status bar show the current one.
+- **One layer everywhere** — the Hyper layer is the same in every app. Keys
+  that only make sense in one app (tmux, git and Claude Code keys in iTerm)
+  appear while that app is in front, with nothing to switch.
+- **Instant modes** — Reading and Trivia add bare keys on top. They are
+  variables, not Karabiner profiles, so switching (`Hyper+M` then `R`/`T`,
+  `Hyper+M` again to leave) is immediate and drops no keystrokes. SwiftBar
+  and the tmux status bar show the current one.
 - **The wheel** — hold Hyper or any sublayer key for a beat and its commands
   appear as a ring of wedges with icons, drawn by a small native Swift agent
   (`hud/`) from data generated at build time, so it cannot drift from the real
@@ -55,13 +58,13 @@ generated from the source on every build.
 
 ### Sessions and projects
 
-- **`Hyper+J <key>`** switches the terminal on screen to a tmux session. One
+- **`Hyper+F <key>`** switches the terminal on screen to a tmux session. One
   iTerm2 window; nothing is detached or re-attached. **A session's key never
   changes**: it is assigned the first time the name is seen and kept in
   `session-keys.json`, whatever else is running.
-- **`Hyper+J` tapped alone** goes back to the previous session; tap again to
+- **`Hyper+F` tapped alone** goes back to the previous session; tap again to
   return.
-- **`Hyper+J N <key>`** starts a project that has no session yet, in the
+- **`Hyper+F N <key>`** starts a project that has no session yet, in the
   background from its `.envrc`, and switches to it. Same key as it will have
   once running.
 - **Desk, a Raycast extension** (`raycast/`): three lists, each one chord away
@@ -192,9 +195,10 @@ merge.
 yarn watch   # rebuilds karabiner.json, the cheatsheet and the wheel data on every save
 ```
 
-- **Keybindings**: `profiles/normal.ts` (everyday bindings and the sublayers
-  common to every mode), `profiles/programming.ts` / `reading.ts` /
-  `trivia.ts` (mode-gated fragments), `profiles/sessions.ts` (`Hyper+J`).
+- **Keybindings**: `profiles/normal.ts` (the Hyper layer, the same
+  everywhere), `profiles/apps.ts` (keys for one app: iTerm, Godot),
+  `profiles/reading.ts` / `trivia.ts` (mode-gated fragments),
+  `profiles/sessions.ts` (`Hyper+F`).
 - **Adding a mode**: step by step in `AGENTS.md`.
 - **Floating windows**: size and hotkey in `iterm/*.json`, behaviour in
   `iterm/*.lua`. After editing a profile JSON, reload it with `touch -h` on
@@ -238,7 +242,7 @@ read.
 | `cheatsheet.ts` | generates `CHEATSHEET.md` and the wheel's data |
 | `hud/` | the overlay agent: a Swift app fed by Karabiner's `send_user_command`; draws the wheel, logs usage |
 | `hammerspoon/` | per-app modes, window centering, pinch-zoom, the activity log, a fallback wheel |
-| `tmux/` | `sessions.py` behind `Hyper+J`, and `tmux.conf` |
+| `tmux/` | `sessions.py` behind `Hyper+F`, and `tmux.conf` |
 | `raycast/` | Desk: session and project lists, widgets |
 | `iterm/` | dynamic profiles and nvim overlays for the floating windows |
 | `nvim/`, `zsh/`, `git/` | editor, shell and global git ignore |

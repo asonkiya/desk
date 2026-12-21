@@ -15,8 +15,8 @@ It lives in the desk repo (`~/github/desk/skills/`, linked into `~/.claude/skill
 Three things, so the file has to work for all of them:
 
 1. **direnv**, on `cd` into the project: creates the session if it is missing, then attaches (or switches the client when already inside tmux).
-2. **Desk's Projects list** (Raycast, `Hyper+R P`; `raycast/src/registry.ts`) and **`Hyper+J N`** (`tmux/sessions.py new`): each sources the file in plain bash with tmux's `attach` and `switch-client` turned into no-ops, so the session is built in the background and then switched to like any other.
-3. **`Hyper+J`** (`tmux/sessions.py list`): only reads its `SESSION=` line to know which session the project owns, and so which key it has.
+2. **Desk's Projects list** (Raycast, `Hyper+R P`; `raycast/src/registry.ts`) and **`Hyper+F N`** (`tmux/sessions.py new`): each sources the file in plain bash with tmux's `attach` and `switch-client` turned into no-ops, so the session is built in the background and then switched to like any other.
+3. **`Hyper+F`** (`tmux/sessions.py list`): only reads its `SESSION=` line to know which session the project owns, and so which key it has.
 
 ## The contract
 
@@ -90,7 +90,7 @@ Non-tmux setup goes above the session block:
 1. Tell the user to run `direnv allow` in the project: direnv will not execute an `.envrc` until it is allowed. (If direnv is missing: `brew install direnv`; the hook is already in desk's `zsh/zshrc`.)
 2. Tell them where it now shows up, with nothing more to do:
    - **Raycast → Projects** (`Hyper+R P`), if the folder is under `~/Documents/Programming` or `~/github`; Enter builds the session and switches to it.
-   - **`Hyper+J N`**, while the session is not running, then **`Hyper+J <key>`** once it is. The key is assigned the first time the name is seen and never changes; `python3 ~/github/desk/tmux/sessions.py projects` prints it.
+   - **`Hyper+F N`**, while the session is not running, then **`Hyper+F <key>`** once it is. The key is assigned the first time the name is seen and never changes; `python3 ~/github/desk/tmux/sessions.py projects` prints it.
 3. A project elsewhere on disk needs a hand-added entry in `~/Library/Application Support/desk/projects.json`.
 
 ## Example (desk itself)

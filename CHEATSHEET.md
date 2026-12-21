@@ -27,7 +27,31 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
-| `Hyper B` | ⌃B _(iTerm2 only)_ |
+| `Hyper 1` | ⌃⌘1 _(Godot only)_ |
+| `Hyper 2` | ⌃⌘2 _(Godot only)_ |
+| `Hyper 3` | ⌃⌘3 _(Godot only)_ |
+| `Hyper 4` | ⌃⌘4 _(Godot only)_ |
+| `Hyper 5` | ⌃⌘5 _(Godot only)_ |
+| `Hyper R` | ⌘B _(Godot only)_ |
+| `Hyper B` | ⌘R _(Godot only)_ |
+| `Hyper 0` | Tmux: window 0 _(iTerm2 only)_ |
+| `Hyper 1` | Tmux: window 1 _(iTerm2 only)_ |
+| `Hyper 2` | Tmux: window 2 _(iTerm2 only)_ |
+| `Hyper 3` | Tmux: window 3 _(iTerm2 only)_ |
+| `Hyper 4` | Tmux: window 4 _(iTerm2 only)_ |
+| `Hyper ;` | Raycast: zen browser · open workspace |
+| `Hyper Space` | Open Raycast |
+| `Hyper H` | ⌘1 _(WhatsApp only)_ |
+| `Hyper J` | ⌘2 _(WhatsApp only)_ |
+| `Hyper K` | ⌘3 _(WhatsApp only)_ |
+| `Hyper Y` | Copy (Cmd+C) |
+| `Hyper P` | Paste (Cmd+V) |
+| `Hyper U` | Undo (Cmd+Z) |
+| `Hyper /` | Find (Cmd+F) |
+| `Hyper F` | Cmd+L |
+| `Hyper Q` | Cmd+Q (Quit) |
+| `Hyper D` | Cmd+W (Close) |
+| `Hyper N` | Cmd+T (New Tab) |
 | `Hyper ⏎` | Enter Vim mode |
 | `Hyper E` | Scratchpad (floating nvim, centered) |
 | `Hyper I` | Idea capture (floating nvim, centered) |
@@ -44,7 +68,7 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 | `O E` | Open Microsoft Outlook |
 | `O D` | Open Discord |
 | `O N` | Open ZenNotes |
-| `O T` | Open iTerm & switch to programming mode |
+| `O T` | Open iTerm |
 | `O Z` | Open zoom.us |
 | `O F` | Open Finder |
 | `O M` | Open Messages |
@@ -82,79 +106,29 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 | `W N` | App Exposé |
 | `W L` | App Switcher (Cmd+Tab) |
 
-### `Hyper J` — Sessions (tmux)
+### `Hyper V` — Movement / Vim
 
 | Key | Action |
 | --- | --- |
-| `J (tap, nothing else)` | Back to the previous tmux session (tap again to return) _(iTerm2 only)_ |
-| `J <key on the wheel>` | Switch the terminal to that tmux session (each session keeps its key) _(iTerm2 only)_ |
-| `J N` | New session… _(iTerm2 only)_ |
-
-### `Hyper J N` — New session
-
-| Key | Action |
-| --- | --- |
-| `J N <key on the wheel>` | Start that project's session and switch to it _(iTerm2 only)_ |
-
-## All modes but Programming
-
-### `Hyper G` — Games
-
-| Key | Action |
-| --- | --- |
-| `G 1` | Catfishing |
-| `G 2` | Thrice |
-| `G 3` | Wordle |
-| `G 4` | Connections |
-| `G 5` | Strands |
-| `G 6` | FoodGuessr |
-| `G 7` | TimeGuessr |
-| `G 0` | GeoGuessr |
-| `G S` | Costcodle |
-| `G D` | Tradle |
-| `G Q` | Pokedoku |
-| `G W` | Contexto |
-| `G R` | Worldle |
-| `G =` | Add current tab as a game |
-| `G -` | Remove a game… |
-
-### `Hyper G -` — Remove a game
-
-| Key | Action |
-| --- | --- |
-| `G - 1` | Remove Catfishing |
-| `G - 2` | Remove Thrice |
-| `G - 3` | Remove Wordle |
-| `G - 4` | Remove Connections |
-| `G - 5` | Remove Strands |
-| `G - 6` | Remove FoodGuessr |
-| `G - 7` | Remove TimeGuessr |
-| `G - 0` | Remove GeoGuessr |
-| `G - S` | Remove Costcodle |
-| `G - D` | Remove Tradle |
-| `G - Q` | Remove Pokedoku |
-| `G - W` | Remove Contexto |
-| `G - R` | Remove Worldle |
-
-## Normal
-
-### Direct (`Hyper` + key)
-
-| Key | Action |
-| --- | --- |
-| `Hyper ;` | Raycast: zen browser · open workspace |
-| `Hyper Space` | Open Raycast |
-| `Hyper H` | ⌘1 _(WhatsApp only)_ |
-| `Hyper J` | ⌘2 _(WhatsApp only)_ |
-| `Hyper K` | ⌘3 _(WhatsApp only)_ |
-| `Hyper Y` | Copy (Cmd+C) |
-| `Hyper P` | Paste (Cmd+V) |
-| `Hyper U` | Undo (Cmd+Z) |
-| `Hyper /` | Find (Cmd+F) |
-| `Hyper F` | Cmd+L |
-| `Hyper Q` | Cmd+Q (Quit) |
-| `Hyper D` | Cmd+W (Close) |
-| `Hyper N` | Cmd+T (New Tab) |
+| `V H` | ← _(iTerm2 only)_ |
+| `V J` | ↓ _(iTerm2 only)_ |
+| `V K` | ↑ _(iTerm2 only)_ |
+| `V L` | → _(iTerm2 only)_ |
+| `V M` | ⌃F _(iTerm2 only)_ |
+| `V S` | ⌃J _(iTerm2 only)_ |
+| `V D` | ⇧⌘D _(iTerm2 only)_ |
+| `V W` | Move word forward _(iTerm2 only)_ |
+| `V B` | Move word backward _(iTerm2 only)_ |
+| `V ]` | ⇟ _(iTerm2 only)_ |
+| `V [` | ⇞ _(iTerm2 only)_ |
+| `V U` | ⇟ _(iTerm2 only)_ |
+| `V I` | ⇞ _(iTerm2 only)_ |
+| `V ;` | Vim: :w _(iTerm2 only)_ |
+| `V Q` | Vim: :q _(iTerm2 only)_ |
+| `V X` | Vim: :wq _(iTerm2 only)_ |
+| `V N` | Vim: :q! _(iTerm2 only)_ |
+| `V E` | Vim: :e! _(iTerm2 only)_ |
+| `V O` | Launch nvim . _(iTerm2 only)_ |
 
 ### `Hyper V` — Movement
 
@@ -192,6 +166,55 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 | --- | --- |
 | `A C` | Open Claude |
 | `A G` | Open ChatGPT |
+
+### `Hyper G` — Git
+
+| Key | Action |
+| --- | --- |
+| `G S` | Git: status _(iTerm2 only)_ |
+| `G A` | Git: add all _(iTerm2 only)_ |
+| `G C` | Git: commit _(iTerm2 only)_ |
+| `G P` | Git: push _(iTerm2 only)_ |
+| `G L` | Git: log _(iTerm2 only)_ |
+| `G D` | Git: diff _(iTerm2 only)_ |
+| `G B` | Git: branch _(iTerm2 only)_ |
+| `G U` | Git: pull _(iTerm2 only)_ |
+| `G Z` | Git: stash _(iTerm2 only)_ |
+| `G R` | Git: stash pop _(iTerm2 only)_ |
+
+### `Hyper G` — Games
+
+| Key | Action |
+| --- | --- |
+| `G 1` | Catfishing |
+| `G 2` | Thrice |
+| `G 3` | Wordle |
+| `G 4` | Connections |
+| `G 5` | Strands |
+| `G 6` | FoodGuessr |
+| `G 7` | TimeGuessr |
+| `G 0` | GeoGuessr |
+| `G S` | Costcodle |
+| `G D` | Tradle |
+| `G Q` | Pokedoku |
+| `G W` | Contexto |
+| `G R` | Worldle |
+| `G =` | Add current tab as a game |
+| `G -` | Remove a game… |
+
+### `Hyper K` — Claude
+
+| Key | Action |
+| --- | --- |
+| `K R` | Claude: /resume _(iTerm2 only)_ |
+| `K I` | Claude: /init _(iTerm2 only)_ |
+| `K C` | Claude: /clear _(iTerm2 only)_ |
+| `K H` | Claude: /help _(iTerm2 only)_ |
+| `K B` | Claude: /bug _(iTerm2 only)_ |
+| `K P` | Claude: /plan _(iTerm2 only)_ |
+| `K X` | Claude: exit _(iTerm2 only)_ |
+| `K O` | Claude: claude _(iTerm2 only)_ |
+| `K M` | Shift+Tab _(iTerm2 only)_ |
 
 ### `Hyper R` — Raycast
 
@@ -245,149 +268,53 @@ Caps Lock is the **Hyper** key (⌃⌥⇧⌘). Hold Hyper, tap a sublayer key, t
 
 | Key | Action |
 | --- | --- |
-| `M P` | Switch to Programming mode |
 | `M R` | Switch to Reading mode |
 | `M T` | Switch to Trivia mode |
 
-## Programming
-
-### Direct (`Hyper` + key)
+### `Hyper B` — tmux
 
 | Key | Action |
 | --- | --- |
-| `Hyper M` | Switch to Normal mode |
-| `Hyper 1` | ⌃⌘1 _(godot only)_ |
-| `Hyper 2` | ⌃⌘2 _(godot only)_ |
-| `Hyper 3` | ⌃⌘3 _(godot only)_ |
-| `Hyper 4` | ⌃⌘4 _(godot only)_ |
-| `Hyper 5` | ⌃⌘5 _(godot only)_ |
-| `Hyper R` | ⌘B _(godot only)_ |
-| `Hyper B` | ⌘R _(godot only)_ |
-| `Hyper Y` | Copy (Cmd+C) |
-| `Hyper P` | Paste (Cmd+V) |
+| `B (tap, nothing else)` | Tmux prefix (Ctrl+B) _(iTerm2 only)_ |
+| `B H` | Tmux: window 0 _(iTerm2 only)_ |
+| `B J` | Tmux: window 1 _(iTerm2 only)_ |
+| `B K` | Tmux: window 2 _(iTerm2 only)_ |
+| `B L` | Tmux: window 3 _(iTerm2 only)_ |
+| `B N` | Tmux: new window _(iTerm2 only)_ |
+| `B X` | Tmux: kill window _(iTerm2 only)_ |
+| `B -` | Tmux: kill session _(iTerm2 only)_ |
 
-### `Hyper O` — Open apps
+### `Hyper F` — Sessions (tmux)
 
 | Key | Action |
 | --- | --- |
-| `O T` | Open iTerm |
+| `F (tap, nothing else)` | Back to the previous tmux session (tap again to return) _(iTerm2 only)_ |
+| `F <key on the wheel>` | Switch the terminal to that tmux session (each session keeps its key) _(iTerm2 only)_ |
+| `F N` | New session… _(iTerm2 only)_ |
 
-### `Hyper V` — Movement / Vim
-
-| Key | Action |
-| --- | --- |
-| `V H` | ← |
-| `V J` | ↓ |
-| `V K` | ↑ |
-| `V L` | → |
-| `V M` | ⌃F |
-| `V S` | ⌃J |
-| `V D` | ⇧⌘D |
-| `V U` | ⇟ |
-| `V I` | ⇞ |
-| `V W` | Move word forward |
-| `V B` | Move word backward |
-| `V ;` | Vim: :w |
-| `V Q` | Vim: :q |
-| `V X` | Vim: :wq |
-| `V N` | Vim: :q! |
-| `V E` | Vim: :e! |
-| `V O` | Launch nvim . |
-
-### `Hyper S` — Session (tmux)
+### `Hyper F N` — New session
 
 | Key | Action |
 | --- | --- |
-| `S H` | Tmux: window 0 |
-| `S J` | Tmux: window 1 |
-| `S K` | Tmux: window 2 |
-| `S L` | Tmux: window 3 |
-| `S N` | Tmux: new window |
-| `S X` | Tmux: kill window |
-| `S -` | Tmux: kill session |
+| `F N <key on the wheel>` | Start that project's session and switch to it _(iTerm2 only)_ |
 
-### `Hyper G` — Git
+### `Hyper G -` — Remove a game
 
 | Key | Action |
 | --- | --- |
-| `G S` | Git: status |
-| `G A` | Git: add all |
-| `G C` | Git: commit |
-| `G P` | Git: push |
-| `G L` | Git: log |
-| `G D` | Git: diff |
-| `G B` | Git: branch |
-| `G U` | Git: pull |
-| `G Z` | Git: stash |
-| `G R` | Git: stash pop |
-
-### `Hyper K` — Claude / Git
-
-| Key | Action |
-| --- | --- |
-| `K R` | Claude: /resume |
-| `K I` | Claude: /init |
-| `K C` | Claude: /clear |
-| `K H` | Claude: /help |
-| `K B` | Claude: /bug |
-| `K P` | Claude: /plan |
-| `K X` | Claude: exit |
-| `K O` | Claude: claude |
-| `K M` | Shift+Tab |
-
-### `Hyper C` — Cmd passthrough
-
-| Key | Action |
-| --- | --- |
-| `C 0` | Cmd+0 |
-| `C 1` | Cmd+1 |
-| `C 2` | Cmd+2 |
-| `C 3` | Cmd+3 |
-| `C 4` | Cmd+4 |
-| `C 5` | Cmd+5 |
-| `C 6` | Cmd+6 |
-| `C 7` | Cmd+7 |
-| `C 8` | Cmd+8 |
-| `C 9` | Cmd+9 |
-| `C A` | Cmd+A |
-| `C B` | Cmd+B |
-| `C D` | Cmd+D |
-| `C E` | Cmd+E |
-| `C F` | Cmd+F |
-| `C G` | Cmd+G |
-| `C H` | Cmd+H |
-| `C I` | Cmd+I |
-| `C J` | Cmd+J |
-| `C K` | Cmd+K |
-| `C L` | Cmd+L |
-| `C M` | Cmd+M |
-| `C N` | Cmd+N |
-| `C O` | Cmd+O |
-| `C P` | Cmd+P |
-| `C Q` | Cmd+Q |
-| `C R` | Cmd+R |
-| `C S` | Cmd+S |
-| `C T` | Cmd+T |
-| `C U` | Cmd+U |
-| `C V` | Cmd+V |
-| `C W` | Cmd+W |
-| `C X` | Cmd+X |
-| `C Y` | Cmd+Y |
-| `C Z` | Cmd+Z |
-
-### `Hyper J` — Sessions (tmux)
-
-| Key | Action |
-| --- | --- |
-| `J (tap, nothing else)` | Back to the previous tmux session (tap again to return) |
-| `J <key on the wheel>` | Switch the terminal to that tmux session (each session keeps its key) |
-| `J N` | New session… |
-
-### `Hyper J N` — New session
-
-| Key | Action |
-| --- | --- |
-| `J N <key on the wheel>` | Start that project's session and switch to it |
+| `G - 1` | Remove Catfishing |
+| `G - 2` | Remove Thrice |
+| `G - 3` | Remove Wordle |
+| `G - 4` | Remove Connections |
+| `G - 5` | Remove Strands |
+| `G - 6` | Remove FoodGuessr |
+| `G - 7` | Remove TimeGuessr |
+| `G - 0` | Remove GeoGuessr |
+| `G - S` | Remove Costcodle |
+| `G - D` | Remove Tradle |
+| `G - Q` | Remove Pokedoku |
+| `G - W` | Remove Contexto |
+| `G - R` | Remove Worldle |
 
 ## Reading
 

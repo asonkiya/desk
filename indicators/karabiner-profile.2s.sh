@@ -9,8 +9,6 @@ if [ -f /tmp/karabiner_mode_trivia ]; then
     MODE="Trivia"
 elif [ -f /tmp/karabiner_mode_reading ]; then
     MODE="Reading"
-elif [ -f /tmp/karabiner_mode_programming ]; then
-    MODE="Programming"
 else
     MODE="Normal"
 fi

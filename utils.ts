@@ -140,7 +140,7 @@ export type HyperKeySublayer = {
         dynamic?: DynamicMenu;
         // Fired when the sublayer key is tapped and let go with nothing else
         // pressed, inside TAP_MS (shorter than the wheel's hold, so holding to
-        // read the wheel and letting go does nothing). Hyper+J tap = last session.
+        // read the wheel and letting go does nothing). Hyper+F tap = last session.
         tap?: LayerCommand;
 };
 
@@ -341,9 +341,15 @@ export function createHyperSubLayer(
         sublayer_key: KeyCode,
         commands: HyperKeySublayer,
         allSubLayerVariables: string[],
-        extraConditions: NonNullable<Manipulator["conditions"]> = []
+        extraConditions: NonNullable<Manipulator["conditions"]> = [],
+        // An app's own version of the sublayer (createHyperSubLayers `variant`):
+        // its name, and the variables of the variant sublayers made beside it.
+        variant?: string,
+        variantVariables: string[] = []
 ): Manipulator[] {
-        const subLayerVariableName = generateSubLayerVariableName(sublayer_key);
+        // The sublayer's name: its variable, and the menu the HUD shows for it.
+        const layer = variant ? `${sublayer_key}@${variant}` : sublayer_key;
+        const subLayerVariableName = `hyper_sublayer_${layer}`;
         // Step state variables: hyper_sublayer_<key>.<step key>; the menu the
         // HUD shows for a step is named "<key>.<step key>" (cheatsheet.ts).
         const steps = Object.entries(commands.steps ?? {}) as [KeyCode, SublayerStep][];
@@ -375,6 +381,7 @@ export function createHyperSubLayer(
                                                 value: 0,
                                         },
                                 },
+                                ...(variant ? [{ set_variable: { name: VARIANT_ACTIVE, value: 0 } }] : []),
                                 // A step never outlives the chord that started it.
                                 ...steps.map(([k]) => ({ set_variable: { name: stepVar(k), value: 0 } })),
                                 // Dismiss the radial which-key HUD when the sublayer key is released.
@@ -387,6 +394,7 @@ export function createHyperSubLayer(
                                                 value: 1,
                                         },
                                 },
+                                ...(variant ? [{ set_variable: { name: VARIANT_ACTIVE, value: 1 } }] : []),
                                 // Show the radial which-key HUD for this sublayer (the renderer
                                 // waits ~400ms so a fast chord never flashes it). Menu contents
                                 // come from hammerspoon/sublayers.json, emitted by cheatsheet.ts.
@@ -395,7 +403,7 @@ export function createHyperSubLayer(
                                 // (the top-level one, if Hyper was held long enough).
                                 commands.hud === false
                                         ? hudEvent({ hud: "hide" })
-                                        : hudEvent({ hud: "show", layer: sublayer_key }),
+                                        : hudEvent({ hud: "show", layer }),
                         ],
                         ...(commands.tap && {
                                 to_if_alone: commands.tap.to,
@@ -405,7 +413,9 @@ export function createHyperSubLayer(
                         // (e.g. Hyper + O > M even though Hyper + M is also a sublayer)
                         // basically, only trigger a sublayer if no other sublayer is active
                         conditions: [
-                                ...allSubLayerVariables
+                                // A variant raises VARIANT_ACTIVE itself, so it checks the
+                                // other variants by name instead.
+                                ...[...allSubLayerVariables.filter((v) => !variant || v !== VARIANT_ACTIVE), ...variantVariables]
                                         .filter(
                                                 (subLayerVariable) => subLayerVariable !== subLayerVariableName
                                         )
@@ -431,13 +441,13 @@ export function createHyperSubLayer(
                 ...extraConditions,
         ];
         // A DynamicMenu's keys, minus any the map binds itself: each runs `<run> <key>`.
-        const dynamicCommands = (d: DynamicMenu | undefined, taken: object, conditions: NonNullable<Manipulator["conditions"]>, after: To[] = [], menu: string = sublayer_key): Manipulator[] =>
+        const dynamicCommands = (d: DynamicMenu | undefined, taken: object, conditions: NonNullable<Manipulator["conditions"]>, after: To[] = [], menu: string = layer): Manipulator[] =>
                 dynKeys(d).filter((k) => !(k in taken)).map((k) => {
                         const m = command(k, { description: d!.description, to: [{ shell_command: `${d!.run} ${k}` }, ...after] }, conditions, menu);
                         HUD_DYNAMIC.set(m, d!.list);
                         return m;
                 });
-        const command = (command_key: KeyCode, cmd: LayerCommand, conditions: NonNullable<Manipulator["conditions"]>, menu: string = sublayer_key): Manipulator => {
+        const command = (command_key: KeyCode, cmd: LayerCommand, conditions: NonNullable<Manipulator["conditions"]>, menu: string = layer): Manipulator => {
                 const m: Manipulator = {
                         ...stripIcon(cmd),
                         type: "basic",
@@ -460,9 +470,9 @@ export function createHyperSubLayer(
                                         command(k, {
                                                 ...cmds[k]!,
                                                 to: [...cmds[k]!.to, { set_variable: { name: stepVar(stepKey), value: 0 } }],
-                                        }, on, `${sublayer_key}.${stepKey}`)
+                                        }, on, `${layer}.${stepKey}`)
                                 ),
-                                ...dynamicCommands(step.dynamic, cmds, on, [{ set_variable: { name: stepVar(stepKey), value: 0 } }], `${sublayer_key}.${stepKey}`),
+                                ...dynamicCommands(step.dynamic, cmds, on, [{ set_variable: { name: stepVar(stepKey), value: 0 } }], `${layer}.${stepKey}`),
                         ];
                 }),
                 // Define the individual commands that are meant to trigger in the sublayer
@@ -478,7 +488,7 @@ export function createHyperSubLayer(
                                 icon: step.icon,
                                 to: [
                                         { set_variable: { name: stepVar(stepKey), value: 1 } },
-                                        hudEvent({ hud: "show", layer: `${sublayer_key}.${stepKey}` }),
+                                        hudEvent({ hud: "show", layer: `${layer}.${stepKey}` }),
                                 ],
                         }, inLayer([]))
                 ),
@@ -495,16 +505,29 @@ export function createHyperSubLayers(
                 [key_code in KeyCode]?: HyperKeySublayer | LayerCommand;
         },
         // Extra conditions injected into every generated manipulator. Used to gate
-        // an entire sublayer set behind a mode variable (e.g. programming == 1).
-        extraConditions: NonNullable<Manipulator["conditions"]> = []
+        // an entire sublayer set behind a mode variable or an app (whenApp).
+        extraConditions: NonNullable<Manipulator["conditions"]> = [],
+        // Names these sublayers as one app's own ("iterm"): Hyper+G made with
+        // variant "iterm" is the sublayer `g@iterm`, with its own variable and
+        // its own HUD menu, so it can sit on the same key as the everywhere
+        // Hyper+G without either one's commands firing in the other. Put the
+        // variant rules first and gate them with whenApp: first match wins.
+        variant?: string
 ): KarabinerRules[] {
         // Exclusion is over the GLOBAL key set, not just this call's keys, so that
         // sublayers split across multiple createHyperSubLayers calls (e.g. the
         // global o/l/w nav layer) still suppress each other. Keys that aren't
         // actually sublayers have a variable that's always 0, so this is harmless.
-        const allSubLayerVariables = ALL_HYPER_SUBLAYER_KEYS.map(
-                generateSubLayerVariableName
-        );
+        // VARIANT_ACTIVE stands in for every app variant: one is held.
+        const allSubLayerVariables = [
+                ...ALL_HYPER_SUBLAYER_KEYS.map(generateSubLayerVariableName),
+                VARIANT_ACTIVE,
+        ];
+        const variantVariables = variant
+                ? Object.entries(subLayers)
+                        .filter(([, value]) => !("to" in value))
+                        .map(([key]) => `${generateSubLayerVariableName(key as KeyCode)}@${variant}`)
+                : [];
 
         const direct = (key: KeyCode, value: LayerCommand): Manipulator => {
                 const manipulator: Manipulator = {
@@ -549,7 +572,9 @@ export function createHyperSubLayers(
                                         key as KeyCode,
                                         value,
                                         allSubLayerVariables,
-                                        extraConditions
+                                        extraConditions,
+                                        variant,
+                                        variantVariables
                                 ),
                         }
         );
@@ -558,6 +583,21 @@ export function createHyperSubLayers(
 function generateSubLayerVariableName(key: KeyCode) {
         return `hyper_sublayer_${key}`;
 }
+
+/** 1 while any app-variant sublayer (createHyperSubLayers `variant`) is held. */
+const VARIANT_ACTIVE = "hyper_sublayer_@";
+
+/** Conditions that hold only while the app with this bundle id is in front. */
+export function whenApp(bundleId: string, description: string): NonNullable<Manipulator["conditions"]> {
+        return [{
+                type: "frontmost_application_if" as const,
+                bundle_identifiers: [`^${bundleId.replace(/\./g, "\\.")}$`],
+                description,
+        }];
+}
+
+/** iTerm2 in front: where the terminal keys (profiles/apps.ts) exist. */
+export const whenITerm = whenApp("com.googlecode.iterm2", "iTerm2");
 
 // Every key that is (or could be) a Hyper sublayer/command key anywhere in the
 // profile. All createHyperSubLayers calls share this as their exclusion set so
@@ -689,38 +729,28 @@ export function createMode(name: string) {
 // ---------------------------------------------------------------------------
 // Instant modes
 //
-// Replaces slow profile switching (karabiner_cli --select-profile, which
-// reloads the whole config) with variable flips inside the grabber, which are
-// instantaneous. Every mode-specific rule is gated behind a `variable_if`
-// condition, so one unified profile behaves like several.
+// A mode is a variable flipped inside the grabber, which is instantaneous;
+// its rules are gated behind a `variable_if` condition. A mode only ADDS keys
+// (Reading's and Trivia's bare keys): the Hyper layer is the same everywhere.
+// Keys that belong to one app are not a mode — they are gated on the app
+// being in front (whenApp, profiles/apps.ts), so there is nothing to switch.
 //
 // Each mode writes a /tmp/karabiner_mode_<name> flag so external indicators
 // (SwiftBar menubar plugin, tmux status bar) can show the active mode.
 // ---------------------------------------------------------------------------
 
-export const MODE_NAMES = ["programming", "reading", "trivia"] as const;
+export const MODE_NAMES = ["reading", "trivia"] as const;
 export type ModeName = (typeof MODE_NAMES)[number];
 
 const MODE_LABELS: Record<ModeName | "normal", string> = {
-        programming: "Programming",
         reading: "Reading",
         trivia: "Trivia",
         normal: "Normal",
 };
 
-/** Conditions that hold only in Normal (i.e. no mode active). */
-export const whenNormal: NonNullable<Manipulator["conditions"]> = MODE_NAMES.map(
-        (m) => ({ type: "variable_if" as const, name: m, value: 0 })
-);
-
 /** Conditions that hold only while the given mode is active. */
 export function whenMode(mode: ModeName): NonNullable<Manipulator["conditions"]> {
         return [{ type: "variable_if" as const, name: mode, value: 1 }];
-}
-
-/** Conditions that hold in every mode except `mode` (Normal included). */
-export function whenNotMode(mode: ModeName): NonNullable<Manipulator["conditions"]> {
-        return [{ type: "variable_if" as const, name: mode, value: 0 }];
 }
 
 /** Condition: the Hyper key is not held. Gates bare-key mode remaps so they
@@ -752,24 +782,6 @@ export function switchMode(target: ModeName | "normal"): LayerCommand {
         return {
                 to: [...setVars, { shell_command: shell }],
                 description: `Switch to ${label} mode`,
-        };
-}
-
-/**
- * Open an app and instantly switch into a mode. Structurally mirrors
- * switchMode (set_variables first, then a single shell_command) so it fires
- * reliably on the first press — a leading standalone `open` event before the
- * set_variables is flaky in Karabiner and needs a double press.
- */
-export function appAndSwitchMode(name: string, mode: ModeName): LayerCommand {
-        const base = switchMode(mode);
-        return {
-                to: base.to.map((event) =>
-                        "shell_command" in event && event.shell_command
-                                ? { shell_command: `open -a '${name}.app'; ${event.shell_command}` }
-                                : event
-                ),
-                description: `Open ${name} & switch to ${mode} mode`,
         };
 }
 

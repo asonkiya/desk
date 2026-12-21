@@ -1,4 +1,4 @@
-// tmux sessions, and going to one. Same rules as tmux/sessions.py (Hyper+J),
+// tmux sessions, and going to one. Same rules as tmux/sessions.py (Hyper+F),
 // reimplemented here so the extension stands alone.
 import { execFile } from "child_process";
 import fs from "fs";
@@ -10,7 +10,7 @@ const run = promisify(execFile);
 // A UTF-8 locale is not optional: without one (Raycast gives extensions none)
 // tmux prints the tabs in a -F format as "_", and nothing below can be split.
 export const ENV = { ...process.env, PATH: "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin", LC_ALL: "en_US.UTF-8" };
-// The permanent Hyper+J key of each session name; sessions.py owns the file.
+// The permanent Hyper+F key of each session name; sessions.py owns the file.
 const KEYFILE = path.join(os.homedir(), "Library/Application Support/desk/session-keys.json");
 
 export type TmuxSession = {
@@ -18,10 +18,10 @@ export type TmuxSession = {
   windows: number;
   attached: boolean;
   path: string;
-  key?: string; // its Hyper+J key, once sessions.py has given it one
+  key?: string; // its Hyper+F key, once sessions.py has given it one
 };
 
-/** Session name -> its Hyper+J key, for every name sessions.py has seen. */
+/** Session name -> its Hyper+F key, for every name sessions.py has seen. */
 export function sessionKeys(): Record<string, string> {
   try {
     return JSON.parse(fs.readFileSync(KEYFILE, "utf8"));

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tmux sessions as a Hyper wheel: Hyper+J inside iTerm2 (or in Programming mode).
+"""tmux sessions as a Hyper wheel: Hyper+F inside iTerm2.
 
     sessions.py list       the live sessions as wheel items (JSON), one key each
     sessions.py go K       switch the tmux client already on screen to session
@@ -7,7 +7,10 @@
                            detached or re-attached), or open a window attached
                            to it when no client exists
     sessions.py last       switch that client back to the session it was on
-                           before (switch-client -l): tapping Hyper+J
+                           before (switch-client -l): tapping Hyper+F
+    sessions.py pane T     put tmux pane T ("<session>:@<window>.%<pane>", as
+                           Claude Code records it) on screen: the menubar
+                           indicator's click (indicators/claude-sessions.5s.py)
     sessions.py projects   project directories with no session yet, as items
     sessions.py new K      build project K's session in the background (its
                            .envrc, with attach/switch-client stubbed out) and
@@ -22,8 +25,8 @@ A session's key is permanent. The first time a name is seen it takes a letter
 of its own name (else any free key) and that goes into KEYFILE; from then on
 the name has that key whatever else is running, and no other name is given it,
 live or not. So a key learned once can be pressed without looking. A project
-is keyed by the session its .envrc creates: the key that starts it (J N k) is
-the key that goes to it afterwards (J k). To move one, edit KEYFILE by hand.
+is keyed by the session its .envrc creates: the key that starts it (F N k) is
+the key that goes to it afterwards (F k). To move one, edit KEYFILE by hand.
 """
 import json
 import os
@@ -33,7 +36,7 @@ import sys
 import tempfile
 
 ROOTS = ["~/Documents/Programming", "~/github"]   # where projects (dirs with a .envrc) live
-KEYS = "abcdefghiklmopqrstuvwxyz1234567890"   # no j (held: it is the wheel's key), no n (Hyper+J N is the "new" step)
+KEYS = "abcdeghijklmopqrstuvwxyz1234567890"   # no f (held: it is the wheel's key), no n (Hyper+F N is the "new" step)
 KEYFILE = os.path.expanduser("~/Library/Application Support/desk/session-keys.json")   # {name: key}
 os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 os.environ["LC_ALL"] = "en_US.UTF-8"   # without a UTF-8 locale tmux prints the tabs in a -F format as "_"
@@ -182,6 +185,18 @@ def show(name):
     new_window(f"tmux attach -t '{name}'")
 
 
+def cmd_pane(target):
+    # Pane ids are unique across the server, so the pane says which session
+    # it is in now; the name in the target is the one it had when recorded.
+    pane = target.rpartition(".")[2]
+    session = sh("tmux", "display-message", "-p", "-t", pane, "#{session_name}").strip()
+    if not session:
+        return
+    sh("tmux", "select-window", "-t", pane)
+    sh("tmux", "select-pane", "-t", pane)
+    show(session)
+
+
 def cmd_last():
     tty = client()
     if tty:
@@ -266,6 +281,8 @@ if __name__ == "__main__":
         cmd_last()
     elif a == ["projects"]:
         cmd_projects()
+    elif len(a) == 2 and a[0] == "pane":
+        cmd_pane(a[1])
     elif len(a) == 2 and a[0] == "go":
         cmd_go(a[1])
     elif len(a) == 2 and a[0] == "new":

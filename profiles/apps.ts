@@ -1,27 +1,35 @@
 import { KarabinerRules } from "../types";
-import { createHyperSubLayers, app, claudeCmd, vimCmd, cmdSublayer, whenMode } from "../utils";
+import { createHyperSubLayers, claudeCmd, vimCmd, whenApp, whenITerm } from "../utils";
+import { movement } from "./movement";
 
-// Programming mode: active while the `programming` variable is 1.
-// Gated Hyper sublayers that replace the Normal-mode ones (git, Claude, tmux,
-// vim commands, Godot). Assembled into the single unified profile in normal.ts.
-export const programmingRules: KarabinerRules[] = createHyperSubLayers({
-        // Godot workspace switching (Ctrl+Cmd+1-5) when Godot is focused
-        1: { to: [{ key_code: "1", modifiers: ["left_control", "right_command"] }], conditions: [{ type: "frontmost_application_if", bundle_identifiers: ["^org\\.godotengine\\.godot$"] }] },
-        2: { to: [{ key_code: "2", modifiers: ["left_control", "right_command"] }], conditions: [{ type: "frontmost_application_if", bundle_identifiers: ["^org\\.godotengine\\.godot$"] }] },
-        3: { to: [{ key_code: "3", modifiers: ["left_control", "right_command"] }], conditions: [{ type: "frontmost_application_if", bundle_identifiers: ["^org\\.godotengine\\.godot$"] }] },
-        4: { to: [{ key_code: "4", modifiers: ["left_control", "right_command"] }], conditions: [{ type: "frontmost_application_if", bundle_identifiers: ["^org\\.godotengine\\.godot$"] }] },
-        5: { to: [{ key_code: "5", modifiers: ["left_control", "right_command"] }], conditions: [{ type: "frontmost_application_if", bundle_identifiers: ["^org\\.godotengine\\.godot$"] }] },
-        r: { to: [{ key_code: "b", modifiers: ["right_command"] }], conditions: [{ type: "frontmost_application_if", bundle_identifiers: ["^org\\.godotengine\\.godot$"] }] },
-        b: { to: [{ key_code: "r", modifiers: ["right_command"] }], conditions: [{ type: "frontmost_application_if", bundle_identifiers: ["^org\\.godotengine\\.godot$"] }] },
-        // y/p = copy/paste (vim-style)
-        y: { description: "Copy (Cmd+C)", to: [{ key_code: "c", modifiers: ["right_command"] }] },
-        p: { description: "Paste (Cmd+V)", to: [{ key_code: "v", modifiers: ["right_command"] }] },
+// Keys that exist only while one app is in front. Karabiner checks the app on
+// every press, so there is no mode to enter or leave: the Hyper layer
+// (normal.ts) is the same everywhere, and these sit ahead of it in the rule
+// list so they win the keys they share with it, inside their app only.
 
-        // c = Cmd + key passthrough
-        c: { icon: { symbol: "command" }, ...cmdSublayer("c") },
+// Godot: workspace switching (Ctrl+Cmd+1-5), and run / build.
+export const godotRules: KarabinerRules[] = createHyperSubLayers({
+        1: { to: [{ key_code: "1", modifiers: ["left_control", "right_command"] }] },
+        2: { to: [{ key_code: "2", modifiers: ["left_control", "right_command"] }] },
+        3: { to: [{ key_code: "3", modifiers: ["left_control", "right_command"] }] },
+        4: { to: [{ key_code: "4", modifiers: ["left_control", "right_command"] }] },
+        5: { to: [{ key_code: "5", modifiers: ["left_control", "right_command"] }] },
+        r: { to: [{ key_code: "b", modifiers: ["right_command"] }] },
+        b: { to: [{ key_code: "r", modifiers: ["right_command"] }] },
+}, whenApp("org.godotengine.godot", "Godot"));
 
-        // k = Claude commands (moved off l so the global lookup sublayer works
-        // in Programming mode too)
+// iTerm2: tmux, Claude Code, git and vim keys. All of them type into the
+// terminal, so they are no use anywhere else. Sublayers are the "iterm"
+// variant (utils.ts createHyperSubLayers): Hyper+G is Git here, Games elsewhere.
+export const itermRules: KarabinerRules[] = createHyperSubLayers({
+        // 0-4 = tmux window with that number (Ctrl+B, then the digit)
+        ...Object.fromEntries([..."01234"].map((n) => [n, {
+                description: `Tmux: window ${n}`,
+                icon: { symbol: `${n}.square` },
+                to: [{ key_code: "b", modifiers: ["left_control"] }, { key_code: n }],
+        }])),
+
+        // k = Claude commands
         k: {
                 icon: { symbol: "sparkles" },
                 r: {
@@ -42,11 +50,6 @@ export const programmingRules: KarabinerRules[] = createHyperSubLayers({
                 m: { description: "Shift+Tab", to: [{ key_code: "tab", modifiers: ["left_shift"] }] },
         },
 
-        // o = "Open" apps
-        o: {
-                t: app("iTerm"),
-        },
-
         // g = "Git" commands
         g: {
                 icon: { symbol: "arrow.triangle.branch" },
@@ -62,10 +65,11 @@ export const programmingRules: KarabinerRules[] = createHyperSubLayers({
                 r: { description: "Git: stash pop", to: [{ shell_command: `osascript -e 'tell application "System Events" to keystroke "git stash pop" & return'` }] },
         },
 
-        // s = "Session" tmux window switching (hjkl -> windows 1-4)
-        // Sends Ctrl+B (prefix) then the window number
-        s: {
+        // b = tmux, after its prefix: hjkl are windows 0-3 (also on Hyper 0-4),
+        // and a tap of Hyper+B alone is the prefix itself. Sessions are Hyper+F.
+        b: {
                 icon: { symbol: "terminal" },
+                tap: { description: "Tmux prefix (Ctrl+B)", to: [{ key_code: "b", modifiers: ["left_control"] }] },
                 h: { description: "Tmux: window 0", to: [{ key_code: "b", modifiers: ["left_control"] }, { key_code: "0" }] },
                 j: { description: "Tmux: window 1", to: [{ key_code: "b", modifiers: ["left_control"] }, { key_code: "1" }] },
                 k: { description: "Tmux: window 2", to: [{ key_code: "b", modifiers: ["left_control"] }, { key_code: "2" }] },
@@ -93,22 +97,11 @@ export const programmingRules: KarabinerRules[] = createHyperSubLayers({
                         ],
                 },
         },
+        // v = movement (the same keys as everywhere else) plus vim commands
         v: {
-                hud: false, // movement layer (same as Normal's) — no which-key wheel
-                h: { to: [{ key_code: "left_arrow" }] },
-                j: { to: [{ key_code: "down_arrow" }] },
-                k: { to: [{ key_code: "up_arrow" }] },
-                l: { to: [{ key_code: "right_arrow" }] },
-                // Magicmove via homerow.app
-                m: { to: [{ key_code: "f", modifiers: ["right_control"] }] },
-                // Scroll mode via homerow.app
-                s: { to: [{ key_code: "j", modifiers: ["right_control"] }] },
-                d: { to: [{ key_code: "d", modifiers: ["right_shift", "right_command"] }] },
+                ...movement,
                 u: { to: [{ key_code: "page_down" }] },
                 i: { to: [{ key_code: "page_up" }] },
-                // Word movement
-                w: { description: "Move word forward", to: [{ shell_command: `osascript -e 'tell application "System Events" to key code 124 using option down'` }] },
-                b: { description: "Move word backward", to: [{ shell_command: `osascript -e 'tell application "System Events" to key code 123 using option down'` }] },
                 // Vim commands
                 semicolon: vimCmd("w"),  // save (remapped from w)
                 q: vimCmd("q"),        // quit
@@ -121,4 +114,4 @@ export const programmingRules: KarabinerRules[] = createHyperSubLayers({
                         to: [{ shell_command: `osascript -e 'tell application "System Events" to keystroke "nvim ." & return'` }],
                 },
         },
-}, whenMode("programming"));
+}, whenITerm, "iterm");

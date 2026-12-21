@@ -7,3 +7,5 @@ memory/
 Claude outputs/
 __pycache__/
 .desk-mode
+# usage and activity logs live in ~/Library/Application Support/desk; never here
+*.tsv

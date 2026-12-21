@@ -39,7 +39,7 @@
     {
       "name": "tmux-sessions",
       "title": "Tmux Sessions",
-      "description": "Every tmux session and its Hyper+J key; click one to switch to it",
+      "description": "Every tmux session and its Hyper+F key; click one to switch to it",
       "interval": "1m"
     }
   ],

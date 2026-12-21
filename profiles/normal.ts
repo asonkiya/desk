@@ -1,8 +1,9 @@
 import { KarabinerRules, Profile } from "../types";
 import { HS_CLI, createHyperSubLayers, app, open,
-        deviceKeys, deviceWheelHold, NAGA_IDENTIFIERS, NAGA_DEVICE_SETTINGS, window, cmdSublayer, switchMode, appAndSwitchMode, whenNormal, whenMode, hudEvent, keysWheelHold, browser, whenNotMode } from "../utils";
+        deviceKeys, deviceWheelHold, NAGA_IDENTIFIERS, NAGA_DEVICE_SETTINGS, window, cmdSublayer, switchMode, whenMode, whenITerm, hudEvent, keysWheelHold, browser } from "../utils";
 import { vimMode, vimModeRules } from "./vim-mode";
-import { programmingRules } from "./programming";
+import { godotRules, itermRules } from "./apps";
+import { movement } from "./movement";
 import { readingRules } from "./reading";
 import { triviaRules, gamesSublayer } from "./trivia";
 import { sessionsSublayer } from "./sessions";
@@ -75,45 +76,31 @@ const rules: KarabinerRules[] = [
                         },
                 ],
         },
-        // iTerm2: Hyper + B -> Ctrl+B (tmux prefix)
-        {
-                description: "iTerm2: Hyper + B -> Tmux Prefix (Ctrl+B)",
-                manipulators: [
-                        {
-                                type: "basic",
-                                from: {
-                                        key_code: "b",
-                                        modifiers: {
-                                                optional: ["any"],
-                                        },
-                                },
-                                to: [
-                                        {
-                                                key_code: "b",
-                                                modifiers: ["left_control"],
-                                        },
-                                ],
-                                conditions: [
-                                        {
-                                                type: "variable_if",
-                                                name: "hyper",
-                                                value: 1,
-                                        },
-                                        {
-                                                type: "frontmost_application_if",
-                                                bundle_identifiers: ["^com\\.googlecode\\.iterm2$"],
-                                                description: "iTerm2",
-                                        },
-                                ],
-                        },
-                ],
-        },
+        // One app's own keys (profiles/apps.ts), ahead of the Hyper layer so
+        // they win the keys they share with it while that app is in front.
+        ...godotRules,
+        ...itermRules,
+        // Hyper+F = tmux sessions (profiles/sessions.ts), inside iTerm2, where
+        // it takes the key from Cmd+L below.
+        ...createHyperSubLayers({ f: sessionsSublayer }, whenITerm),
+
+        // Escape hatch: from within a mode, bare Hyper+M jumps back to Normal
+        // (one per mode since Karabiner conditions can't OR). Gated to each mode
+        // so in Normal, Hyper+M is the mode-enter sublayer below instead.
+        ...createHyperSubLayers({ m: switchMode("normal") }, whenMode("reading")),
+        ...createHyperSubLayers({ m: switchMode("normal") }, whenMode("trivia")),
+
+        // Hyper+Space held brings back the mode's keys wheel (the one shown on
+        // entering the mode) — one per mode with bare keys. Otherwise
+        // Hyper+Space is Raycast.
+        ...createHyperSubLayers({ spacebar: keysWheelHold() }, whenMode("reading")),
+        ...createHyperSubLayers({ spacebar: keysWheelHold() }, whenMode("trivia")),
+        // The Hyper layer: the same in every app and every mode. A mode only
+        // adds bare keys on top (and takes Hyper+M and Hyper+Space, above).
         ...createHyperSubLayers({
                 semicolon: open("raycast://extensions/Keyruu/zen-browser/open-workspace"),
                 spacebar: app("Raycast"),
-                // l (lookup), o (open apps) and w (window) are GLOBAL — see the
-                // block below, spread after the mode fragments so they work in
-                // every mode (and mode overrides can win where needed).
+                // l (lookup), o (open apps) and w (window) are in the block below.
 
                 // s = "System"
                 s: {
@@ -178,43 +165,8 @@ const rules: KarabinerRules[] = [
 
                 },
 
-                // v = "moVe" which isn't "m" because we want it to be on the left hand
-                // so that hjkl work like they do in vim
-                v: {
-                        hud: false, // held-and-repeated movement layer; no which-key wheel
-                        h: {
-                                to: [{ key_code: "left_arrow" }],
-                        },
-                        j: {
-                                to: [{ key_code: "down_arrow" }],
-                        },
-                        k: {
-                                to: [{ key_code: "up_arrow" }],
-                        },
-                        l: {
-                                to: [{ key_code: "right_arrow" }],
-                        },
-                        // Magicmove via homerow.app
-                        m: {
-                                to: [{ key_code: "f", modifiers: ["right_control"] }],
-                                // TODO: Trigger Vim Easymotion when VSCode is focused
-                        },
-                        // Scroll mode via homerow.app
-                        s: {
-                                to: [{ key_code: "j", modifiers: ["right_control"] }],
-                        },
-                        d: {
-                                to: [{ key_code: "d", modifiers: ["right_shift", "right_command"] }],
-                        },
-                        w: { description: "Move word forward", to: [{ shell_command: `osascript -e 'tell application "System Events" to key code 124 using option down'` }] },
-                        b: { description: "Move word backward", to: [{ shell_command: `osascript -e 'tell application "System Events" to key code 123 using option down'` }] },
-                        close_bracket: {
-                                to: [{ key_code: "page_down" }],
-                        },
-                        open_bracket: {
-                                to: [{ key_code: "page_up" }],
-                        },
-                },
+                // v = "moVe" (profiles/movement.ts)
+                v: movement,
 
                 // WhatsApp: Hyper+hjk; -> Cmd+1234 (chat switching)
                 // Note: l is taken by the lookup sublayer, so ; is used for Cmd+4
@@ -230,10 +182,9 @@ const rules: KarabinerRules[] = [
                 },
 
                 // m = "Modes" — enter a mode from Normal. (From within a mode,
-                // bare Hyper+M jumps back to Normal; see the escape hatches below.)
+                // bare Hyper+M jumps back to Normal; see the escape hatches above.)
                 m: {
                         icon: { symbol: "switch.2" },
-                        p: switchMode("programming"),
                         r: switchMode("reading"),
                         t: switchMode("trivia"),
                 },
@@ -264,44 +215,22 @@ const rules: KarabinerRules[] = [
                 q: { description: "Cmd+Q (Quit)", to: [{ key_code: "q", modifiers: ["right_command"] }] },
                 d: { description: "Cmd+W (Close)", to: [{ key_code: "w", modifiers: ["right_command"] }] },
                 n: { description: "Cmd+T (New Tab)", to: [{ key_code: "t", modifiers: ["right_command"] }] },
-        }, whenNormal),
+        }),
 
-        // Escape hatch: from within ANY mode, bare Hyper+M jumps back to Normal
-        // (one per mode since Karabiner conditions can't OR). Gated to each mode
-        // so in Normal, Hyper+M is the mode-enter sublayer above instead.
-        ...createHyperSubLayers({ m: switchMode("normal") }, whenMode("programming")),
-        ...createHyperSubLayers({ m: switchMode("normal") }, whenMode("reading")),
-        ...createHyperSubLayers({ m: switchMode("normal") }, whenMode("trivia")),
-
-        // Hyper+Space held brings back the mode's keys wheel (the one shown on
-        // entering the mode) — one per mode with bare keys. In Normal,
-        // Hyper+Space is Raycast.
-        ...createHyperSubLayers({ spacebar: keysWheelHold() }, whenMode("reading")),
-        ...createHyperSubLayers({ spacebar: keysWheelHold() }, whenMode("trivia")),
         // Hyper+G = the trivia games wheel (profiles/trivia.ts), everywhere
-        // except Programming, whose Hyper+G is Git.
-        ...createHyperSubLayers({ g: gamesSublayer }, whenNotMode("programming")),
-        // Hyper+J = tmux sessions (profiles/sessions.ts): anywhere in
-        // Programming, and inside iTerm2 whatever the mode.
-        ...createHyperSubLayers({ j: sessionsSublayer }, whenMode("programming")),
-        ...createHyperSubLayers({ j: sessionsSublayer }, [
-                { type: "frontmost_application_if", bundle_identifiers: ["^com\\.googlecode\\.iterm2$"], description: "iTerm2" },
-        ]),
+        // but iTerm2, whose Hyper+G is Git (apps.ts).
+        ...createHyperSubLayers({ g: gamesSublayer }),
 
         // Vim mode toggle — available in every mode (Hyper+Enter to enter,
         // i or Escape to exit; see vimModeRules).
         ...createHyperSubLayers({ return_or_enter: vimMode.enable() }),
 
         // Mode-specific rules, each gated behind its own mode variable.
-        ...programmingRules,
         ...readingRules,
         ...triviaRules,
 
-        // Global navigation: scratchpad (e), lookup (l), open apps (o),
-        // window (w) — available in EVERY mode so you can always jump to
-        // another app / manage windows.
-        // Spread AFTER the mode fragments so a mode's per-key override (e.g.
-        // Programming's O+G = Godot) wins over the global default here.
+        // More of the Hyper layer: scratchpad (e), lookup (l), open apps (o),
+        // window (w).
         ...createHyperSubLayers({
                 // e = floating nvim scratchpad. Sends F18 (summoning the iTerm
                 // "Scratchpad" hotkey window — iterm/scratchpad.json, symlinked
@@ -373,7 +302,7 @@ const rules: KarabinerRules[] = [
                         e: app("Microsoft Outlook"),
                         d: app("Discord"),
                         n: app("ZenNotes"),
-                        t: appAndSwitchMode("iTerm", "programming"),
+                        t: app("iTerm"),
                         z: app("zoom.us"),
                         f: app("Finder"),
                         m: app("Messages"),

@@ -219,7 +219,7 @@ end
 
 -- Which Karabiner mode is active, from the same flag files the indicators use.
 local function currentMode()
-    for _, m in ipairs({ "programming", "reading", "trivia" }) do
+    for _, m in ipairs({ "reading", "trivia" }) do
         if hs.fs.attributes("/tmp/karabiner_mode_" .. m) then return m end
     end
     return "normal"

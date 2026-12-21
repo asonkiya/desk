@@ -23,7 +23,7 @@ export type Project = Entry & {
   session: string; // the tmux session opening it goes to
   envrc: boolean; // its .envrc builds that session
   live: boolean; // the session is running
-  key?: string; // the session's Hyper+J key
+  key?: string; // the session's Hyper+F key
 };
 
 const expand = (p: string) => (p.startsWith("~") ? path.join(HOME, p.slice(1)) : p);

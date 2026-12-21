@@ -13,12 +13,11 @@
 
 return {
     -- All mutually-exclusive modes. Activating one clears the others.
-    allModes = { "programming", "reading", "trivia" },
+    allModes = { "reading", "trivia" },
 
     apps = {
-        -- Programming
-        -- iTerm no longer auto-switches; use Hyper+O+T or Hyper+M+C instead.
-        { name = "Godot",    modes = { "programming" } },
+        -- None today. Keys that belong to one app (iTerm, Godot) are not a
+        -- mode: Karabiner gates them on the frontmost app (profiles/apps.ts).
 
         -- Reading
         -- { name = "Kindle",   modes = { "reading" } },

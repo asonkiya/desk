@@ -4,7 +4,7 @@ import { useCachedPromise } from "@raycast/utils";
 import { go, tmuxSessions } from "./tmux";
 
 // Every tmux session, always in name order; Enter switches the terminal to it.
-// The accessory is the session's Hyper+J key, for learning it.
+// The accessory is the session's Hyper+F key, for learning it.
 export default function TmuxSessions() {
   // The cache is shared by the whole extension and keyed by the arguments, so
   // each list names its own: without one, this showed the other list's rows.
@@ -21,7 +21,7 @@ export default function TmuxSessions() {
           icon={{ source: Icon.Terminal, tintColor: s.attached ? Color.Green : Color.SecondaryText }}
           accessories={[
             { text: `${s.windows} ${s.windows === 1 ? "window" : "windows"}` },
-            ...(s.key ? [{ tag: s.key.toUpperCase(), tooltip: `Hyper+J ${s.key.toUpperCase()}` }] : []),
+            ...(s.key ? [{ tag: s.key.toUpperCase(), tooltip: `Hyper+F ${s.key.toUpperCase()}` }] : []),
           ]}
           actions={
             <ActionPanel>

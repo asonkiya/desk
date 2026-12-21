@@ -3,7 +3,7 @@ import { profilesToConfig } from "./utils";
 import { normalProfile } from "./profiles/normal";
 import { check, notLoaded } from "./checks";
 
-// One unified profile. "Modes" (Programming / Reading / Trivia) are now
+// One unified profile. "Modes" (Reading / Trivia) are
 // variable-based and gated inside this single profile, so switching between
 // them is an instant variable flip instead of a slow profile reload.
 const profiles = [normalProfile];

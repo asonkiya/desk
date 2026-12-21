@@ -26,7 +26,7 @@ _G.activity = _G.activity or {}
 local state = { key = nil, idle = false, away = false }
 
 local function mode()
-    for _, m in ipairs({ "programming", "reading", "trivia" }) do
+    for _, m in ipairs({ "reading", "trivia" }) do
         if hs.fs.attributes("/tmp/karabiner_mode_" .. m) then return m end
     end
     return "normal"

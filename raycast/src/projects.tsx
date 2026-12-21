@@ -20,7 +20,7 @@ export default function Projects() {
           icon={{ source: Icon.Folder, tintColor: p.live ? Color.Green : Color.SecondaryText }}
           accessories={[
             ...(p.session !== p.name ? [{ text: p.session }] : []),
-            ...(p.key ? [{ tag: p.key.toUpperCase(), tooltip: `Hyper+J ${p.key.toUpperCase()}` }] : []),
+            ...(p.key ? [{ tag: p.key.toUpperCase(), tooltip: `Hyper+F ${p.key.toUpperCase()}` }] : []),
           ]}
           actions={
             <ActionPanel>

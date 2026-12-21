@@ -38,7 +38,7 @@
         {
           "key": "T",
           "code": "t",
-          "label": "ITerm · Programming",
+          "label": "ITerm",
           "icon": {
             "app": "iTerm"
           }
@@ -239,6 +239,163 @@
         }
       ]
     },
+    "v@iterm": {
+      "title": "Movement / Vim",
+      "items": [
+        {
+          "key": "H",
+          "code": "h",
+          "label": "←",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "↓",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "↑",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "→",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "M",
+          "code": "m",
+          "label": "⌃F",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "S",
+          "code": "s",
+          "label": "⌃J",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "⇧⌘D",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "W",
+          "code": "w",
+          "label": "Move word forward",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Move word backward",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "]",
+          "code": "close_bracket",
+          "label": "⇟",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "[",
+          "code": "open_bracket",
+          "label": "⇞",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "⇟",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "I",
+          "code": "i",
+          "label": "⇞",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": ";",
+          "code": "semicolon",
+          "label": "Vim: :w",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "Q",
+          "code": "q",
+          "label": "Vim: :q",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Vim: :wq",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Vim: :q!",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "E",
+          "code": "e",
+          "label": "Vim: :e!",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "O",
+          "code": "o",
+          "label": "Launch nvim .",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
     "v": {
       "title": "Movement",
       "items": [
@@ -397,6 +554,91 @@
         }
       ]
     },
+    "g@iterm": {
+      "title": "Git",
+      "items": [
+        {
+          "key": "S",
+          "code": "s",
+          "label": "Git: status",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "A",
+          "code": "a",
+          "label": "Git: add all",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Git: commit",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Git: push",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "Git: log",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "Git: diff",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Git: branch",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "Git: pull",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "Z",
+          "code": "z",
+          "label": "Git: stash",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Git: stash pop",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
     "g": {
       "title": "Games",
       "items": [
@@ -519,6 +761,83 @@
           "icon": {
             "symbol": "minus.circle"
           }
+        }
+      ]
+    },
+    "k@iterm": {
+      "title": "Claude",
+      "items": [
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Claude: /resume",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "I",
+          "code": "i",
+          "label": "Claude: /init",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Claude: /clear",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "H",
+          "code": "h",
+          "label": "Claude: /help",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Claude: /bug",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Claude: /plan",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Claude: exit",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "O",
+          "code": "o",
+          "label": "Claude: claude",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "M",
+          "code": "m",
+          "label": "Shift+Tab",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         }
       ]
     },
@@ -753,11 +1072,6 @@
       "title": "Modes",
       "items": [
         {
-          "key": "P",
-          "code": "p",
-          "label": "Switch to Programming mode"
-        },
-        {
           "key": "R",
           "code": "r",
           "label": "Switch to Reading mode"
@@ -870,6 +1184,89 @@
         }
       ]
     },
+    "b@iterm": {
+      "title": "tmux",
+      "items": [
+        {
+          "key": "H",
+          "code": "h",
+          "label": "Tmux: window 0",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "Tmux: window 1",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "Tmux: window 2",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "Tmux: window 3",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Tmux: new window",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Tmux: kill window",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "-",
+          "code": "hyphen",
+          "label": "Tmux: kill session",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
+    "f": {
+      "title": "Sessions (tmux)",
+      "items": [
+        {
+          "key": "N",
+          "code": "n",
+          "label": "New session… (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "plus.rectangle.on.folder"
+          }
+        }
+      ],
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
+    },
+    "f.n": {
+      "title": "New session",
+      "items": [],
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
+    },
     "g.hyphen": {
       "title": "Remove a game",
       "items": [
@@ -979,28 +1376,6 @@
         }
       ]
     },
-    "j": {
-      "title": "Sessions (tmux)",
-      "items": [
-        {
-          "key": "N",
-          "code": "n",
-          "label": "New session… (iTerm2)",
-          "app": [
-            "^com\\.googlecode\\.iterm2$"
-          ],
-          "icon": {
-            "symbol": "plus.rectangle.on.folder"
-          }
-        }
-      ],
-      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
-    },
-    "j.n": {
-      "title": "New session",
-      "items": [],
-      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
-    },
     "_top": {
       "title": "Hyper",
       "items": [
@@ -1034,6 +1409,15 @@
         {
           "key": "V",
           "code": "v",
+          "label": "Movement / Vim",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "V",
+          "code": "v",
           "label": "Movement",
           "group": true
         },
@@ -1058,10 +1442,34 @@
         {
           "key": "G",
           "code": "g",
+          "label": "Git",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "arrow.triangle.branch"
+          }
+        },
+        {
+          "key": "G",
+          "code": "g",
           "label": "Games",
           "group": true,
           "icon": {
             "symbol": "gamecontroller.fill"
+          }
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "Claude",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "sparkles"
           }
         },
         {
@@ -1092,8 +1500,20 @@
           }
         },
         {
-          "key": "J",
-          "code": "j",
+          "key": "B",
+          "code": "b",
+          "label": "tmux",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "terminal"
+          }
+        },
+        {
+          "key": "F",
+          "code": "f",
           "label": "Sessions (tmux)",
           "group": true,
           "app": [
@@ -1104,12 +1524,115 @@
           }
         },
         {
-          "key": "B",
-          "code": "b",
-          "label": "⌃B (iTerm2)",
+          "key": "1",
+          "code": "1",
+          "label": "⌃⌘1 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "1",
+          "code": "1",
+          "label": "Tmux: window 1 (iTerm2)",
           "app": [
             "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "1.square"
+          }
+        },
+        {
+          "key": "2",
+          "code": "2",
+          "label": "⌃⌘2 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
           ]
+        },
+        {
+          "key": "2",
+          "code": "2",
+          "label": "Tmux: window 2 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "2.square"
+          }
+        },
+        {
+          "key": "3",
+          "code": "3",
+          "label": "⌃⌘3 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "3",
+          "code": "3",
+          "label": "Tmux: window 3 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "3.square"
+          }
+        },
+        {
+          "key": "4",
+          "code": "4",
+          "label": "⌃⌘4 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "4",
+          "code": "4",
+          "label": "Tmux: window 4 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "4.square"
+          }
+        },
+        {
+          "key": "5",
+          "code": "5",
+          "label": "⌃⌘5 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "⌘B (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "⌘R (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "0",
+          "code": "0",
+          "label": "Tmux: window 0 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "0.square"
+          }
         },
         {
           "key": ";",
@@ -1265,18 +1788,10 @@
       ]
     }
   },
-  "programming": {
+  "reading": {
     "o": {
       "title": "Open apps",
       "items": [
-        {
-          "key": "T",
-          "code": "t",
-          "label": "ITerm",
-          "icon": {
-            "app": "iTerm"
-          }
-        },
         {
           "key": "G",
           "code": "g",
@@ -1307,6 +1822,14 @@
           "label": "ZenNotes",
           "icon": {
             "app": "ZenNotes"
+          }
+        },
+        {
+          "key": "T",
+          "code": "t",
+          "label": "ITerm",
+          "icon": {
+            "app": "iTerm"
           }
         },
         {
@@ -1505,8 +2028,165 @@
         }
       ]
     },
-    "v": {
+    "v@iterm": {
       "title": "Movement / Vim",
+      "items": [
+        {
+          "key": "H",
+          "code": "h",
+          "label": "←",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "↓",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "↑",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "→",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "M",
+          "code": "m",
+          "label": "⌃F",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "S",
+          "code": "s",
+          "label": "⌃J",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "⇧⌘D",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "W",
+          "code": "w",
+          "label": "Move word forward",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Move word backward",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "]",
+          "code": "close_bracket",
+          "label": "⇟",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "[",
+          "code": "open_bracket",
+          "label": "⇞",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "⇟",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "I",
+          "code": "i",
+          "label": "⇞",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": ";",
+          "code": "semicolon",
+          "label": "Vim: :w",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "Q",
+          "code": "q",
+          "label": "Vim: :q",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Vim: :wq",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Vim: :q!",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "E",
+          "code": "e",
+          "label": "Vim: :e!",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "O",
+          "code": "o",
+          "label": "Launch nvim .",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
+    "v": {
+      "title": "Movement",
       "items": [
         {
           "key": "H",
@@ -1544,16 +2224,6 @@
           "label": "⇧⌘D"
         },
         {
-          "key": "U",
-          "code": "u",
-          "label": "⇟"
-        },
-        {
-          "key": "I",
-          "code": "i",
-          "label": "⇞"
-        },
-        {
           "key": "W",
           "code": "w",
           "label": "Move word forward"
@@ -1564,179 +2234,428 @@
           "label": "Move word backward"
         },
         {
-          "key": ";",
-          "code": "semicolon",
-          "label": "Vim: :w"
+          "key": "]",
+          "code": "close_bracket",
+          "label": "⇟"
         },
         {
-          "key": "Q",
-          "code": "q",
-          "label": "Vim: :q"
-        },
-        {
-          "key": "X",
-          "code": "x",
-          "label": "Vim: :wq"
-        },
-        {
-          "key": "N",
-          "code": "n",
-          "label": "Vim: :q!"
-        },
-        {
-          "key": "E",
-          "code": "e",
-          "label": "Vim: :e!"
-        },
-        {
-          "key": "O",
-          "code": "o",
-          "label": "Launch nvim ."
+          "key": "[",
+          "code": "open_bracket",
+          "label": "⇞"
         }
       ]
     },
     "s": {
-      "title": "Session (tmux)",
+      "title": "System",
       "items": [
         {
-          "key": "H",
-          "code": "h",
-          "label": "Tmux: window 0"
-        },
-        {
-          "key": "J",
-          "code": "j",
-          "label": "Tmux: window 1"
+          "key": "I",
+          "code": "i",
+          "label": "Vol +",
+          "icon": {
+            "symbol": "speaker.wave.3.fill"
+          }
         },
         {
           "key": "K",
           "code": "k",
-          "label": "Tmux: window 2"
+          "label": "Vol −",
+          "icon": {
+            "symbol": "speaker.wave.1.fill"
+          }
         },
         {
-          "key": "L",
-          "code": "l",
-          "label": "Tmux: window 3"
+          "key": "M",
+          "code": "m",
+          "label": "Mute",
+          "icon": {
+            "symbol": "speaker.slash.fill"
+          }
         },
         {
-          "key": "N",
-          "code": "n",
-          "label": "Tmux: new window"
+          "key": "U",
+          "code": "u",
+          "label": "Bright +",
+          "icon": {
+            "symbol": "sun.max.fill"
+          }
         },
         {
-          "key": "X",
-          "code": "x",
-          "label": "Tmux: kill window"
+          "key": "J",
+          "code": "j",
+          "label": "Bright −",
+          "icon": {
+            "symbol": "sun.min.fill"
+          }
         },
         {
-          "key": "-",
-          "code": "hyphen",
-          "label": "Tmux: kill session"
+          "key": "P",
+          "code": "p",
+          "label": "Play/Pause",
+          "icon": {
+            "symbol": "playpause.fill"
+          }
+        },
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Raycast: system · open camera",
+          "icon": {
+            "symbol": "video.fill"
+          }
+        },
+        {
+          "key": "H",
+          "code": "h",
+          "label": "Raycast: airpods noise control · index",
+          "icon": {
+            "symbol": "airpodspro"
+          }
+        },
+        {
+          "key": "V",
+          "code": "v",
+          "label": "⌥Space",
+          "icon": {
+            "symbol": "mic.fill"
+          }
         }
       ]
     },
-    "g": {
+    "a": {
+      "title": "AI tools",
+      "items": [
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Claude",
+          "icon": {
+            "app": "Claude"
+          }
+        },
+        {
+          "key": "G",
+          "code": "g",
+          "label": "ChatGPT",
+          "icon": {
+            "app": "ChatGPT"
+          }
+        }
+      ]
+    },
+    "g@iterm": {
       "title": "Git",
       "items": [
         {
           "key": "S",
           "code": "s",
-          "label": "Git: status"
+          "label": "Git: status",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "A",
           "code": "a",
-          "label": "Git: add all"
+          "label": "Git: add all",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "C",
           "code": "c",
-          "label": "Git: commit"
+          "label": "Git: commit",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "P",
           "code": "p",
-          "label": "Git: push"
+          "label": "Git: push",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "L",
           "code": "l",
-          "label": "Git: log"
+          "label": "Git: log",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "D",
           "code": "d",
-          "label": "Git: diff"
+          "label": "Git: diff",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "B",
           "code": "b",
-          "label": "Git: branch"
+          "label": "Git: branch",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "U",
           "code": "u",
-          "label": "Git: pull"
+          "label": "Git: pull",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "Z",
           "code": "z",
-          "label": "Git: stash"
+          "label": "Git: stash",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "R",
           "code": "r",
-          "label": "Git: stash pop"
+          "label": "Git: stash pop",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         }
       ]
     },
-    "k": {
-      "title": "Claude / Git",
+    "g": {
+      "title": "Games",
+      "items": [
+        {
+          "key": "1",
+          "code": "1",
+          "label": "Catfishing",
+          "icon": {
+            "url": "https://catfishing.net"
+          }
+        },
+        {
+          "key": "2",
+          "code": "2",
+          "label": "Thrice",
+          "icon": {
+            "url": "https://thrice.geekswhodrink.com"
+          }
+        },
+        {
+          "key": "3",
+          "code": "3",
+          "label": "Wordle",
+          "icon": {
+            "url": "https://www.nytimes.com/games/wordle"
+          }
+        },
+        {
+          "key": "4",
+          "code": "4",
+          "label": "Connections",
+          "icon": {
+            "url": "https://www.nytimes.com/games/connections"
+          }
+        },
+        {
+          "key": "5",
+          "code": "5",
+          "label": "Strands",
+          "icon": {
+            "url": "https://www.nytimes.com/games/strands"
+          }
+        },
+        {
+          "key": "6",
+          "code": "6",
+          "label": "FoodGuessr",
+          "icon": {
+            "url": "https://www.foodguessr.com"
+          }
+        },
+        {
+          "key": "7",
+          "code": "7",
+          "label": "TimeGuessr",
+          "icon": {
+            "url": "https://timeguessr.com"
+          }
+        },
+        {
+          "key": "0",
+          "code": "0",
+          "label": "GeoGuessr",
+          "icon": {
+            "url": "https://www.geoguessr.com/daily-challenge"
+          }
+        },
+        {
+          "key": "S",
+          "code": "s",
+          "label": "Costcodle",
+          "icon": {
+            "url": "https://costcodle.com"
+          }
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "Tradle",
+          "icon": {
+            "url": "https://oec.world/en/tradle"
+          }
+        },
+        {
+          "key": "Q",
+          "code": "q",
+          "label": "Pokedoku",
+          "icon": {
+            "url": "https://pokedoku.com"
+          }
+        },
+        {
+          "key": "W",
+          "code": "w",
+          "label": "Contexto",
+          "icon": {
+            "url": "https://contexto.me"
+          }
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Worldle",
+          "icon": {
+            "url": "https://worldle.teuteuf.fr"
+          }
+        },
+        {
+          "key": "=",
+          "code": "equal_sign",
+          "label": "Add current tab as a game",
+          "icon": {
+            "symbol": "plus.circle"
+          }
+        },
+        {
+          "key": "-",
+          "code": "hyphen",
+          "label": "Remove a game…",
+          "icon": {
+            "symbol": "minus.circle"
+          }
+        }
+      ]
+    },
+    "k@iterm": {
+      "title": "Claude",
       "items": [
         {
           "key": "R",
           "code": "r",
-          "label": "Claude: /resume"
+          "label": "Claude: /resume",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "I",
           "code": "i",
-          "label": "Claude: /init"
+          "label": "Claude: /init",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "C",
           "code": "c",
-          "label": "Claude: /clear"
+          "label": "Claude: /clear",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "H",
           "code": "h",
-          "label": "Claude: /help"
+          "label": "Claude: /help",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "B",
           "code": "b",
-          "label": "Claude: /bug"
+          "label": "Claude: /bug",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "P",
           "code": "p",
-          "label": "Claude: /plan"
+          "label": "Claude: /plan",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "X",
           "code": "x",
-          "label": "Claude: exit"
+          "label": "Claude: exit",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "O",
           "code": "o",
-          "label": "Claude: claude"
+          "label": "Claude: claude",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
         },
         {
           "key": "M",
           "code": "m",
-          "label": "Shift+Tab"
+          "label": "Shift+Tab",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
+    "r": {
+      "title": "Raycast",
+      "items": [
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Claude sessions",
+          "icon": {
+            "symbol": "sparkles"
+          }
+        },
+        {
+          "key": "T",
+          "code": "t",
+          "label": "tmux sessions",
+          "icon": {
+            "symbol": "terminal"
+          }
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Projects",
+          "icon": {
+            "symbol": "folder"
+          }
         }
       ]
     },
@@ -1938,707 +2857,18 @@
         }
       ]
     },
-    "_naga": {
-      "title": "Naga",
+    "m": {
+      "title": "Modes",
       "items": [
-        {
-          "key": "1",
-          "code": "1",
-          "label": "Default browser",
-          "icon": {
-            "browser": true
-          }
-        },
-        {
-          "key": "2",
-          "code": "2",
-          "label": "ITerm",
-          "icon": {
-            "app": "iTerm"
-          }
-        },
-        {
-          "key": "3",
-          "code": "3",
-          "label": "Claude",
-          "icon": {
-            "app": "Claude"
-          }
-        },
-        {
-          "key": "4",
-          "code": "4",
-          "label": "ZenNotes",
-          "icon": {
-            "app": "ZenNotes"
-          }
-        },
-        {
-          "key": "5",
-          "code": "5",
-          "label": "Discord",
-          "icon": {
-            "app": "Discord"
-          }
-        },
-        {
-          "key": "6",
-          "code": "6",
-          "label": "WhatsApp",
-          "icon": {
-            "app": "/Applications/WhatsApp.localized/WhatsApp.app"
-          }
-        },
-        {
-          "key": "7",
-          "code": "7",
-          "label": "Clipboard history",
-          "icon": {
-            "bundle": "com.raycast.macos"
-          }
-        },
-        {
-          "key": "8",
-          "code": "8",
-          "label": "Undo",
-          "icon": {
-            "symbol": "arrow.uturn.backward"
-          }
-        },
-        {
-          "key": "9",
-          "code": "9",
-          "label": "Redo",
-          "icon": {
-            "symbol": "arrow.uturn.forward"
-          }
-        },
-        {
-          "key": "0",
-          "code": "0",
-          "label": "Copy",
-          "icon": {
-            "symbol": "doc.on.doc"
-          }
-        },
-        {
-          "key": "-",
-          "code": "hyphen",
-          "label": "Paste",
-          "icon": {
-            "symbol": "doc.on.clipboard"
-          }
-        },
-        {
-          "key": "=",
-          "code": "equal_sign",
-          "label": "Cut",
-          "icon": {
-            "symbol": "scissors"
-          }
-        }
-      ]
-    },
-    "j": {
-      "title": "Sessions (tmux)",
-      "items": [
-        {
-          "key": "N",
-          "code": "n",
-          "label": "New session…",
-          "icon": {
-            "symbol": "plus.rectangle.on.folder"
-          }
-        }
-      ],
-      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
-    },
-    "j.n": {
-      "title": "New session",
-      "items": [],
-      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
-    },
-    "_top": {
-      "title": "Hyper",
-      "items": [
-        {
-          "key": "O",
-          "code": "o",
-          "label": "Open apps",
-          "group": true,
-          "icon": {
-            "symbol": "square.grid.2x2"
-          }
-        },
-        {
-          "key": "L",
-          "code": "l",
-          "label": "Lookup",
-          "group": true,
-          "icon": {
-            "symbol": "globe"
-          }
-        },
-        {
-          "key": "W",
-          "code": "w",
-          "label": "Window",
-          "group": true,
-          "icon": {
-            "symbol": "macwindow"
-          }
-        },
-        {
-          "key": "V",
-          "code": "v",
-          "label": "Movement / Vim",
-          "group": true
-        },
-        {
-          "key": "S",
-          "code": "s",
-          "label": "Session (tmux)",
-          "group": true,
-          "icon": {
-            "symbol": "terminal"
-          }
-        },
-        {
-          "key": "G",
-          "code": "g",
-          "label": "Git",
-          "group": true,
-          "icon": {
-            "symbol": "arrow.triangle.branch"
-          }
-        },
-        {
-          "key": "K",
-          "code": "k",
-          "label": "Claude / Git",
-          "group": true,
-          "icon": {
-            "symbol": "sparkles"
-          }
-        },
-        {
-          "key": "C",
-          "code": "c",
-          "label": "Cmd passthrough",
-          "group": true,
-          "icon": {
-            "symbol": "command"
-          }
-        },
-        {
-          "key": "J",
-          "code": "j",
-          "label": "Sessions (tmux)",
-          "group": true,
-          "icon": {
-            "symbol": "rectangle.split.3x1"
-          }
-        },
-        {
-          "key": "B",
-          "code": "b",
-          "label": "⌃B (iTerm2)",
-          "app": [
-            "^com\\.googlecode\\.iterm2$"
-          ]
-        },
-        {
-          "key": "B",
-          "code": "b",
-          "label": "⌘R (godot)",
-          "app": [
-            "^org\\.godotengine\\.godot$"
-          ]
-        },
-        {
-          "key": "M",
-          "code": "m",
-          "label": "Switch to Normal mode"
-        },
-        {
-          "key": "⏎",
-          "code": "return_or_enter",
-          "label": "Enter Vim mode"
-        },
-        {
-          "key": "1",
-          "code": "1",
-          "label": "⌃⌘1 (godot)",
-          "app": [
-            "^org\\.godotengine\\.godot$"
-          ]
-        },
-        {
-          "key": "2",
-          "code": "2",
-          "label": "⌃⌘2 (godot)",
-          "app": [
-            "^org\\.godotengine\\.godot$"
-          ]
-        },
-        {
-          "key": "3",
-          "code": "3",
-          "label": "⌃⌘3 (godot)",
-          "app": [
-            "^org\\.godotengine\\.godot$"
-          ]
-        },
-        {
-          "key": "4",
-          "code": "4",
-          "label": "⌃⌘4 (godot)",
-          "app": [
-            "^org\\.godotengine\\.godot$"
-          ]
-        },
-        {
-          "key": "5",
-          "code": "5",
-          "label": "⌃⌘5 (godot)",
-          "app": [
-            "^org\\.godotengine\\.godot$"
-          ]
-        },
         {
           "key": "R",
           "code": "r",
-          "label": "⌘B (godot)",
-          "app": [
-            "^org\\.godotengine\\.godot$"
-          ]
-        },
-        {
-          "key": "Y",
-          "code": "y",
-          "label": "Copy (Cmd+C)",
-          "icon": {
-            "symbol": "doc.on.doc"
-          }
-        },
-        {
-          "key": "P",
-          "code": "p",
-          "label": "Paste (Cmd+V)",
-          "icon": {
-            "symbol": "doc.on.clipboard"
-          }
-        },
-        {
-          "key": "E",
-          "code": "e",
-          "label": "Scratchpad (floating nvim, centered)",
-          "icon": {
-            "symbol": "square.and.pencil"
-          }
-        },
-        {
-          "key": "I",
-          "code": "i",
-          "label": "Idea capture (floating nvim, centered)",
-          "icon": {
-            "symbol": "lightbulb"
-          }
+          "label": "Switch to Reading mode"
         },
         {
           "key": "T",
           "code": "t",
-          "label": "Todo list (floating nvim, centered)",
-          "icon": {
-            "symbol": "checklist"
-          }
-        },
-        {
-          "key": "=",
-          "code": "equal_sign",
-          "label": "Zoom in (pinch gesture)",
-          "icon": {
-            "symbol": "plus.magnifyingglass"
-          }
-        },
-        {
-          "key": "-",
-          "code": "hyphen",
-          "label": "Zoom out (pinch gesture)",
-          "icon": {
-            "symbol": "minus.magnifyingglass"
-          }
-        },
-        {
-          "key": "X",
-          "code": "x",
-          "label": "tap → ⌘⇥, hold → ⌘"
-        }
-      ]
-    }
-  },
-  "reading": {
-    "o": {
-      "title": "Open apps",
-      "items": [
-        {
-          "key": "G",
-          "code": "g",
-          "label": "Default browser",
-          "icon": {
-            "browser": true
-          }
-        },
-        {
-          "key": "E",
-          "code": "e",
-          "label": "Microsoft Outlook",
-          "icon": {
-            "app": "Microsoft Outlook"
-          }
-        },
-        {
-          "key": "D",
-          "code": "d",
-          "label": "Discord",
-          "icon": {
-            "app": "Discord"
-          }
-        },
-        {
-          "key": "N",
-          "code": "n",
-          "label": "ZenNotes",
-          "icon": {
-            "app": "ZenNotes"
-          }
-        },
-        {
-          "key": "T",
-          "code": "t",
-          "label": "ITerm · Programming",
-          "icon": {
-            "app": "iTerm"
-          }
-        },
-        {
-          "key": "Z",
-          "code": "z",
-          "label": "Zoom.us",
-          "icon": {
-            "app": "zoom.us"
-          }
-        },
-        {
-          "key": "F",
-          "code": "f",
-          "label": "Finder",
-          "icon": {
-            "app": "Finder"
-          }
-        },
-        {
-          "key": "M",
-          "code": "m",
-          "label": "Messages",
-          "icon": {
-            "app": "Messages"
-          }
-        },
-        {
-          "key": "P",
-          "code": "p",
-          "label": "IPhone Mirroring",
-          "icon": {
-            "app": "iPhone Mirroring"
-          }
-        },
-        {
-          "key": "C",
-          "code": "c",
-          "label": "Screenshot",
-          "icon": {
-            "app": "Screenshot"
-          }
-        },
-        {
-          "key": "V",
-          "code": "v",
-          "label": "Surfshark",
-          "icon": {
-            "app": "Surfshark"
-          }
-        },
-        {
-          "key": "W",
-          "code": "w",
-          "label": "WhatsApp",
-          "icon": {
-            "app": "/Applications/WhatsApp.localized/WhatsApp.app"
-          }
-        }
-      ]
-    },
-    "l": {
-      "title": "Lookup",
-      "items": [
-        {
-          "key": "I",
-          "code": "i",
-          "label": "Www.instagram.com/direct/t/5082114295174947/",
-          "icon": {
-            "url": "https://www.instagram.com/direct/t/5082114295174947/"
-          }
-        },
-        {
-          "key": "D",
-          "code": "d",
-          "label": "Photo Booth",
-          "icon": {
-            "app": "Photo Booth"
-          }
-        },
-        {
-          "key": "Y",
-          "code": "y",
-          "label": "Youtube.com",
-          "icon": {
-            "url": "https://youtube.com"
-          }
-        },
-        {
-          "key": "M",
-          "code": "m",
-          "label": "Music.youtube.com",
-          "icon": {
-            "url": "https://music.youtube.com"
-          }
-        },
-        {
-          "key": "T",
-          "code": "t",
-          "label": "Mychtransit.org/map",
-          "icon": {
-            "url": "https://mychtransit.org/map"
-          }
-        },
-        {
-          "key": "N",
-          "code": "n",
-          "label": "Localhost:8080/",
-          "icon": {
-            "url": "http://localhost:8080/"
-          }
-        },
-        {
-          "key": "S",
-          "code": "s",
-          "label": "Twitch.tv",
-          "icon": {
-            "url": "https://twitch.tv"
-          }
-        },
-        {
-          "key": "C",
-          "code": "c",
-          "label": "Canvas.unc.edu",
-          "icon": {
-            "url": "https://canvas.unc.edu"
-          }
-        },
-        {
-          "key": "G",
-          "code": "g",
-          "label": "Github.com",
-          "icon": {
-            "url": "https://github.com"
-          }
-        }
-      ]
-    },
-    "w": {
-      "title": "Window",
-      "items": [
-        {
-          "key": ";",
-          "code": "semicolon",
-          "label": "Window: Hide"
-        },
-        {
-          "key": "J",
-          "code": "j",
-          "label": "Window: Ctrl + Left Arrow"
-        },
-        {
-          "key": "K",
-          "code": "k",
-          "label": "Window: Ctrl + Right Arrow"
-        },
-        {
-          "key": "M",
-          "code": "m",
-          "label": "Window: maximize",
-          "icon": {
-            "bundle": "com.raycast.macos"
-          }
-        },
-        {
-          "key": "F",
-          "code": "f",
-          "label": "Window: Fullscreen"
-        },
-        {
-          "key": "I",
-          "code": "i",
-          "label": "Window: Zoom In"
-        },
-        {
-          "key": "O",
-          "code": "o",
-          "label": "Window: Zoom Out"
-        },
-        {
-          "key": "U",
-          "code": "u",
-          "label": "Mission Control",
-          "icon": {
-            "symbol": "rectangle.3.group"
-          }
-        },
-        {
-          "key": "N",
-          "code": "n",
-          "label": "App Exposé"
-        },
-        {
-          "key": "L",
-          "code": "l",
-          "label": "App Switcher (Cmd+Tab)"
-        }
-      ]
-    },
-    "g": {
-      "title": "Games",
-      "items": [
-        {
-          "key": "1",
-          "code": "1",
-          "label": "Catfishing",
-          "icon": {
-            "url": "https://catfishing.net"
-          }
-        },
-        {
-          "key": "2",
-          "code": "2",
-          "label": "Thrice",
-          "icon": {
-            "url": "https://thrice.geekswhodrink.com"
-          }
-        },
-        {
-          "key": "3",
-          "code": "3",
-          "label": "Wordle",
-          "icon": {
-            "url": "https://www.nytimes.com/games/wordle"
-          }
-        },
-        {
-          "key": "4",
-          "code": "4",
-          "label": "Connections",
-          "icon": {
-            "url": "https://www.nytimes.com/games/connections"
-          }
-        },
-        {
-          "key": "5",
-          "code": "5",
-          "label": "Strands",
-          "icon": {
-            "url": "https://www.nytimes.com/games/strands"
-          }
-        },
-        {
-          "key": "6",
-          "code": "6",
-          "label": "FoodGuessr",
-          "icon": {
-            "url": "https://www.foodguessr.com"
-          }
-        },
-        {
-          "key": "7",
-          "code": "7",
-          "label": "TimeGuessr",
-          "icon": {
-            "url": "https://timeguessr.com"
-          }
-        },
-        {
-          "key": "0",
-          "code": "0",
-          "label": "GeoGuessr",
-          "icon": {
-            "url": "https://www.geoguessr.com/daily-challenge"
-          }
-        },
-        {
-          "key": "S",
-          "code": "s",
-          "label": "Costcodle",
-          "icon": {
-            "url": "https://costcodle.com"
-          }
-        },
-        {
-          "key": "D",
-          "code": "d",
-          "label": "Tradle",
-          "icon": {
-            "url": "https://oec.world/en/tradle"
-          }
-        },
-        {
-          "key": "Q",
-          "code": "q",
-          "label": "Pokedoku",
-          "icon": {
-            "url": "https://pokedoku.com"
-          }
-        },
-        {
-          "key": "W",
-          "code": "w",
-          "label": "Contexto",
-          "icon": {
-            "url": "https://contexto.me"
-          }
-        },
-        {
-          "key": "R",
-          "code": "r",
-          "label": "Worldle",
-          "icon": {
-            "url": "https://worldle.teuteuf.fr"
-          }
-        },
-        {
-          "key": "=",
-          "code": "equal_sign",
-          "label": "Add current tab as a game",
-          "icon": {
-            "symbol": "plus.circle"
-          }
-        },
-        {
-          "key": "-",
-          "code": "hyphen",
-          "label": "Remove a game…",
-          "icon": {
-            "symbol": "minus.circle"
-          }
+          "label": "Switch to Trivia mode"
         }
       ]
     },
@@ -2771,6 +3001,89 @@
         }
       ]
     },
+    "b@iterm": {
+      "title": "tmux",
+      "items": [
+        {
+          "key": "H",
+          "code": "h",
+          "label": "Tmux: window 0",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "Tmux: window 1",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "Tmux: window 2",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "Tmux: window 3",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Tmux: new window",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Tmux: kill window",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "-",
+          "code": "hyphen",
+          "label": "Tmux: kill session",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
+    "f": {
+      "title": "Sessions (tmux)",
+      "items": [
+        {
+          "key": "N",
+          "code": "n",
+          "label": "New session… (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "plus.rectangle.on.folder"
+          }
+        }
+      ],
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
+    },
+    "f.n": {
+      "title": "New session",
+      "items": [],
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
+    },
     "g.hyphen": {
       "title": "Remove a game",
       "items": [
@@ -2880,28 +3193,6 @@
         }
       ]
     },
-    "j": {
-      "title": "Sessions (tmux)",
-      "items": [
-        {
-          "key": "N",
-          "code": "n",
-          "label": "New session… (iTerm2)",
-          "app": [
-            "^com\\.googlecode\\.iterm2$"
-          ],
-          "icon": {
-            "symbol": "plus.rectangle.on.folder"
-          }
-        }
-      ],
-      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
-    },
-    "j.n": {
-      "title": "New session",
-      "items": [],
-      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
-    },
     "_top": {
       "title": "Hyper",
       "items": [
@@ -2933,6 +3224,51 @@
           }
         },
         {
+          "key": "V",
+          "code": "v",
+          "label": "Movement / Vim",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "V",
+          "code": "v",
+          "label": "Movement",
+          "group": true
+        },
+        {
+          "key": "S",
+          "code": "s",
+          "label": "System",
+          "group": true,
+          "icon": {
+            "symbol": "slider.horizontal.3"
+          }
+        },
+        {
+          "key": "A",
+          "code": "a",
+          "label": "AI tools",
+          "group": true,
+          "icon": {
+            "symbol": "sparkles"
+          }
+        },
+        {
+          "key": "G",
+          "code": "g",
+          "label": "Git",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "arrow.triangle.branch"
+          }
+        },
+        {
           "key": "G",
           "code": "g",
           "label": "Games",
@@ -2942,8 +3278,50 @@
           }
         },
         {
-          "key": "J",
-          "code": "j",
+          "key": "K",
+          "code": "k",
+          "label": "Claude",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "sparkles"
+          }
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Raycast",
+          "group": true,
+          "icon": {
+            "app": "Raycast"
+          }
+        },
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Cmd passthrough",
+          "group": true,
+          "icon": {
+            "symbol": "command"
+          }
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "tmux",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "terminal"
+          }
+        },
+        {
+          "key": "F",
+          "code": "f",
           "label": "Sessions (tmux)",
           "group": true,
           "app": [
@@ -2954,12 +3332,115 @@
           }
         },
         {
-          "key": "B",
-          "code": "b",
-          "label": "⌃B (iTerm2)",
+          "key": "1",
+          "code": "1",
+          "label": "⌃⌘1 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "1",
+          "code": "1",
+          "label": "Tmux: window 1 (iTerm2)",
           "app": [
             "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "1.square"
+          }
+        },
+        {
+          "key": "2",
+          "code": "2",
+          "label": "⌃⌘2 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
           ]
+        },
+        {
+          "key": "2",
+          "code": "2",
+          "label": "Tmux: window 2 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "2.square"
+          }
+        },
+        {
+          "key": "3",
+          "code": "3",
+          "label": "⌃⌘3 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "3",
+          "code": "3",
+          "label": "Tmux: window 3 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "3.square"
+          }
+        },
+        {
+          "key": "4",
+          "code": "4",
+          "label": "⌃⌘4 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "4",
+          "code": "4",
+          "label": "Tmux: window 4 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "4.square"
+          }
+        },
+        {
+          "key": "5",
+          "code": "5",
+          "label": "⌃⌘5 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "⌘B (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "⌘R (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "0",
+          "code": "0",
+          "label": "Tmux: window 0 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "0.square"
+          }
         },
         {
           "key": "M",
@@ -2972,6 +3453,99 @@
           "label": "Keys wheel (hold)",
           "icon": {
             "symbol": "keyboard"
+          }
+        },
+        {
+          "key": ";",
+          "code": "semicolon",
+          "label": "Raycast: zen browser · open workspace",
+          "icon": {
+            "bundle": "com.raycast.macos"
+          }
+        },
+        {
+          "key": "H",
+          "code": "h",
+          "label": "⌘1 (WhatsApp)",
+          "app": [
+            "^net\\.whatsapp\\.WhatsApp$"
+          ]
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "⌘2 (WhatsApp)",
+          "app": [
+            "^net\\.whatsapp\\.WhatsApp$"
+          ]
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "⌘3 (WhatsApp)",
+          "app": [
+            "^net\\.whatsapp\\.WhatsApp$"
+          ]
+        },
+        {
+          "key": "Y",
+          "code": "y",
+          "label": "Copy (Cmd+C)",
+          "icon": {
+            "symbol": "doc.on.doc"
+          }
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Paste (Cmd+V)",
+          "icon": {
+            "symbol": "doc.on.clipboard"
+          }
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "Undo (Cmd+Z)",
+          "icon": {
+            "symbol": "arrow.uturn.backward"
+          }
+        },
+        {
+          "key": "/",
+          "code": "slash",
+          "label": "Find (Cmd+F)",
+          "icon": {
+            "symbol": "magnifyingglass"
+          }
+        },
+        {
+          "key": "F",
+          "code": "f",
+          "label": "Cmd+L"
+        },
+        {
+          "key": "Q",
+          "code": "q",
+          "label": "Cmd+Q (Quit)",
+          "icon": {
+            "symbol": "xmark.square"
+          }
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "Cmd+W (Close)",
+          "icon": {
+            "symbol": "xmark"
+          }
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Cmd+T (New Tab)",
+          "icon": {
+            "symbol": "plus.square.on.square"
           }
         },
         {
@@ -3066,7 +3640,7 @@
         {
           "key": "T",
           "code": "t",
-          "label": "ITerm · Programming",
+          "label": "ITerm",
           "icon": {
             "app": "iTerm"
           }
@@ -3267,6 +3841,406 @@
         }
       ]
     },
+    "v@iterm": {
+      "title": "Movement / Vim",
+      "items": [
+        {
+          "key": "H",
+          "code": "h",
+          "label": "←",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "↓",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "↑",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "→",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "M",
+          "code": "m",
+          "label": "⌃F",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "S",
+          "code": "s",
+          "label": "⌃J",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "⇧⌘D",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "W",
+          "code": "w",
+          "label": "Move word forward",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Move word backward",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "]",
+          "code": "close_bracket",
+          "label": "⇟",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "[",
+          "code": "open_bracket",
+          "label": "⇞",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "⇟",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "I",
+          "code": "i",
+          "label": "⇞",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": ";",
+          "code": "semicolon",
+          "label": "Vim: :w",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "Q",
+          "code": "q",
+          "label": "Vim: :q",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Vim: :wq",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Vim: :q!",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "E",
+          "code": "e",
+          "label": "Vim: :e!",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "O",
+          "code": "o",
+          "label": "Launch nvim .",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
+    "v": {
+      "title": "Movement",
+      "items": [
+        {
+          "key": "H",
+          "code": "h",
+          "label": "←"
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "↓"
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "↑"
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "→"
+        },
+        {
+          "key": "M",
+          "code": "m",
+          "label": "⌃F"
+        },
+        {
+          "key": "S",
+          "code": "s",
+          "label": "⌃J"
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "⇧⌘D"
+        },
+        {
+          "key": "W",
+          "code": "w",
+          "label": "Move word forward"
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Move word backward"
+        },
+        {
+          "key": "]",
+          "code": "close_bracket",
+          "label": "⇟"
+        },
+        {
+          "key": "[",
+          "code": "open_bracket",
+          "label": "⇞"
+        }
+      ]
+    },
+    "s": {
+      "title": "System",
+      "items": [
+        {
+          "key": "I",
+          "code": "i",
+          "label": "Vol +",
+          "icon": {
+            "symbol": "speaker.wave.3.fill"
+          }
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "Vol −",
+          "icon": {
+            "symbol": "speaker.wave.1.fill"
+          }
+        },
+        {
+          "key": "M",
+          "code": "m",
+          "label": "Mute",
+          "icon": {
+            "symbol": "speaker.slash.fill"
+          }
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "Bright +",
+          "icon": {
+            "symbol": "sun.max.fill"
+          }
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "Bright −",
+          "icon": {
+            "symbol": "sun.min.fill"
+          }
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Play/Pause",
+          "icon": {
+            "symbol": "playpause.fill"
+          }
+        },
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Raycast: system · open camera",
+          "icon": {
+            "symbol": "video.fill"
+          }
+        },
+        {
+          "key": "H",
+          "code": "h",
+          "label": "Raycast: airpods noise control · index",
+          "icon": {
+            "symbol": "airpodspro"
+          }
+        },
+        {
+          "key": "V",
+          "code": "v",
+          "label": "⌥Space",
+          "icon": {
+            "symbol": "mic.fill"
+          }
+        }
+      ]
+    },
+    "a": {
+      "title": "AI tools",
+      "items": [
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Claude",
+          "icon": {
+            "app": "Claude"
+          }
+        },
+        {
+          "key": "G",
+          "code": "g",
+          "label": "ChatGPT",
+          "icon": {
+            "app": "ChatGPT"
+          }
+        }
+      ]
+    },
+    "g@iterm": {
+      "title": "Git",
+      "items": [
+        {
+          "key": "S",
+          "code": "s",
+          "label": "Git: status",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "A",
+          "code": "a",
+          "label": "Git: add all",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Git: commit",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Git: push",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "Git: log",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "Git: diff",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Git: branch",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "Git: pull",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "Z",
+          "code": "z",
+          "label": "Git: stash",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Git: stash pop",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
     "g": {
       "title": "Games",
       "items": [
@@ -3389,6 +4363,325 @@
           "icon": {
             "symbol": "minus.circle"
           }
+        }
+      ]
+    },
+    "k@iterm": {
+      "title": "Claude",
+      "items": [
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Claude: /resume",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "I",
+          "code": "i",
+          "label": "Claude: /init",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Claude: /clear",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "H",
+          "code": "h",
+          "label": "Claude: /help",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Claude: /bug",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Claude: /plan",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Claude: exit",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "O",
+          "code": "o",
+          "label": "Claude: claude",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "M",
+          "code": "m",
+          "label": "Shift+Tab",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
+    "r": {
+      "title": "Raycast",
+      "items": [
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Claude sessions",
+          "icon": {
+            "symbol": "sparkles"
+          }
+        },
+        {
+          "key": "T",
+          "code": "t",
+          "label": "tmux sessions",
+          "icon": {
+            "symbol": "terminal"
+          }
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Projects",
+          "icon": {
+            "symbol": "folder"
+          }
+        }
+      ]
+    },
+    "c": {
+      "title": "Cmd passthrough",
+      "items": [
+        {
+          "key": "0",
+          "code": "0",
+          "label": "Cmd+0"
+        },
+        {
+          "key": "1",
+          "code": "1",
+          "label": "Cmd+1"
+        },
+        {
+          "key": "2",
+          "code": "2",
+          "label": "Cmd+2"
+        },
+        {
+          "key": "3",
+          "code": "3",
+          "label": "Cmd+3"
+        },
+        {
+          "key": "4",
+          "code": "4",
+          "label": "Cmd+4"
+        },
+        {
+          "key": "5",
+          "code": "5",
+          "label": "Cmd+5"
+        },
+        {
+          "key": "6",
+          "code": "6",
+          "label": "Cmd+6"
+        },
+        {
+          "key": "7",
+          "code": "7",
+          "label": "Cmd+7"
+        },
+        {
+          "key": "8",
+          "code": "8",
+          "label": "Cmd+8"
+        },
+        {
+          "key": "9",
+          "code": "9",
+          "label": "Cmd+9"
+        },
+        {
+          "key": "A",
+          "code": "a",
+          "label": "Cmd+A"
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "Cmd+B"
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "Cmd+D"
+        },
+        {
+          "key": "E",
+          "code": "e",
+          "label": "Cmd+E"
+        },
+        {
+          "key": "F",
+          "code": "f",
+          "label": "Cmd+F",
+          "icon": {
+            "symbol": "magnifyingglass"
+          }
+        },
+        {
+          "key": "G",
+          "code": "g",
+          "label": "Cmd+G"
+        },
+        {
+          "key": "H",
+          "code": "h",
+          "label": "Cmd+H"
+        },
+        {
+          "key": "I",
+          "code": "i",
+          "label": "Cmd+I"
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "Cmd+J"
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "Cmd+K"
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "Cmd+L"
+        },
+        {
+          "key": "M",
+          "code": "m",
+          "label": "Cmd+M"
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Cmd+N"
+        },
+        {
+          "key": "O",
+          "code": "o",
+          "label": "Cmd+O"
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Cmd+P"
+        },
+        {
+          "key": "Q",
+          "code": "q",
+          "label": "Cmd+Q",
+          "icon": {
+            "symbol": "xmark.square"
+          }
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Cmd+R"
+        },
+        {
+          "key": "S",
+          "code": "s",
+          "label": "Cmd+S"
+        },
+        {
+          "key": "T",
+          "code": "t",
+          "label": "Cmd+T",
+          "icon": {
+            "symbol": "plus.square.on.square"
+          }
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "Cmd+U"
+        },
+        {
+          "key": "V",
+          "code": "v",
+          "label": "Cmd+V",
+          "icon": {
+            "symbol": "doc.on.clipboard"
+          }
+        },
+        {
+          "key": "W",
+          "code": "w",
+          "label": "Cmd+W",
+          "icon": {
+            "symbol": "xmark"
+          }
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Cmd+X"
+        },
+        {
+          "key": "Y",
+          "code": "y",
+          "label": "Cmd+Y"
+        },
+        {
+          "key": "Z",
+          "code": "z",
+          "label": "Cmd+Z",
+          "icon": {
+            "symbol": "arrow.uturn.backward"
+          }
+        }
+      ]
+    },
+    "m": {
+      "title": "Modes",
+      "items": [
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Switch to Reading mode"
+        },
+        {
+          "key": "T",
+          "code": "t",
+          "label": "Switch to Trivia mode"
         }
       ]
     },
@@ -3610,6 +4903,89 @@
         }
       ]
     },
+    "b@iterm": {
+      "title": "tmux",
+      "items": [
+        {
+          "key": "H",
+          "code": "h",
+          "label": "Tmux: window 0",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "Tmux: window 1",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "Tmux: window 2",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "L",
+          "code": "l",
+          "label": "Tmux: window 3",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Tmux: new window",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "X",
+          "code": "x",
+          "label": "Tmux: kill window",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "-",
+          "code": "hyphen",
+          "label": "Tmux: kill session",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        }
+      ]
+    },
+    "f": {
+      "title": "Sessions (tmux)",
+      "items": [
+        {
+          "key": "N",
+          "code": "n",
+          "label": "New session… (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "plus.rectangle.on.folder"
+          }
+        }
+      ],
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
+    },
+    "f.n": {
+      "title": "New session",
+      "items": [],
+      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
+    },
     "g.hyphen": {
       "title": "Remove a game",
       "items": [
@@ -3719,28 +5095,6 @@
         }
       ]
     },
-    "j": {
-      "title": "Sessions (tmux)",
-      "items": [
-        {
-          "key": "N",
-          "code": "n",
-          "label": "New session… (iTerm2)",
-          "app": [
-            "^com\\.googlecode\\.iterm2$"
-          ],
-          "icon": {
-            "symbol": "plus.rectangle.on.folder"
-          }
-        }
-      ],
-      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py list"
-    },
-    "j.n": {
-      "title": "New session",
-      "items": [],
-      "provider": "\"$HOME/.config/karabiner\"/tmux/sessions.py projects"
-    },
     "_top": {
       "title": "Hyper",
       "items": [
@@ -3772,6 +5126,51 @@
           }
         },
         {
+          "key": "V",
+          "code": "v",
+          "label": "Movement / Vim",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ]
+        },
+        {
+          "key": "V",
+          "code": "v",
+          "label": "Movement",
+          "group": true
+        },
+        {
+          "key": "S",
+          "code": "s",
+          "label": "System",
+          "group": true,
+          "icon": {
+            "symbol": "slider.horizontal.3"
+          }
+        },
+        {
+          "key": "A",
+          "code": "a",
+          "label": "AI tools",
+          "group": true,
+          "icon": {
+            "symbol": "sparkles"
+          }
+        },
+        {
+          "key": "G",
+          "code": "g",
+          "label": "Git",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "arrow.triangle.branch"
+          }
+        },
+        {
           "key": "G",
           "code": "g",
           "label": "Games",
@@ -3781,8 +5180,50 @@
           }
         },
         {
-          "key": "J",
-          "code": "j",
+          "key": "K",
+          "code": "k",
+          "label": "Claude",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "sparkles"
+          }
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "Raycast",
+          "group": true,
+          "icon": {
+            "app": "Raycast"
+          }
+        },
+        {
+          "key": "C",
+          "code": "c",
+          "label": "Cmd passthrough",
+          "group": true,
+          "icon": {
+            "symbol": "command"
+          }
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "tmux",
+          "group": true,
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "terminal"
+          }
+        },
+        {
+          "key": "F",
+          "code": "f",
           "label": "Sessions (tmux)",
           "group": true,
           "app": [
@@ -3793,12 +5234,115 @@
           }
         },
         {
-          "key": "B",
-          "code": "b",
-          "label": "⌃B (iTerm2)",
+          "key": "1",
+          "code": "1",
+          "label": "⌃⌘1 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "1",
+          "code": "1",
+          "label": "Tmux: window 1 (iTerm2)",
           "app": [
             "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "1.square"
+          }
+        },
+        {
+          "key": "2",
+          "code": "2",
+          "label": "⌃⌘2 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
           ]
+        },
+        {
+          "key": "2",
+          "code": "2",
+          "label": "Tmux: window 2 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "2.square"
+          }
+        },
+        {
+          "key": "3",
+          "code": "3",
+          "label": "⌃⌘3 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "3",
+          "code": "3",
+          "label": "Tmux: window 3 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "3.square"
+          }
+        },
+        {
+          "key": "4",
+          "code": "4",
+          "label": "⌃⌘4 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "4",
+          "code": "4",
+          "label": "Tmux: window 4 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "4.square"
+          }
+        },
+        {
+          "key": "5",
+          "code": "5",
+          "label": "⌃⌘5 (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "R",
+          "code": "r",
+          "label": "⌘B (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "B",
+          "code": "b",
+          "label": "⌘R (Godot)",
+          "app": [
+            "^org\\.godotengine\\.godot$"
+          ]
+        },
+        {
+          "key": "0",
+          "code": "0",
+          "label": "Tmux: window 0 (iTerm2)",
+          "app": [
+            "^com\\.googlecode\\.iterm2$"
+          ],
+          "icon": {
+            "symbol": "0.square"
+          }
         },
         {
           "key": "M",
@@ -3811,6 +5355,99 @@
           "label": "Keys wheel (hold)",
           "icon": {
             "symbol": "keyboard"
+          }
+        },
+        {
+          "key": ";",
+          "code": "semicolon",
+          "label": "Raycast: zen browser · open workspace",
+          "icon": {
+            "bundle": "com.raycast.macos"
+          }
+        },
+        {
+          "key": "H",
+          "code": "h",
+          "label": "⌘1 (WhatsApp)",
+          "app": [
+            "^net\\.whatsapp\\.WhatsApp$"
+          ]
+        },
+        {
+          "key": "J",
+          "code": "j",
+          "label": "⌘2 (WhatsApp)",
+          "app": [
+            "^net\\.whatsapp\\.WhatsApp$"
+          ]
+        },
+        {
+          "key": "K",
+          "code": "k",
+          "label": "⌘3 (WhatsApp)",
+          "app": [
+            "^net\\.whatsapp\\.WhatsApp$"
+          ]
+        },
+        {
+          "key": "Y",
+          "code": "y",
+          "label": "Copy (Cmd+C)",
+          "icon": {
+            "symbol": "doc.on.doc"
+          }
+        },
+        {
+          "key": "P",
+          "code": "p",
+          "label": "Paste (Cmd+V)",
+          "icon": {
+            "symbol": "doc.on.clipboard"
+          }
+        },
+        {
+          "key": "U",
+          "code": "u",
+          "label": "Undo (Cmd+Z)",
+          "icon": {
+            "symbol": "arrow.uturn.backward"
+          }
+        },
+        {
+          "key": "/",
+          "code": "slash",
+          "label": "Find (Cmd+F)",
+          "icon": {
+            "symbol": "magnifyingglass"
+          }
+        },
+        {
+          "key": "F",
+          "code": "f",
+          "label": "Cmd+L"
+        },
+        {
+          "key": "Q",
+          "code": "q",
+          "label": "Cmd+Q (Quit)",
+          "icon": {
+            "symbol": "xmark.square"
+          }
+        },
+        {
+          "key": "D",
+          "code": "d",
+          "label": "Cmd+W (Close)",
+          "icon": {
+            "symbol": "xmark"
+          }
+        },
+        {
+          "key": "N",
+          "code": "n",
+          "label": "Cmd+T (New Tab)",
+          "icon": {
+            "symbol": "plus.square.on.square"
           }
         },
         {

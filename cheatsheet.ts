@@ -12,25 +12,25 @@ import { HUD_DYNAMIC, HUD_ICONS, HudIcon, SUBLAYER_TAPS, deviceMenu } from "./ut
 // source of truth — run `yarn cheatsheet` after changing keybindings.
 //
 // It ALSO emits hammerspoon/sublayers.json: for each runtime mode (normal /
-// programming / reading / trivia) the *effective* contents of every sublayer
+// reading / trivia) the *effective* contents of every sublayer
 // plus a `_top` map of the Hyper layer itself. Hammerspoon's radial which-key
 // HUD (hudShow in hammerspoon/init.lua) renders that, so the on-screen menu
 // can never drift from the real bindings.
 // ---------------------------------------------------------------------------
 
-type ModeName = "Programming" | "Reading" | "Trivia";
+type ModeName = "Reading" | "Trivia";
 // "All modes but X": gated with X's variable at 0 only (whenNotMode), so it
 // holds in Normal and the other two modes.
 type Mode = "All modes" | `All modes but ${ModeName}` | "Normal" | ModeName | "Vim Mode";
 
 const MODE_ORDER: Mode[] = [
-        "All modes", "All modes but Programming", "All modes but Reading", "All modes but Trivia",
-        "Normal", "Programming", "Reading", "Trivia", "Vim Mode",
+        "All modes", "All modes but Reading", "All modes but Trivia",
+        "Normal", "Reading", "Trivia", "Vim Mode",
 ];
 
-// Best-effort human labels for sublayer keys. Some keys mean different things
-// in different modes (s = System in Normal, Session/tmux in Programming), so
-// these are keyed by "mode:key" first, then a generic fallback.
+// Best-effort human labels for sublayer keys. One app's own version of a
+// sublayer is named "<key>@<app>" (utils.ts createHyperSubLayers `variant`):
+// g is Games, g@iterm is Git.
 const SUBLAYER_LABELS: Record<string, string> = {
         o: "Open apps",
         l: "Lookup",
@@ -41,13 +41,12 @@ const SUBLAYER_LABELS: Record<string, string> = {
         a: "AI tools",
         m: "Modes",
         g: "Games",
-        "Programming:g": "Git",
-        k: "Claude",
-        j: "Sessions (tmux)",
+        "g@iterm": "Git",
+        "k@iterm": "Claude",
+        "b@iterm": "tmux",
+        "v@iterm": "Movement / Vim",
+        f: "Sessions (tmux)",
         s: "System",
-        "Programming:s": "Session (tmux)",
-        "Programming:v": "Movement / Vim",
-        "Programming:k": "Claude / Git",
 };
 
 function sublayerLabel(mode: Mode, key: string): string {
@@ -246,9 +245,12 @@ function hasSublayer(conds: Cond[] | undefined): string | null {
         return names.sort((a, b) => b.length - a.length)[0] ?? null;
 }
 
+// "g@iterm" -> "g": the key a sublayer sits on, whichever app's version it is.
+const baseKey = (sub: string) => sub.split("@")[0];
+
 // "g.hyphen" -> "G -": the keys pressed to get there.
 function sublayerKeys(sub: string): string {
-        return sub.split(".").map(keyLabel).join(" ");
+        return sub.split(".").map((k) => keyLabel(baseKey(k))).join(" ");
 }
 
 // Step menus are titled after the command that enters them ("Remove a game…"),
@@ -257,16 +259,10 @@ const stepLabels = new Map<string, string>();
 
 function detectMode(conds: Cond[] | undefined): Mode {
         if (varCond(conds, "vim_mode") === 1) return "Vim Mode";
-        if (varCond(conds, "programming") === 1) return "Programming";
         if (varCond(conds, "reading") === 1) return "Reading";
         if (varCond(conds, "trivia") === 1) return "Trivia";
-        if (
-                varCond(conds, "programming") === 0 &&
-                varCond(conds, "reading") === 0 &&
-                varCond(conds, "trivia") === 0
-        )
-                return "Normal";
-        for (const m of ["Programming", "Reading", "Trivia"] as const)
+        if (varCond(conds, "reading") === 0 && varCond(conds, "trivia") === 0) return "Normal";
+        for (const m of ["Reading", "Trivia"] as const)
                 if (varCond(conds, m.toLowerCase()) === 0) return `All modes but ${m}`;
         return "All modes";
 }
@@ -331,6 +327,7 @@ interface Entry {
         app?: string[]; // bundle-id regexes when gated with frontmost_application_if
         icon?: HudIcon;
         provider?: string; // a DynamicMenu key: the menu's wedges come from this command at show time
+        order?: number; // direct bindings: position in the rule list
 }
 const entries: Entry[] = [];
 const dynamicRows = new Set<string>(); // one cheatsheet row per dynamic menu
@@ -339,10 +336,14 @@ const dynamicRows = new Set<string>(); // one cheatsheet row per dynamic menu
 const KEYS = "_keys";
 // Pseudo-sublayers for device-gated bare keys (utils.ts deviceKeys): menu -> title.
 const deviceTitles = new Map<string, string>();
-const KEYS_MODES: Mode[] = ["Programming", "Reading", "Trivia"];
+const KEYS_MODES: Mode[] = ["Reading", "Trivia"];
 // Sublayer group icons for the top-level wheel, keyed "<mode>:<sublayer key>"
 // (explicit `icon` on a sublayer map, carried on its toggle manipulator).
 const groupIcons = new Map<string, HudIcon>();
+// Where each sublayer's toggle sits in the rule list, keyed the same way: a
+// direct binding of that key ahead of it (Hyper+M inside a mode) takes the key.
+const toggleOrder = new Map<string, number>();
+let order = 0;
 
 // ---- HUD icon inference ---------------------------------------------------
 // First match wins: explicit `icon` on the LayerCommand, a known key or
@@ -392,26 +393,28 @@ function iconFor(m: Manipulator): HudIcon | undefined {
         return undefined;
 }
 
-// With an app or site icon on the wedge, "Open Discord" just reads "Discord"
-// (and "Open iTerm & switch to programming mode" -> "iTerm · Programming").
+// With an app or site icon on the wedge, "Open Discord" just reads "Discord".
 function hudLabel(label: string, icon?: HudIcon): string {
         if (!icon || "symbol" in icon) return label;
-        return label
-                .replace(/^Open (.)/, (_, c: string) => c.toUpperCase())
-                .replace(/ & switch to (\w+) mode$/, (_, mode: string) => ` · ${mode[0].toUpperCase()}${mode.slice(1)}`);
+        return label.replace(/^Open (.)/, (_, c: string) => c.toUpperCase());
 }
 
 for (const rule of normalProfile.complex_modifications!.rules) {
         for (const m of rule.manipulators ?? []) {
                 const conds = m.conditions;
+                order++;
 
                 // Sublayer toggle plumbing: only its group icon matters here.
                 if (m.description?.startsWith("Toggle Hyper sublayer")) {
                         const icon = HUD_ICONS.get(m);
-                        const key = m.from?.key_code;
-                        if (icon && key) {
+                        // The sublayer's name ("g", or "g@iterm"): the variable it raises.
+                        const key = m.to?.map((t) => String(t.set_variable?.name ?? ""))
+                                .find((n) => n.startsWith("hyper_sublayer_") && n !== "hyper_sublayer_@")
+                                ?.replace("hyper_sublayer_", "");
+                        if (key) {
                                 const k = `${detectMode(conds)}:${key}`;
-                                if (!groupIcons.has(k)) groupIcons.set(k, icon);
+                                if (!toggleOrder.has(k)) toggleOrder.set(k, order);
+                                if (icon && !groupIcons.has(k)) groupIcons.set(k, icon);
                         }
                         // A tap of the sublayer key itself (utils.ts `tap`): a row, no wedge.
                         const tap = SUBLAYER_TAPS.get(m);
@@ -434,7 +437,8 @@ for (const rule of normalProfile.complex_modifications!.rules) {
                 const plainAction = actionLabel(rule, m);
                 const app = appName(conds);
                 const action = plainAction + appNote(conds);
-                const label = app ? `${plainAction} (${app})` : plainAction;
+                // An app's own sublayer says whose it is in its title, not on every wedge.
+                const label = app && !sublayer?.includes("@") ? `${plainAction} (${app})` : plainAction;
                 const bundles = appBundles(conds);
                 const fromKey = m.from?.key_code;
                 const fromLabel = keyForManip(m);
@@ -467,7 +471,7 @@ for (const rule of normalProfile.complex_modifications!.rules) {
                         // Direct Hyper + key.
                         if (!fromKey) continue;
                         modeData(mode).direct.push({ key: fromLabel, action });
-                        entries.push({ mode, sublayer: null, key: fromLabel, code: fromKey, label, app: bundles, icon });
+                        entries.push({ mode, sublayer: null, key: fromLabel, code: fromKey, label, app: bundles, icon, order });
                 } else if (fromKey) {
                         // Bare-key remap (mode-gated: reading, trivia, vim), or one
                         // gated to a device (utils.ts deviceKeys), named in its key.
@@ -487,10 +491,13 @@ for (const rule of normalProfile.complex_modifications!.rules) {
 // ---- render markdown ------------------------------------------------------
 
 const SUBLAYER_ORDER = ["o", "l", "w", "v", "s", "a", "g", "k", "r", "c", "m"];
+// An app's version of a sublayer sorts with its key, and ahead of the
+// everywhere one: on the top-level wheel the first that applies takes the key.
 function sortSublayers(keys: string[]): string[] {
         return keys.sort((a, b) => {
-                const ia = SUBLAYER_ORDER.indexOf(a);
-                const ib = SUBLAYER_ORDER.indexOf(b);
+                if (baseKey(a) === baseKey(b)) return Number(b.includes("@")) - Number(a.includes("@")) || a.localeCompare(b);
+                const ia = SUBLAYER_ORDER.indexOf(baseKey(a));
+                const ib = SUBLAYER_ORDER.indexOf(baseKey(b));
                 if (ia !== -1 && ib !== -1) return ia - ib;
                 if (ia !== -1) return -1;
                 if (ib !== -1) return 1;
@@ -567,11 +574,10 @@ console.log(`Wrote CHEATSHEET.md (${total} bindings)`);
 // sublayer keys (flagged `group`, so the HUD can put them on the inner ring)
 // followed by the direct Hyper+key commands.
 
-type RuntimeMode = "normal" | "programming" | "reading" | "trivia";
-const RUNTIME_MODES: RuntimeMode[] = ["normal", "programming", "reading", "trivia"];
+type RuntimeMode = "normal" | "reading" | "trivia";
+const RUNTIME_MODES: RuntimeMode[] = ["normal", "reading", "trivia"];
 const MODE_OF: Record<RuntimeMode, Mode> = {
         normal: "Normal",
-        programming: "Programming",
         reading: "Reading",
         trivia: "Trivia",
 };
@@ -652,8 +658,12 @@ for (const rt of RUNTIME_MODES) {
         menus._top = {
                 title: "Hyper",
                 items: [
-                        ...subKeys.filter((s) => !s.startsWith("_") && !s.includes(".")).map((s) => {   // pseudo-menus aren't Hyper keys; steps are reached from inside their sublayer
-                                const item: HudItem = { key: keyLabel(s), code: s, label: menus[s].title, group: true };
+                        ...subKeys.filter((s) => !s.startsWith("_") && !s.includes(".")).filter((s) => {
+                                // Not a wedge when an un-gated direct binding sits ahead of its toggle.
+                                const at = Math.min(...MODE_ORDER.filter((m) => appliesTo(m, rt)).map((m) => toggleOrder.get(`${m}:${s}`) ?? Infinity));
+                                return !entries.some((e) => !e.sublayer && !e.app && e.code === baseKey(s) && appliesTo(e.mode, rt) && e.order! < at);
+                        }).map((s) => {   // pseudo-menus aren't Hyper keys; steps are reached from inside their sublayer
+                                const item: HudItem = { key: keyLabel(baseKey(s)), code: baseKey(s), label: menus[s].title, group: true };
                                 const g = gate.get(s);
                                 if (g && g.size) item.app = [...g];   // the whole sublayer is app-gated: hide its wedge elsewhere
                                 const icon = MODE_ORDER.filter((m) => appliesTo(m, rt)).map((m) => groupIcons.get(`${m}:${s}`)).find(Boolean);

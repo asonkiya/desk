@@ -70,7 +70,7 @@ enum Model {
 
     // Same flag files the indicators and Hammerspoon read.
     static func currentMode() -> String {
-        for m in ["programming", "reading", "trivia"]
+        for m in ["reading", "trivia"]
         where FileManager.default.fileExists(atPath: "/tmp/karabiner_mode_\(m)") {
             return m
         }
