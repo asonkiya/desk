@@ -31,6 +31,7 @@ SESSIONS_PY = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__fi
 RECENT = 10 * 60       # seconds a stopped session stays in the title
 TAIL = 128 * 1024      # bytes of transcript read to find the last message
 WIDTH = 70             # characters of that message shown
+STALE = 2              # seconds: an asking file older than the session going idle by this much is over
 os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 
 
@@ -105,9 +106,14 @@ def asking(s):
     for path in glob.glob(f"{STATE}/{s['sessionId']}.asking"):
         try:
             with open(path) as f:
-                return json.load(f).get("what") or "input needed"
+                detail = json.load(f)
         except (OSError, ValueError):
             return "input needed"
+        # Esc at a prompt fires no hook, so the file outlives the prompt. The
+        # session going idle after the file was written says it is over.
+        if s.get("status") == "idle" and s.get("statusUpdatedAt", 0) / 1000 > detail.get("at", 0) + STALE:
+            return None
+        return detail.get("what") or "input needed"
     return None
 
 

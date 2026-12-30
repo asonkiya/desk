@@ -19,6 +19,7 @@ const SESSIONS = path.join(HOME, ".claude/sessions");
 const PROJECTS = path.join(HOME, ".claude/projects");
 // One file per session, named <id>.<state>, kept by desk's claude/state-hook.py.
 const STATE = path.join(HOME, "Library/Application Support/desk/claude-state");
+const STALE = 2; // seconds: an asking file older than the session going idle by this much is over
 const TAIL = 256 * 1024; // bytes of transcript read to find the last message
 
 export type Session = {
@@ -44,10 +45,19 @@ function alive(pid: number): boolean {
 
 // Blocked on the user: Claude Code says so itself ("waiting"), or the hook
 // recorded a permission prompt, a question or a plan to approve.
-function asking(s: { sessionId: string; status?: string; waitingFor?: string }): string | undefined {
+function asking(s: {
+  sessionId: string;
+  status?: string;
+  waitingFor?: string;
+  statusUpdatedAt?: number;
+}): string | undefined {
   if (s.status === "waiting") return s.waitingFor ?? "input needed";
   try {
-    return JSON.parse(fs.readFileSync(path.join(STATE, `${s.sessionId}.asking`), "utf8")).what ?? "input needed";
+    const detail = JSON.parse(fs.readFileSync(path.join(STATE, `${s.sessionId}.asking`), "utf8"));
+    // Esc at a prompt fires no hook, so the file outlives the prompt. The
+    // session going idle after the file was written says it is over.
+    if (s.status === "idle" && (s.statusUpdatedAt ?? 0) / 1000 > (detail.at ?? 0) + STALE) return undefined;
+    return detail.what ?? "input needed";
   } catch {
     return undefined; // no such file: not asking
   }
